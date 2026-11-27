@@ -11,7 +11,7 @@ import yaml
 from .config import ScenarioConfig
 from .generate import STREAM_TAGS
 from .models import GeneratedWorld
-from .report_schema import validate_report_payload, candidate_vector_match, missing_observation_fields
+from .report_schema import validate_report_payload, candidate_vector_match, complete_report_match, missing_observation_fields
 
 
 def _json_bytes(value: object) -> bytes:
@@ -49,7 +49,7 @@ def write_world(world: GeneratedWorld, config: ScenarioConfig, root: str | Path)
             "python": platform.python_version(),
             "numpy": version("numpy"),
             "pyyaml": version("PyYAML"),
-            "simulator": "0.2.1",
+            "simulator": "0.2.2",
         },
         "counts": {
             "stations": len(world.truth),
@@ -109,11 +109,33 @@ def verify_run(root: str | Path) -> dict:
             candidates,
         )
         assert label["matches_authentic_vector"] is expected_match
-        if manifest["schema_version"] == "0.2":
+        if manifest["schema_version"] in ("0.2", "0.3"):
             observed_totals = {k: report[k] for k in (
                 "claimed_valid_votes", "claimed_invalid_ballots", "claimed_ballots_cast"
             )}
             missing = missing_observation_fields(report["claimed_candidate_votes"], observed_totals, candidates)
             assert label["is_partial_observation"] is bool(missing)
             assert label["omitted_observation_fields"] == missing
+        if manifest["schema_version"] == "0.3":
+            authentic_totals = {
+                "claimed_valid_votes": true_record["valid_votes"],
+                "claimed_invalid_ballots": true_record["invalid_ballots"],
+                "claimed_ballots_cast": true_record["ballots_cast"],
+            }
+            reported_totals = {key: report[key] for key in authentic_totals}
+            assert label["matches_authentic_report"] is complete_report_match(
+                report["claimed_candidate_votes"], reported_totals,
+                tuple(true_record["candidate_votes"][c] for c in candidates),
+                authentic_totals, candidates,
+            )
+            from .diverse_errors import ERROR_FAMILIES
+            if label["is_manipulated"]:
+                assert label["is_ordinary_error"] is False
+                assert label["requested_error_mechanism"] == "NONE"
+            elif label["is_ordinary_error"]:
+                assert label["generation_mechanism"] in ERROR_FAMILIES
+                assert label["requested_error_mechanism"] in ERROR_FAMILIES
+            else:
+                assert label["requested_error_mechanism"] == "NONE"
+                assert label["generation_mechanism"] == "NONE"
     return {"result": "PASS", "stations": len(truth), "reports": len(labels), "verified_files": len(manifest["sha256"])}

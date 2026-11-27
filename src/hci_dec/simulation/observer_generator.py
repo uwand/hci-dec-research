@@ -7,8 +7,9 @@ The independent ordinary-error draw is overridden when manipulation is present.
 import numpy as np
 
 from .config import ScenarioConfig
+from .diverse_errors import apply_ordinary_error
 from .models import TruthRecord
-from .report_schema import candidate_vector_match, missing_observation_fields
+from .report_schema import candidate_vector_match, complete_report_match, missing_observation_fields
 
 
 def _ordinary_error(votes: tuple[int, ...], rng: np.random.Generator) -> tuple[tuple[int, ...], str]:
@@ -46,6 +47,7 @@ def make_observations(config: ScenarioConfig, truth: list[TruthRecord], streams:
     rng_o = streams["origins"]
     rng_q = streams["evidence"]
     rng_p = streams["partial_reporting"]
+    rng_d = streams["diverse_errors"]
     contrib_cfg = config.raw["contributors"]
     rep_cfg = config.raw["reporting"]
     candidates = config.candidates
@@ -67,12 +69,24 @@ def make_observations(config: ScenarioConfig, truth: list[TruthRecord], streams:
             manipulated = bool(rng_m.random() < rep_cfg["manipulated_report_probability"])
             ordinary_error_draw = bool(rng_e.random() < rep_cfg["ordinary_error_probability"])
             error_type = "NONE"
+            requested_error_type = "NONE"
             claimed = rec.candidate_votes
+            latent_totals = {
+                "claimed_valid_votes": rec.valid_votes,
+                "claimed_invalid_ballots": rec.invalid_ballots,
+                "claimed_ballots_cast": rec.ballots_cast,
+            }
             if manipulated:
                 claimed = _manipulate(claimed, rng_m)
                 error_type = "INTENTIONAL_VECTOR_REPLACEMENT"
             elif ordinary_error_draw:
-                claimed, error_type = _ordinary_error(claimed, rng_e)
+                if config.raw["schema_version"] == "0.3":
+                    claimed, latent_totals, error_type, requested_error_type = apply_ordinary_error(
+                        claimed, latent_totals,
+                        rep_cfg["ordinary_error_type_weights"], rng_d,
+                    )
+                else:
+                    claimed, error_type = _ordinary_error(claimed, rng_e)
             # This origin relation is concealed until a disclosure event occurs.
             if station_groups and rng_o.random() < rep_cfg["shared_origin_probability"]:
                 group_index = int(rng_o.integers(0, len(station_groups)))
@@ -86,12 +100,8 @@ def make_observations(config: ScenarioConfig, truth: list[TruthRecord], streams:
             # Missingness is a distinct observation process: it never alters truth
             # or changes the latent manipulation/error-generating label.
             observed_votes = dict(zip(candidates, claimed))
-            observed_totals = {
-                "claimed_valid_votes": rec.valid_votes,
-                "claimed_invalid_ballots": rec.invalid_ballots,
-                "claimed_ballots_cast": rec.ballots_cast,
-            }
-            if config.raw["schema_version"] == "0.2" and rng_p.random() < rep_cfg["partial_report_probability"]:
+            observed_totals = dict(latent_totals)
+            if config.raw["schema_version"] in ("0.2", "0.3") and rng_p.random() < rep_cfg["partial_report_probability"]:
                 candidate_missing = [
                     name for name in candidates if rng_p.random() < rep_cfg["candidate_omission_probability"]
                 ]
@@ -136,9 +146,20 @@ def make_observations(config: ScenarioConfig, truth: list[TruthRecord], streams:
                 # A partial vector is UNKNOWN unless some observed count contradicts truth.
                 "matches_authentic_vector": candidate_vector_match(observed_votes, rec.candidate_votes, candidates),
             }
-            if config.raw["schema_version"] == "0.2":
+            if config.raw["schema_version"] in ("0.2", "0.3"):
                 label["is_partial_observation"] = bool(missing)
                 label["omitted_observation_fields"] = missing
+            if config.raw["schema_version"] == "0.3":
+                label["is_ordinary_error"] = bool(ordinary_error_draw and not manipulated)
+                label["requested_error_mechanism"] = requested_error_type
+                label["matches_authentic_report"] = complete_report_match(
+                    observed_votes, observed_totals, rec.candidate_votes,
+                    {
+                        "claimed_valid_votes": rec.valid_votes,
+                        "claimed_invalid_ballots": rec.invalid_ballots,
+                        "claimed_ballots_cast": rec.ballots_cast,
+                    }, candidates,
+                )
             labels.append(label)
         latent_origin_groups[rec.station_id] = station_groups
     return reports, evidence, labels, latent_origin_groups

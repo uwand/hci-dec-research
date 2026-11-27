@@ -44,6 +44,29 @@ def candidate_vector_match(
     return None
 
 
+def complete_report_match(
+    reported_votes: Mapping[str, int],
+    reported_totals: Mapping[str, int | None],
+    authentic_votes: Sequence[int],
+    authentic_totals: Mapping[str, int],
+    candidates: Sequence[str],
+) -> bool | None:
+    """Restricted-evaluator comparison of ALL explicitly observed vote fields.
+
+    False if any observed candidate or summary differs from truth; True if all
+    fields are present and agree; None if all observed fields agree but some
+    required values were omitted. This does not infer unreported values.
+    """
+    if candidate_vector_match(reported_votes, authentic_votes, candidates) is False:
+        return False
+    if any(reported_totals[key] is not None and reported_totals[key] != authentic_totals[key]
+           for key in SUMMARY_FIELDS):
+        return False
+    if not missing_observation_fields(reported_votes, reported_totals, candidates):
+        return True
+    return None
+
+
 def validate_report_payload(payload: Mapping[str, Any], candidates: Sequence[str] | None = None) -> None:
     """Validate structure and types, NOT electoral correctness.
 

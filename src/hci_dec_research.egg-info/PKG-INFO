@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: hci-dec-research
-Version: 0.2.1
+Version: 0.2.2
 Summary: HCI-DEC synthetic electoral simulator, research prototype
 Requires-Python: >=3.11
 Description-Content-Type: text/markdown
@@ -74,9 +74,18 @@ To commit:
 
 ```powershell
 git status
-git add pyproject.toml README_STEP1.md configs src tests
+git add pyproject.toml README_STEP1.md configs docs src tests
 # Review staged files before committing:
 git diff --cached --stat
 git commit -m "feat(simulation): add step 1 synthetic electoral world generator"
 git push
 ```
+
+## Incremental Step 1 updates
+
+The v0.1 workflow above remains a stable legacy verification scenario. Later increments are versioned separately and documented in English:
+
+- [Step 1.2.1: Partial and Incomplete Electoral Reports](docs/STEP_1_2_1_PARTIAL_REPORTS.md) — scenario schema `0.2`, sparse observations and explicit `null` aggregates.
+- [Step 1.2.2: Diverse Ordinary Transcription Errors](docs/STEP_1_2_2_ORDINARY_ERRORS.md) — scenario schema `0.3`, five weighted ordinary-error mechanisms and expanded restricted evaluation labels.
+
+The current research package version is `0.2.2`. The original configuration `configs/step1_smoke.yaml` remains compatible. Execute `python -m pytest -q` in your selected environment before interpreting any generated fixture; none of these fixtures is an H1–H5 experimental result.
