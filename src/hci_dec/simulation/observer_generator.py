@@ -1,0 +1,109 @@
+"""Reports, hidden generation labels, and latent source-origin groups.
+
+An intentional manipulation is a generating-mechanism label, not a legal fraud finding.
+The independent ordinary-error draw is overridden when manipulation is present.
+"""
+
+import numpy as np
+
+from .config import ScenarioConfig
+from .models import TruthRecord
+
+
+def _ordinary_error(votes: tuple[int, ...], rng: np.random.Generator) -> tuple[tuple[int, ...], str]:
+    revised = list(votes)
+    a, b = (int(x) for x in rng.choice(len(votes), 2, replace=False))
+    if rng.random() < 0.5 and revised[a] != revised[b]:
+        revised[a], revised[b] = revised[b], revised[a]
+        return tuple(revised), "CANDIDATE_SWAP"
+    # Deliberately retain reported totals, making this ordinary transcription error infeasible.
+    delta = -1 if revised[a] > 0 and rng.random() < 0.5 else 1
+    revised[a] += delta
+    return tuple(revised), "COUNT_TRANSCRIPTION_ERROR"
+
+
+def _manipulate(votes: tuple[int, ...], rng: np.random.Generator) -> tuple[int, ...]:
+    revised = list(votes)
+    donors = [i for i, v in enumerate(revised) if v > 0]
+    if not donors:
+        # No plausible non-identical sum-preserving vector exists for valid_votes == 0.
+        revised[0] += 1
+        return tuple(revised)
+    donor = int(rng.choice(donors))
+    recipients = [i for i in range(len(votes)) if i != donor]
+    receiver = int(rng.choice(recipients))
+    count = int(rng.integers(1, min(5, revised[donor]) + 1))
+    revised[donor] -= count
+    revised[receiver] += count
+    return tuple(revised)
+
+
+def make_observations(config: ScenarioConfig, truth: list[TruthRecord], streams: dict) -> tuple[list[dict], list[dict], list[dict], list[dict]]:
+    rng_c = streams["contributors"]
+    rng_e = streams["ordinary_errors"]
+    rng_m = streams["manipulation"]
+    rng_o = streams["origins"]
+    rng_q = streams["evidence"]
+    contrib_cfg = config.raw["contributors"]
+    rep_cfg = config.raw["reporting"]
+    candidates = config.candidates
+    reports: list[dict] = []
+    evidence: list[dict] = []
+    labels: list[dict] = []
+    latent_origin_groups: dict[str, list[list[str]]] = {}
+    running_id = 0
+    for rec in truth:
+        low, high = contrib_cfg["per_station_range"]
+        n = int(rng_c.integers(low, high + 1))
+        station_groups: list[list[str]] = []
+        for j in range(n):
+            running_id += 1
+            rid = f"R-{running_id:06d}"
+            eid = f"E-{running_id:06d}"
+            cid = f"C-{rec.station_id}-{j + 1:03d}"
+            eligible = bool(rng_c.random() < contrib_cfg["fair_like_eligibility_probability"])
+            manipulated = bool(rng_m.random() < rep_cfg["manipulated_report_probability"])
+            ordinary_error_draw = bool(rng_e.random() < rep_cfg["ordinary_error_probability"])
+            error_type = "NONE"
+            claimed = rec.candidate_votes
+            if manipulated:
+                claimed = _manipulate(claimed, rng_m)
+                error_type = "INTENTIONAL_VECTOR_REPLACEMENT"
+            elif ordinary_error_draw:
+                claimed, error_type = _ordinary_error(claimed, rng_e)
+            # This origin relation is concealed until a disclosure event occurs.
+            if station_groups and rng_o.random() < rep_cfg["shared_origin_probability"]:
+                group_index = int(rng_o.integers(0, len(station_groups)))
+            else:
+                station_groups.append([])
+                group_index = len(station_groups) - 1
+            station_groups[group_index].append(rid)
+            origin_id = f"ORIGIN-{rec.station_id}-{group_index + 1:03d}"
+            capture = 10 + int(rng_c.integers(0, 9))
+            submit = capture + int(rng_c.integers(0, 4))
+            reports.append({
+                "report_id": rid, "station_id": rec.station_id,
+                "contest_id": rec.contest_id, "contributor_id": cid,
+                "eligible_for_consensus": eligible,
+                "claimed_candidate_votes": dict(zip(candidates, claimed)),
+                "claimed_valid_votes": rec.valid_votes,
+                "claimed_invalid_ballots": rec.invalid_ballots,
+                "claimed_ballots_cast": rec.ballots_cast,
+                "capture_minute": capture, "submission_minute": submit,
+                "evidence_ids": [eid],
+            })
+            evidence.append({
+                "evidence_id": eid, "report_id": rid,
+                "document_type": "SYNTHETIC_RESULTS_SHEET_SURROGATE",
+                "legibility": round(float(rng_q.beta(5, 2)), 4),
+                "completeness": round(float(rng_q.beta(6, 2)), 4),
+            })
+            labels.append({
+                "report_id": rid, "station_id": rec.station_id,
+                "is_manipulated": manipulated,
+                "generation_mechanism": error_type,
+                "true_origin_group": origin_id,
+                "matches_authentic_vector": claimed == rec.candidate_votes,
+            })
+        latent_origin_groups[rec.station_id] = station_groups
+    return reports, evidence, labels, latent_origin_groups

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=70", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hci-dec-research"
+version = "0.1.0"
+description = "HCI-DEC synthetic electoral simulator, research prototype"
+readme = "README_STEP1.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.1", "PyYAML>=6.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+hci-dec = "hci_dec.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

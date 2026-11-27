@@ -1,0 +1,95 @@
+"""Versioned, validated manifest. All probabilities are synthetic design choices."""
+
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+
+@dataclass(frozen=True)
+class ScenarioConfig:
+    raw: dict[str, Any]
+
+    @classmethod
+    def load(cls, path: str | Path) -> "ScenarioConfig":
+        with Path(path).open(encoding="utf-8") as stream:
+            raw = yaml.safe_load(stream)
+        if not isinstance(raw, dict):
+            raise ValueError("Scenario YAML must contain a mapping")
+        cls._validate(raw)
+        return cls(raw)
+
+    @staticmethod
+    def _validate(raw: dict[str, Any]) -> None:
+        required = {"schema_version", "scenario_id", "master_seed", "contest", "stations", "contributors", "reporting", "network"}
+        if set(raw) != required:
+            raise ValueError(f"Scenario root keys must be exactly {sorted(required)}")
+        if raw["schema_version"] != "0.1":
+            raise ValueError("Only scenario schema_version 0.1 is supported")
+        if not isinstance(raw["scenario_id"], str) or not raw["scenario_id"].strip():
+            raise ValueError("scenario_id must be non-empty")
+        if type(raw["master_seed"]) is not int or raw["master_seed"] < 0:
+            raise ValueError("master_seed must be a nonnegative integer")
+        expected = {
+            "contest": {"contest_id", "rule_set", "candidates"},
+            "stations": {"count", "regions", "registered_voters_range", "turnout_rate_range", "invalid_rate_range"},
+            "contributors": {"per_station_range", "fair_like_eligibility_probability"},
+            "reporting": {"manipulated_report_probability", "ordinary_error_probability", "shared_origin_probability", "provenance_disclosure_probability"},
+            "network": {"outage_probability", "max_extra_delay_minutes", "duplicate_delivery_probability", "evidence_delay_minutes", "disclosure_delay_minutes"},
+        }
+        for section, keys in expected.items():
+            if not isinstance(raw[section], dict) or set(raw[section]) != keys:
+                raise ValueError(f"{section}: expected keys {sorted(keys)}")
+        contest = raw["contest"]
+        if contest["rule_set"] != "single_choice":
+            raise ValueError("v0.1 supports only single_choice elections")
+        if not isinstance(contest["contest_id"], str) or not contest["contest_id"].strip():
+            raise ValueError("contest_id must be non-empty")
+        cand = contest["candidates"]
+        if (not isinstance(cand, list) or len(cand) < 2
+            or any(not isinstance(x, str) or not x.strip() for x in cand)
+            or len(cand) != len(set(cand))):
+            raise ValueError("At least two unique nonblank candidate IDs are required")
+
+        def integer(value: Any, label: str, minimum: int = 0) -> None:
+            if type(value) is not int or value < minimum:
+                raise ValueError(f"{label} must be an integer >= {minimum}")
+
+        def interval(value: Any, label: str, low: float, high: float, integer_only: bool = False) -> None:
+            if not isinstance(value, list) or len(value) != 2:
+                raise ValueError(f"{label} must be an interval [min, max]")
+            for x in value:
+                if isinstance(x, bool) or not isinstance(x, (int, float)) or (integer_only and type(x) is not int):
+                    raise ValueError(f"{label}: invalid numeric bound")
+            if value[0] < low or value[1] > high or value[0] > value[1]:
+                raise ValueError(f"{label} must satisfy {low} <= min <= max <= {high}")
+
+        st = raw["stations"]
+        integer(st["count"], "stations.count", 1)
+        integer(st["regions"], "stations.regions", 1)
+        if st["regions"] > st["count"]:
+            raise ValueError("regions must not exceed stations")
+        interval(st["registered_voters_range"], "registered_voters_range", 10, 10000000, True)
+        interval(st["turnout_rate_range"], "turnout_rate_range", 0, 1)
+        interval(st["invalid_rate_range"], "invalid_rate_range", 0, 1)
+        interval(raw["contributors"]["per_station_range"], "per_station_range", 1, 10000, True)
+        for section, keys in {
+            "contributors": ["fair_like_eligibility_probability"],
+            "reporting": ["manipulated_report_probability", "ordinary_error_probability", "shared_origin_probability", "provenance_disclosure_probability"],
+            "network": ["outage_probability", "duplicate_delivery_probability"],
+        }.items():
+            for key in keys:
+                value = raw[section][key]
+                if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 1:
+                    raise ValueError(f"{section}.{key} must be a probability in [0,1]")
+        for key in ["max_extra_delay_minutes", "evidence_delay_minutes", "disclosure_delay_minutes"]:
+            integer(raw["network"][key], f"network.{key}")
+
+    @property
+    def seed(self) -> int:
+        return self.raw["master_seed"]
+
+    @property
+    def candidates(self) -> tuple[str, ...]:
+        return tuple(self.raw["contest"]["candidates"])

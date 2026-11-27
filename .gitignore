@@ -1,0 +1,29 @@
+# Python virtual environment
+.venv/
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Coverage and local logs
+.coverage
+htmlcov/
+*.log
+
+# Credentials and private configuration
+.env
+.env.*
+!.env.example
+
+# Generated experimental data
+outputs/
+data/generated/
+data/restricted/
+
+# Local databases
+*.sqlite3
+
+# Researcher's local documentation
+docs_private/
