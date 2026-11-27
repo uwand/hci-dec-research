@@ -17,6 +17,7 @@ STREAM_TAGS = {
     "origins": 505,
     "evidence": 606,
     "network": 707,
+    "partial_reporting": 808,
 }
 
 

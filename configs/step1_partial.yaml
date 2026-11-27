@@ -1,0 +1,32 @@
+# Step 1.2.1, v0.2: deliberately partial verification world, not an election estimate.
+schema_version: "0.2"
+scenario_id: "STEP1-PARTIAL-1.2.1"
+master_seed: 20261126
+contest:
+  contest_id: "DEMO-PRESIDENTIAL"
+  rule_set: "single_choice"
+  candidates: ["A", "B", "C"]
+stations:
+  count: 12
+  regions: 3
+  registered_voters_range: [300, 800]
+  turnout_rate_range: [0.55, 0.85]
+  invalid_rate_range: [0.01, 0.05]
+contributors:
+  per_station_range: [2, 8]
+  fair_like_eligibility_probability: 0.90
+reporting:
+  manipulated_report_probability: 0.08
+  ordinary_error_probability: 0.12
+  shared_origin_probability: 0.35
+  provenance_disclosure_probability: 0.70
+  # Selection and conditional omission probabilities (research design, not field estimates).
+  partial_report_probability: 1.00
+  candidate_omission_probability: 0.45
+  summary_omission_probability: 0.35
+network:
+  outage_probability: 0.20
+  max_extra_delay_minutes: 90
+  duplicate_delivery_probability: 0.30
+  evidence_delay_minutes: 15
+  disclosure_delay_minutes: 25

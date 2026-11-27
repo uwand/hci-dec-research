@@ -9,6 +9,7 @@ src/hci_dec/simulation/event_emulator.py
 src/hci_dec/simulation/generate.py
 src/hci_dec/simulation/models.py
 src/hci_dec/simulation/observer_generator.py
+src/hci_dec/simulation/report_schema.py
 src/hci_dec/simulation/stores.py
 src/hci_dec/simulation/world_generator.py
 src/hci_dec_research.egg-info/PKG-INFO
@@ -17,4 +18,5 @@ src/hci_dec_research.egg-info/dependency_links.txt
 src/hci_dec_research.egg-info/entry_points.txt
 src/hci_dec_research.egg-info/requires.txt
 src/hci_dec_research.egg-info/top_level.txt
+tests/test_partial_reports.py
 tests/test_step1.py

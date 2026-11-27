@@ -11,6 +11,7 @@ import yaml
 from .config import ScenarioConfig
 from .generate import STREAM_TAGS
 from .models import GeneratedWorld
+from .report_schema import validate_report_payload, candidate_vector_match, missing_observation_fields
 
 
 def _json_bytes(value: object) -> bytes:
@@ -48,7 +49,7 @@ def write_world(world: GeneratedWorld, config: ScenarioConfig, root: str | Path)
             "python": platform.python_version(),
             "numpy": version("numpy"),
             "pyyaml": version("PyYAML"),
-            "simulator": "0.1.0",
+            "simulator": "0.2.1",
         },
         "counts": {
             "stations": len(world.truth),
@@ -87,4 +88,32 @@ def verify_run(root: str | Path) -> dict:
     assert len({r["station_id"] for r in truth}) == len(truth)
     assert len({r["report_id"] for r in labels}) == len(labels)
     assert len(labels) == manifest["counts"]["reports"]
+
+    # Restricted evaluator only: validate observable types, then check labels
+    # against authentic results without exposing that truth to replay methods.
+    contest = json.loads((root / "public/contest.json").read_text(encoding="utf-8"))
+    candidates = tuple(contest["candidates"])
+    events = read_jsonl(root / "public/events.jsonl")
+    delivered = [e["payload"] for e in events if e["type"] == "REPORT_DELIVERED"]
+    report_lookup = {r["report_id"]: r for r in delivered}
+    truth_lookup = {t["station_id"]: t for t in truth}
+    assert len(report_lookup) == len(delivered) == len(labels)
+    for report in delivered:
+        validate_report_payload(report, candidates)
+    for label in labels:
+        report = report_lookup[label["report_id"]]
+        true_record = truth_lookup[label["station_id"]]
+        expected_match = candidate_vector_match(
+            report["claimed_candidate_votes"],
+            tuple(true_record["candidate_votes"][c] for c in candidates),
+            candidates,
+        )
+        assert label["matches_authentic_vector"] is expected_match
+        if manifest["schema_version"] == "0.2":
+            observed_totals = {k: report[k] for k in (
+                "claimed_valid_votes", "claimed_invalid_ballots", "claimed_ballots_cast"
+            )}
+            missing = missing_observation_fields(report["claimed_candidate_votes"], observed_totals, candidates)
+            assert label["is_partial_observation"] is bool(missing)
+            assert label["omitted_observation_fields"] == missing
     return {"result": "PASS", "stations": len(truth), "reports": len(labels), "verified_files": len(manifest["sha256"])}

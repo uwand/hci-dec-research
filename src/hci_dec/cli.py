@@ -11,7 +11,7 @@ from .simulation.stores import read_jsonl, verify_run, write_world
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="hci-dec", description="HCI-DEC Step 1 synthetic simulator v0.1")
+    parser = argparse.ArgumentParser(prog="hci-dec", description="HCI-DEC Step 1 synthetic simulator")
     command = parser.add_subparsers(dest="command", required=True)
     gen = command.add_parser("generate", help="Generate one independent synthetic world")
     gen.add_argument("--config", required=True)

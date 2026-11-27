@@ -8,6 +8,7 @@ import numpy as np
 
 from .config import ScenarioConfig
 from .models import TruthRecord
+from .report_schema import candidate_vector_match, missing_observation_fields
 
 
 def _ordinary_error(votes: tuple[int, ...], rng: np.random.Generator) -> tuple[tuple[int, ...], str]:
@@ -44,6 +45,7 @@ def make_observations(config: ScenarioConfig, truth: list[TruthRecord], streams:
     rng_m = streams["manipulation"]
     rng_o = streams["origins"]
     rng_q = streams["evidence"]
+    rng_p = streams["partial_reporting"]
     contrib_cfg = config.raw["contributors"]
     rep_cfg = config.raw["reporting"]
     candidates = config.candidates
@@ -81,29 +83,62 @@ def make_observations(config: ScenarioConfig, truth: list[TruthRecord], streams:
             origin_id = f"ORIGIN-{rec.station_id}-{group_index + 1:03d}"
             capture = 10 + int(rng_c.integers(0, 9))
             submit = capture + int(rng_c.integers(0, 4))
-            reports.append({
-                "report_id": rid, "station_id": rec.station_id,
-                "contest_id": rec.contest_id, "contributor_id": cid,
-                "eligible_for_consensus": eligible,
-                "claimed_candidate_votes": dict(zip(candidates, claimed)),
+            # Missingness is a distinct observation process: it never alters truth
+            # or changes the latent manipulation/error-generating label.
+            observed_votes = dict(zip(candidates, claimed))
+            observed_totals = {
                 "claimed_valid_votes": rec.valid_votes,
                 "claimed_invalid_ballots": rec.invalid_ballots,
                 "claimed_ballots_cast": rec.ballots_cast,
+            }
+            if config.raw["schema_version"] == "0.2" and rng_p.random() < rep_cfg["partial_report_probability"]:
+                candidate_missing = [
+                    name for name in candidates if rng_p.random() < rep_cfg["candidate_omission_probability"]
+                ]
+                # At least one candidate count must remain observable in this version.
+                if len(candidate_missing) == len(candidates):
+                    candidate_missing.remove(str(rng_p.choice(candidates)))
+                summary_missing = [
+                    name for name in observed_totals if rng_p.random() < rep_cfg["summary_omission_probability"]
+                ]
+                if not candidate_missing and not summary_missing:
+                    # A selected partial report must actually omit some information.
+                    if rep_cfg["candidate_omission_probability"] > 0:
+                        candidate_missing = [str(rng_p.choice(candidates))]
+                    else:
+                        summary_missing = [str(rng_p.choice(list(observed_totals)))]
+                for name in candidate_missing:
+                    del observed_votes[name]
+                for name in summary_missing:
+                    observed_totals[name] = None
+            missing = missing_observation_fields(observed_votes, observed_totals, candidates)
+            report = {
+                "report_id": rid, "station_id": rec.station_id,
+                "contest_id": rec.contest_id, "contributor_id": cid,
+                "eligible_for_consensus": eligible,
+                "claimed_candidate_votes": observed_votes,
+                **observed_totals,
                 "capture_minute": capture, "submission_minute": submit,
                 "evidence_ids": [eid],
-            })
+            }
+            reports.append(report)
             evidence.append({
                 "evidence_id": eid, "report_id": rid,
                 "document_type": "SYNTHETIC_RESULTS_SHEET_SURROGATE",
                 "legibility": round(float(rng_q.beta(5, 2)), 4),
                 "completeness": round(float(rng_q.beta(6, 2)), 4),
             })
-            labels.append({
+            label = {
                 "report_id": rid, "station_id": rec.station_id,
                 "is_manipulated": manipulated,
                 "generation_mechanism": error_type,
                 "true_origin_group": origin_id,
-                "matches_authentic_vector": claimed == rec.candidate_votes,
-            })
+                # A partial vector is UNKNOWN unless some observed count contradicts truth.
+                "matches_authentic_vector": candidate_vector_match(observed_votes, rec.candidate_votes, candidates),
+            }
+            if config.raw["schema_version"] == "0.2":
+                label["is_partial_observation"] = bool(missing)
+                label["omitted_observation_fields"] = missing
+            labels.append(label)
         latent_origin_groups[rec.station_id] = station_groups
     return reports, evidence, labels, latent_origin_groups

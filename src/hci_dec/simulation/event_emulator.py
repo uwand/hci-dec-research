@@ -5,6 +5,7 @@ from typing import Any
 import numpy as np
 
 from .config import ScenarioConfig
+from .report_schema import validate_report_payload
 
 EVENT_SCHEMAS: dict[str, frozenset[str]] = {
     "REPORT_DELIVERED": frozenset({
@@ -91,6 +92,7 @@ def replay(events: list[dict], station_id: str, cutoff_minute: int) -> dict[str,
         payload = event["payload"]
         etype = event["type"]
         if etype == "REPORT_DELIVERED":
+            validate_report_payload(payload)
             if payload["station_id"] != station_id:
                 raise ValueError("Report-station mismatch")
             rid = payload["report_id"]
