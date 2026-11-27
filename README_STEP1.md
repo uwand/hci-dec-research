@@ -76,5 +76,6 @@ The v0.1 workflow above remains a stable legacy verification scenario. Later inc
 
 - [Step 1.2.1: Partial and Incomplete Electoral Reports](docs/STEP_1_2_1_PARTIAL_REPORTS.md) — scenario schema `0.2`, sparse observations and explicit `null` aggregates.
 - [Step 1.2.2: Diverse Ordinary Transcription Errors](docs/STEP_1_2_2_ORDINARY_ERRORS.md) — scenario schema `0.3`, five weighted ordinary-error mechanisms and expanded restricted evaluation labels.
+- [Step 1.2.3: Shared Documentary Origins](docs/STEP_1_2_3_SHARED_DOCUMENTARY_ORIGINS.md) — scenario schema `0.4`, common documentary claims and distinct source-level versus report-level error labels, including delayed partial provenance disclosure.
 
-The current research package version is `0.2.2`. The original configuration `configs/step1_smoke.yaml` remains compatible. Execute `python -m pytest -q` in your selected environment before interpreting any generated fixture; none of these fixtures is an H1–H5 experimental result.
+The current research package version is `0.2.3`. The original configuration `configs/step1_smoke.yaml` remains compatible. Execute `python -m pytest -q` in your selected environment before interpreting any generated fixture; none of these fixtures is an H1–H5 experimental result.

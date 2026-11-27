@@ -1,0 +1,46 @@
+# Step 1.2.3: intentionally strong shared-documentary-origin stress fixture.
+# The settings are synthetic tests, not estimates of real electoral conditions.
+schema_version: "0.4"
+scenario_id: "STEP1-SHARED-ORIGINS-1.2.3"
+master_seed: 20261126
+contest:
+  contest_id: "DEMO-PRESIDENTIAL"
+  rule_set: "single_choice"
+  candidates: ["A", "B", "C"]
+stations:
+  count: 12
+  regions: 3
+  registered_voters_range: [300, 800]
+  turnout_rate_range: [0.55, 0.85]
+  invalid_rate_range: [0.01, 0.05]
+contributors:
+  per_station_range: [2, 8]
+  fair_like_eligibility_probability: 0.90
+reporting:
+  manipulated_report_probability: 0.00
+  ordinary_error_probability: 0.00
+  shared_origin_probability: 1.00
+  provenance_disclosure_probability: 0.40
+  partial_report_probability: 0.00
+  candidate_omission_probability: 0.40
+  summary_omission_probability: 0.20
+  ordinary_error_type_weights:
+    CANDIDATE_SWAP: 0.20
+    SINGLE_COUNT_OFFSET: 0.20
+    DIGIT_SUBSTITUTION: 0.20
+    BALANCED_TRANSFER: 0.20
+    SUMMARY_COUNT_OFFSET: 0.20
+  # Each origin document is corrupted once; its copyists share that error.
+  document_source_error_probability: 1.00
+  document_source_error_type_weights:
+    CANDIDATE_SWAP: 0.00
+    SINGLE_COUNT_OFFSET: 0.00
+    DIGIT_SUBSTITUTION: 0.00
+    BALANCED_TRANSFER: 1.00
+    SUMMARY_COUNT_OFFSET: 0.00
+network:
+  outage_probability: 0.20
+  max_extra_delay_minutes: 90
+  duplicate_delivery_probability: 0.30
+  evidence_delay_minutes: 15
+  disclosure_delay_minutes: 35

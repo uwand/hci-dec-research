@@ -49,7 +49,7 @@ def write_world(world: GeneratedWorld, config: ScenarioConfig, root: str | Path)
             "python": platform.python_version(),
             "numpy": version("numpy"),
             "pyyaml": version("PyYAML"),
-            "simulator": "0.2.2",
+            "simulator": "0.2.3",
         },
         "counts": {
             "stations": len(world.truth),
@@ -109,14 +109,14 @@ def verify_run(root: str | Path) -> dict:
             candidates,
         )
         assert label["matches_authentic_vector"] is expected_match
-        if manifest["schema_version"] in ("0.2", "0.3"):
+        if manifest["schema_version"] in ("0.2", "0.3", "0.4"):
             observed_totals = {k: report[k] for k in (
                 "claimed_valid_votes", "claimed_invalid_ballots", "claimed_ballots_cast"
             )}
             missing = missing_observation_fields(report["claimed_candidate_votes"], observed_totals, candidates)
             assert label["is_partial_observation"] is bool(missing)
             assert label["omitted_observation_fields"] == missing
-        if manifest["schema_version"] == "0.3":
+        if manifest["schema_version"] in ("0.3", "0.4"):
             authentic_totals = {
                 "claimed_valid_votes": true_record["valid_votes"],
                 "claimed_invalid_ballots": true_record["invalid_ballots"],
@@ -138,4 +138,57 @@ def verify_run(root: str | Path) -> dict:
             else:
                 assert label["requested_error_mechanism"] == "NONE"
                 assert label["generation_mechanism"] == "NONE"
+    if manifest["schema_version"] == "0.4":
+        from .diverse_errors import ERROR_FAMILIES
+        origin_metadata: dict[tuple[str, str], tuple] = {}
+        for label in labels:
+            group = label["true_origin_group"]
+            station = label["station_id"]
+            true_record = truth_lookup[station]
+            authentic_totals = {
+                "claimed_valid_votes": true_record["valid_votes"],
+                "claimed_invalid_ballots": true_record["invalid_ballots"],
+                "claimed_ballots_cast": true_record["ballots_cast"],
+            }
+            source_votes = label["document_source_claimed_candidate_votes"]
+            source_totals = label["document_source_claimed_totals"]
+            assert set(source_votes) == set(candidates)
+            assert set(source_totals) == set(authentic_totals)
+            assert all(type(v) is int and v >= 0 for v in source_votes.values())
+            assert all(type(v) is int and v >= 0 for v in source_totals.values())
+            expected_source_match = complete_report_match(
+                source_votes, source_totals,
+                tuple(true_record["candidate_votes"][c] for c in candidates),
+                authentic_totals, candidates,
+            )
+            assert label["document_source_matches_authentic_report"] is expected_source_match
+            metadata = (
+                label["document_source_has_error"],
+                label["document_source_error_mechanism"],
+                label["requested_document_source_error_mechanism"],
+                label["document_source_matches_authentic_report"],
+                tuple(source_votes[c] for c in candidates),
+                tuple(source_totals[c] for c in authentic_totals),
+            )
+            assert type(metadata[0]) is bool
+            assert type(metadata[3]) is bool
+            if metadata[0]:
+                assert metadata[1] in ERROR_FAMILIES and metadata[2] in ERROR_FAMILIES
+                assert metadata[3] is False
+            else:
+                assert metadata[:4] == (False, "NONE", "NONE", True)
+            key = (station, group)
+            if key in origin_metadata:
+                assert metadata == origin_metadata[key]
+            else:
+                origin_metadata[key] = metadata
+        label_lookup = {label["report_id"]: label for label in labels}
+        for event in events:
+            if event["type"] != "ORIGIN_DISCLOSED":
+                continue
+            a = label_lookup[event["payload"]["report_a"]]
+            b = label_lookup[event["payload"]["report_b"]]
+            assert a["station_id"] == b["station_id"] == event["station_id"]
+            assert a["true_origin_group"] == b["true_origin_group"]
+            assert event["payload"]["relation"] == "SHARED_DOCUMENTARY_ORIGIN"
     return {"result": "PASS", "stations": len(truth), "reports": len(labels), "verified_files": len(manifest["sha256"])}
