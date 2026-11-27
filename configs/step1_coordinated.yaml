@@ -1,0 +1,48 @@
+schema_version: "0.5"
+scenario_id: "STEP1-COORDINATED-1.2.4"
+master_seed: 20261126
+contest:
+  contest_id: "DEMO-PRESIDENTIAL"
+  rule_set: "single_choice"
+  candidates: ["A", "B", "C"]
+stations:
+  count: 12
+  regions: 3
+  registered_voters_range: [300, 800]
+  turnout_rate_range: [0.55, 0.85]
+  invalid_rate_range: [0.01, 0.05]
+contributors:
+  per_station_range: [2, 8]
+  fair_like_eligibility_probability: 1.0
+reporting:
+  # Purely synthetic stress test, not an estimate of real-world prevalence.
+  manipulated_report_probability: 0.00
+  ordinary_error_probability: 0.00
+  shared_origin_probability: 0.00
+  provenance_disclosure_probability: 0.00
+  partial_report_probability: 0.00
+  candidate_omission_probability: 0.40
+  summary_omission_probability: 0.20
+  ordinary_error_type_weights:
+    CANDIDATE_SWAP: 0.20
+    SINGLE_COUNT_OFFSET: 0.20
+    DIGIT_SUBSTITUTION: 0.20
+    BALANCED_TRANSFER: 0.20
+    SUMMARY_COUNT_OFFSET: 0.20
+  document_source_error_probability: 0.00
+  document_source_error_type_weights:
+    CANDIDATE_SWAP: 0.20
+    SINGLE_COUNT_OFFSET: 0.20
+    DIGIT_SUBSTITUTION: 0.20
+    BALANCED_TRANSFER: 0.20
+    SUMMARY_COUNT_OFFSET: 0.20
+  coordinated_station_probability: 1.00
+  coordinated_participant_fraction: 0.80
+  coordinated_min_participants: 2
+  coordinated_vote_transfer_range: [1, 5]
+network:
+  outage_probability: 0.20
+  max_extra_delay_minutes: 90
+  duplicate_delivery_probability: 0.30
+  evidence_delay_minutes: 15
+  disclosure_delay_minutes: 35

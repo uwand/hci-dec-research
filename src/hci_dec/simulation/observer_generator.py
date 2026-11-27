@@ -41,7 +41,7 @@ def _manipulate(votes: tuple[int, ...], rng: np.random.Generator) -> tuple[int, 
 
 
 def make_observations(config: ScenarioConfig, truth: list[TruthRecord], streams: dict) -> tuple[list[dict], list[dict], list[dict], list[dict]]:
-    if config.raw["schema_version"] == "0.4":
+    if config.raw["schema_version"] in ("0.4", "0.5"):
         from .shared_documentary_origins import make_shared_origin_observations
         return make_shared_origin_observations(config, truth, streams)
     rng_c = streams["contributors"]

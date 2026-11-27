@@ -78,4 +78,6 @@ The v0.1 workflow above remains a stable legacy verification scenario. Later inc
 - [Step 1.2.2: Diverse Ordinary Transcription Errors](docs/STEP_1_2_2_ORDINARY_ERRORS.md) — scenario schema `0.3`, five weighted ordinary-error mechanisms and expanded restricted evaluation labels.
 - [Step 1.2.3: Shared Documentary Origins](docs/STEP_1_2_3_SHARED_DOCUMENTARY_ORIGINS.md) — scenario schema `0.4`, common documentary claims and distinct source-level versus report-level error labels, including delayed partial provenance disclosure.
 
-The current research package version is `0.2.3`. The original configuration `configs/step1_smoke.yaml` remains compatible. Execute `python -m pytest -q` in your selected environment before interpreting any generated fixture; none of these fixtures is an H1–H5 experimental result.
+- [Step 1.2.4: Coordinated Manipulations](docs/STEP_1_2_4_COORDINATED_MANIPULATIONS.md) — scenario schema `0.5`, synchronized deliberately false full vectors across eligible contributors, with sealed coordination labels.
+
+The current research package version is `0.2.4`. The original configuration `configs/step1_smoke.yaml` remains compatible. Execute `python -m pytest -q` in your selected environment before interpreting any generated fixture; none of these fixtures is an H1–H5 experimental result.

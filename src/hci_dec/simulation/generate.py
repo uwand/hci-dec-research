@@ -20,6 +20,7 @@ STREAM_TAGS = {
     "partial_reporting": 808,
     "diverse_errors": 909,
     "document_sources": 1010,
+    "coordination": 1111,
 }
 
 
@@ -30,6 +31,13 @@ def generate_world(config: ScenarioConfig) -> GeneratedWorld:
     }
     truth, public_stations = make_truth(config, streams["truth"])
     reports, evidence, hidden_labels, groups = make_observations(config, truth, streams)
+    if config.raw["schema_version"] == "0.5":
+        from .coordinated_manipulations import apply_coordinated_manipulations
+        # Group-level intentional interventions occur before events are delivered.
+        # Both generation mechanisms and their target vectors stay in sealed labels.
+        reports, hidden_labels = apply_coordinated_manipulations(
+            config, truth, reports, hidden_labels, streams["coordination"]
+        )
     events = make_events(config, reports, evidence, groups, streams["network"])
     return GeneratedWorld(
         scenario_id=config.raw["scenario_id"], seed=config.seed,

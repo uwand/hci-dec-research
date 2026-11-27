@@ -27,8 +27,8 @@ class ScenarioConfig:
         if set(raw) != required:
             raise ValueError(f"Scenario root keys must be exactly {sorted(required)}")
         schema_version = raw["schema_version"]
-        if schema_version not in ("0.1", "0.2", "0.3", "0.4"):
-            raise ValueError("Only scenario schema_version 0.1, 0.2, 0.3, or 0.4 is supported")
+        if schema_version not in ("0.1", "0.2", "0.3", "0.4", "0.5"):
+            raise ValueError("Only scenario schema_version 0.1 through 0.5 is supported")
         if not isinstance(raw["scenario_id"], str) or not raw["scenario_id"].strip():
             raise ValueError("scenario_id must be non-empty")
         if type(raw["master_seed"]) is not int or raw["master_seed"] < 0:
@@ -40,17 +40,24 @@ class ScenarioConfig:
             "reporting": {"manipulated_report_probability", "ordinary_error_probability", "shared_origin_probability", "provenance_disclosure_probability"},
             "network": {"outage_probability", "max_extra_delay_minutes", "duplicate_delivery_probability", "evidence_delay_minutes", "disclosure_delay_minutes"},
         }
-        if schema_version in ("0.2", "0.3", "0.4"):
+        if schema_version in ("0.2", "0.3", "0.4", "0.5"):
             expected["reporting"] |= {
                 "partial_report_probability",
                 "candidate_omission_probability",
                 "summary_omission_probability",
             }
-        if schema_version in ("0.3", "0.4"):
+        if schema_version in ("0.3", "0.4", "0.5"):
             expected["reporting"].add("ordinary_error_type_weights")
-        if schema_version == "0.4":
+        if schema_version in ("0.4", "0.5"):
             expected["reporting"].update({
                 "document_source_error_probability", "document_source_error_type_weights"
+            })
+        if schema_version == "0.5":
+            expected["reporting"].update({
+                "coordinated_station_probability",
+                "coordinated_participant_fraction",
+                "coordinated_min_participants",
+                "coordinated_vote_transfer_range",
             })
         for section, keys in expected.items():
             if not isinstance(raw[section], dict) or set(raw[section]) != keys:
@@ -92,7 +99,7 @@ class ScenarioConfig:
             "contributors": ["fair_like_eligibility_probability"],
             "reporting": ["manipulated_report_probability", "ordinary_error_probability", "shared_origin_probability", "provenance_disclosure_probability"] + (
                 ["partial_report_probability", "candidate_omission_probability", "summary_omission_probability"]
-                if schema_version in ("0.2", "0.3", "0.4") else []
+                if schema_version in ("0.2", "0.3", "0.4", "0.5") else []
             ),
             "network": ["outage_probability", "duplicate_delivery_probability"],
         }.items():
@@ -100,20 +107,20 @@ class ScenarioConfig:
                 value = raw[section][key]
                 if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 1:
                     raise ValueError(f"{section}.{key} must be a probability in [0,1]")
-        if schema_version == "0.4":
+        if schema_version in ("0.4", "0.5"):
             value = raw["reporting"]["document_source_error_probability"]
             if isinstance(value, bool) or not isinstance(value, (int, float)) or not isfinite(value) or not 0 <= value <= 1:
                 raise ValueError("reporting.document_source_error_probability must be a probability in [0,1]")
-        if schema_version in ("0.2", "0.3", "0.4"):
+        if schema_version in ("0.2", "0.3", "0.4", "0.5"):
             rep = raw["reporting"]
             if rep["partial_report_probability"] > 0 and not (
                 rep["candidate_omission_probability"] > 0 or rep["summary_omission_probability"] > 0
             ):
                 raise ValueError("Enabled partial reports need a positive omission probability")
-        if schema_version in ("0.3", "0.4"):
+        if schema_version in ("0.3", "0.4", "0.5"):
             from .diverse_errors import ERROR_FAMILIES
             weight_sets = ["ordinary_error_type_weights"]
-            if schema_version == "0.4":
+            if schema_version in ("0.4", "0.5"):
                 weight_sets.append("document_source_error_type_weights")
             for key in weight_sets:
                 weights = raw["reporting"][key]
@@ -124,6 +131,18 @@ class ScenarioConfig:
                         raise ValueError(f"{key}.{name} must be in [0,1]")
                 if abs(sum(weights.values()) - 1.0) > 1e-9:
                     raise ValueError(f"{key} must sum to 1")
+        if schema_version == "0.5":
+            rep = raw["reporting"]
+            for key in ("coordinated_station_probability", "coordinated_participant_fraction"):
+                val = rep[key]
+                if (isinstance(val, bool) or not isinstance(val, (int, float))
+                    or not isfinite(val) or not 0 <= val <= 1):
+                    raise ValueError(f"reporting.{key} must be a finite probability in [0,1]")
+            integer(rep["coordinated_min_participants"], "reporting.coordinated_min_participants", 2)
+            interval(rep["coordinated_vote_transfer_range"],
+                     "reporting.coordinated_vote_transfer_range", 1, 10000000, True)
+            if rep["coordinated_station_probability"] > 0 and rep["coordinated_participant_fraction"] == 0:
+                raise ValueError("coordinated_participant_fraction must be positive for enabled attacks")
         for key in ["max_extra_delay_minutes", "evidence_delay_minutes", "disclosure_delay_minutes"]:
             integer(raw["network"][key], f"network.{key}")
 

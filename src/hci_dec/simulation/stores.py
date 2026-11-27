@@ -49,7 +49,7 @@ def write_world(world: GeneratedWorld, config: ScenarioConfig, root: str | Path)
             "python": platform.python_version(),
             "numpy": version("numpy"),
             "pyyaml": version("PyYAML"),
-            "simulator": "0.2.3",
+            "simulator": "0.2.4",
         },
         "counts": {
             "stations": len(world.truth),
@@ -61,6 +61,13 @@ def write_world(world: GeneratedWorld, config: ScenarioConfig, root: str | Path)
         "access_boundary": "Public prefix replay only; restricted records for post-decision evaluation.",
         "status": "Synthetic generation / implementation verification only; not H1-H5 experimental results.",
     }
+    if config.raw["schema_version"] == "0.5":
+        coordinated = [x for x in world.hidden_labels if x["is_coordinated_manipulation"]]
+        manifest["counts"].update({
+            "coordinated_reports": len(coordinated),
+            "coordination_groups": len({x["coordination_group_id"] for x in coordinated}),
+            "coordinated_stations": len({x["station_id"] for x in coordinated}),
+        })
     (root / "run_manifest.json").write_bytes(_json_bytes(manifest))
     return manifest
 
@@ -109,14 +116,14 @@ def verify_run(root: str | Path) -> dict:
             candidates,
         )
         assert label["matches_authentic_vector"] is expected_match
-        if manifest["schema_version"] in ("0.2", "0.3", "0.4"):
+        if manifest["schema_version"] in ("0.2", "0.3", "0.4", "0.5"):
             observed_totals = {k: report[k] for k in (
                 "claimed_valid_votes", "claimed_invalid_ballots", "claimed_ballots_cast"
             )}
             missing = missing_observation_fields(report["claimed_candidate_votes"], observed_totals, candidates)
             assert label["is_partial_observation"] is bool(missing)
             assert label["omitted_observation_fields"] == missing
-        if manifest["schema_version"] in ("0.3", "0.4"):
+        if manifest["schema_version"] in ("0.3", "0.4", "0.5"):
             authentic_totals = {
                 "claimed_valid_votes": true_record["valid_votes"],
                 "claimed_invalid_ballots": true_record["invalid_ballots"],
@@ -138,7 +145,7 @@ def verify_run(root: str | Path) -> dict:
             else:
                 assert label["requested_error_mechanism"] == "NONE"
                 assert label["generation_mechanism"] == "NONE"
-    if manifest["schema_version"] == "0.4":
+    if manifest["schema_version"] in ("0.4", "0.5"):
         from .diverse_errors import ERROR_FAMILIES
         origin_metadata: dict[tuple[str, str], tuple] = {}
         for label in labels:
@@ -191,4 +198,50 @@ def verify_run(root: str | Path) -> dict:
             assert a["station_id"] == b["station_id"] == event["station_id"]
             assert a["true_origin_group"] == b["true_origin_group"]
             assert event["payload"]["relation"] == "SHARED_DOCUMENTARY_ORIGIN"
+    if manifest["schema_version"] == "0.5":
+        from collections import defaultdict
+        group_labels: dict[str, list[dict]] = defaultdict(list)
+        group_targets: dict[str, tuple] = {}
+        for label in labels:
+            report = report_lookup[label["report_id"]]
+            coordinated = label["is_coordinated_manipulation"]
+            assert type(coordinated) is bool
+            if coordinated:
+                assert label["is_manipulated"] is True
+                assert label["is_ordinary_error"] is False
+                assert label["generation_mechanism"] == "COORDINATED_VECTOR_REPLACEMENT"
+                assert label["requested_error_mechanism"] == "NONE"
+                assert report["eligible_for_consensus"] is True
+                group = label["coordination_group_id"]
+                assert type(group) is str and group
+                assert group.startswith(f"COORD-{label['station_id']}-")
+                target = label["coordination_target_candidate_votes"]
+                assert isinstance(target, dict) and set(target) == set(candidates)
+                assert all(type(v) is int and v >= 0 for v in target.values())
+                true_record = truth_lookup[label["station_id"]]
+                assert sum(target.values()) == true_record["valid_votes"]
+                assert target != true_record["candidate_votes"]
+                for key, value in report["claimed_candidate_votes"].items():
+                    assert value == target[key]
+                for key, true_key in (
+                    ("claimed_valid_votes", "valid_votes"),
+                    ("claimed_invalid_ballots", "invalid_ballots"),
+                    ("claimed_ballots_cast", "ballots_cast"),
+                ):
+                    assert report[key] is None or report[key] == true_record[true_key]
+                group_labels[group].append(label)
+                signature = (label["station_id"], tuple(target[k] for k in candidates))
+                if group in group_targets:
+                    assert group_targets[group] == signature
+                else:
+                    group_targets[group] = signature
+            else:
+                assert label["coordination_group_id"] is None
+                assert label["coordination_target_candidate_votes"] is None
+                assert label["generation_mechanism"] != "COORDINATED_VECTOR_REPLACEMENT"
+        assert all(len(members) >= 2 for members in group_labels.values())
+        assert len(group_labels) == manifest["counts"]["coordination_groups"]
+        assert sum(map(len, group_labels.values())) == manifest["counts"]["coordinated_reports"]
+        assert len({members[0]["station_id"] for members in group_labels.values()}) == manifest["counts"]["coordinated_stations"]
+        assert len({members[0]["station_id"] for members in group_labels.values()}) == len(group_labels)
     return {"result": "PASS", "stations": len(truth), "reports": len(labels), "verified_files": len(manifest["sha256"])}
