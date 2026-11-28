@@ -1,4 +1,4 @@
-"""Command-line interface for the Step 1 smoke-test simulator."""
+"""Command-line interface for the simulator and research consensus baselines."""
 
 import argparse
 import json
@@ -10,10 +10,12 @@ from .simulation.generate import generate_world
 from .simulation.stores import read_jsonl, verify_run, write_world
 from .simulation.scenario_plan import ScenarioPlan, generate_plan, verify_plan
 from .simulation.functional_audit import audit_plan, write_audit
+from .consensus.runner import load_public_context
+from .consensus.b0 import decide_b0
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(prog="hci-dec", description="HCI-DEC Step 1 synthetic simulator")
+    parser = argparse.ArgumentParser(prog="hci-dec", description="HCI-DEC research simulator and consensus baselines")
     command = parser.add_subparsers(dest="command", required=True)
     gen = command.add_parser("generate", help="Generate one independent synthetic world")
     gen.add_argument("--config", required=True)
@@ -34,6 +36,10 @@ def main() -> None:
     audit = command.add_parser("audit-step1", help="Run operator-side functional audit of a generated scenario plan")
     audit.add_argument("--run", required=True, help="Existing generated scenario-plan directory")
     audit.add_argument("--out", required=True, help="Fresh folder for audit reports")
+    b0 = command.add_parser("consensus-b0", help="Evaluate B0 on a public station event prefix")
+    b0.add_argument("--public-dir", required=True, help="Directory with contest.json, stations.json and events.jsonl")
+    b0.add_argument("--station", required=True)
+    b0.add_argument("--cutoff", required=True, type=int)
     args = parser.parse_args()
     if args.command == "generate":
         config = ScenarioConfig.load(args.config)
@@ -59,6 +65,9 @@ def main() -> None:
         print("NOTE: Scenario-generation verification only; not H1-H5 findings.")
     elif args.command == "validate-plan":
         print(json.dumps(verify_plan(args.run), indent=2, sort_keys=True))
+    elif args.command == "consensus-b0":
+        context = load_public_context(args.public_dir, args.station, args.cutoff)
+        print(json.dumps(decide_b0(context).to_dict(), ensure_ascii=False, indent=2, sort_keys=True))
     elif args.command == "audit-step1":
         result = audit_plan(args.run)
         paths = write_audit(result, args.out)

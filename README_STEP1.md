@@ -1,12 +1,12 @@
 # HCI-DEC Research — Synthetic Electoral Simulator
 
-**Package version:** 0.2.7  
+**Package version:** 0.3.0  
 **Generator schema:** 0.1–0.6  
 **Scenario-plan schema:** 0.1
 
 HCI-DEC Research provides a reproducible Python implementation of a synthetic electoral-world and event-history generator. The software constructs station-contest ground truth, contributor reports, documentary evidence surrogates, information-origin relations, ordinary reporting errors, deliberate manipulation mechanisms, and time-visible event streams.
 
-This repository contains a **research simulator**, not an operational election system. It does not yet implement the B0–B3 consensus baselines, the HCI-DEC inference algorithms, or empirical hypothesis evaluation. Scenario parameters are synthetic design settings, not claims about real elections.
+This repository contains a **research simulator and initial consensus baseline**, not an operational election system. Step 2.1 implements B0 (complete candidate-vector plurality) with a strict observable-input contract; B1–B3, the HCI-DEC inference algorithms and empirical hypothesis evaluation are not yet implemented. Scenario parameters are synthetic design settings, not claims about real elections.
 
 ## Installation and tests
 
@@ -73,6 +73,20 @@ The report files are `outputs/step1-audit/audit.json` and
 `outputs/step1-audit/audit_report.md`. The destination must be empty.
 See [Step 1 Functional Audit](docs/STEP_1_FUNCTIONAL_AUDIT.md) for the
 assessment protocol and limitations.
+
+## B0 consensus baseline (Step 2.1)
+
+B0 selects the uniquely most frequent **complete candidate vote vector** among eligible reports visible at a specified station/time cutoff. Missing candidate counts are never treated as zero; tied pluralities and absent complete eligible vectors remain unresolved. B0 makes no probability, independence or authentic-truth claim, and its selected vector must satisfy a necessary registered-voter feasibility constraint.
+
+From the project root directory (Windows PowerShell):
+
+```powershell
+.\.venv\Scripts\python.exe -m hci_dec.cli consensus-b0 --public-dir outputs\step1-scenarios\S3\replicate-0001\public --station ST-0001 --cutoff 1000
+```
+
+The B0 runner reads only `public/contest.json`, `public/stations.json` and `public/events.jsonl`, obtains a time-bounded replay snapshot and constructs immutable public-only inputs. The method does not consume synthetic truth, labels, scenario configuration or generation metadata. This is an application-level information-access contract, not a process isolation guarantee.
+
+See [Consensus contracts and B0](docs/STEP_2_1_CONSENSUS_INTERFACES_B0.md) for the exact selection rule, diagnostics, missing-data conventions and integration contract.
 
 ## Earlier generator features
 
