@@ -1,12 +1,12 @@
 # HCI-DEC Research — Synthetic Electoral Simulator
 
-**Package version:** 0.3.0  
+**Package version:** 0.3.1  
 **Generator schema:** 0.1–0.6  
 **Scenario-plan schema:** 0.1
 
 HCI-DEC Research provides a reproducible Python implementation of a synthetic electoral-world and event-history generator. The software constructs station-contest ground truth, contributor reports, documentary evidence surrogates, information-origin relations, ordinary reporting errors, deliberate manipulation mechanisms, and time-visible event streams.
 
-This repository contains a **research simulator and initial consensus baseline**, not an operational election system. Step 2.1 implements B0 (complete candidate-vector plurality) with a strict observable-input contract; B1–B3, the HCI-DEC inference algorithms and empirical hypothesis evaluation are not yet implemented. Scenario parameters are synthetic design settings, not claims about real elections.
+This repository contains a **research simulator and two consensus baselines**, not an operational election system. Step 2.1 implements B0 (complete candidate-vector plurality), and Step 2.2 implements B1 (fixed 70% candidate-level score agreement), both through a strict observable-input contract. B2–B3, the HCI-DEC inference algorithms and empirical hypothesis evaluation are not yet implemented. Scenario parameters are synthetic design settings, not claims about real elections.
 
 ## Installation and tests
 
@@ -87,6 +87,18 @@ From the project root directory (Windows PowerShell):
 The B0 runner reads only `public/contest.json`, `public/stations.json` and `public/events.jsonl`, obtains a time-bounded replay snapshot and constructs immutable public-only inputs. The method does not consume synthetic truth, labels, scenario configuration or generation metadata. This is an application-level information-access contract, not a process isolation guarantee.
 
 See [Consensus contracts and B0](docs/STEP_2_1_CONSENSUS_INTERFACES_B0.md) for the exact selection rule, diagnostics, missing-data conventions and integration contract.
+
+## B1 candidate-level threshold baseline (Step 2.2)
+
+B1 applies a fixed **70% threshold separately to each candidate's explicitly reported score**. Its primary denominator is all eligible effective reports received by the station at the selected cutoff; an omitted candidate score remains missing, not zero. Each candidate must reach the threshold before a full vector can be validated. If the composed vector exceeds the registered-voter count, B1 remains unresolved and reports the inconsistency rather than altering the accepted values.
+
+From the project root directory (Windows PowerShell):
+
+```powershell
+.\.venv\Scripts\python.exe -m hci_dec.cli consensus-b1 --public-dir outputs\step1-scenarios\S3\replicate-0001\public --station ST-0001 --cutoff 1000
+```
+
+The decision contains candidate-level supporting scores and report frequencies. B1 does not reweight observations by provenance, inspect hidden truth or use probabilistic uncertainty. See [B1 candidate-level threshold consensus](docs/STEP_2_2_B1_CANDIDATE_THRESHOLD.md) for the exact rule, denominator and arithmetic-feasibility conventions.
 
 ## Earlier generator features
 

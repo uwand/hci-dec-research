@@ -80,6 +80,31 @@ class ConsensusContext:
 
 
 @dataclass(frozen=True)
+class CandidateThresholdResult:
+    """Traceable B1 candidate-level support without hidden electoral truth."""
+
+    candidate_id: str
+    accepted_score: int | None
+    supporting_report_ids: tuple[str, ...]
+    observed_reports: int
+    missing_reports: int
+    score_frequencies: tuple[tuple[int, int], ...]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "candidate_id": self.candidate_id,
+            "accepted_score": self.accepted_score,
+            "supporting_report_ids": list(self.supporting_report_ids),
+            "observed_reports": self.observed_reports,
+            "missing_reports": self.missing_reports,
+            "score_frequencies": [
+                {"score": score, "report_count": count}
+                for score, count in self.score_frequencies
+            ],
+        }
+
+
+@dataclass(frozen=True)
 class ConsensusDecision:
     contract_version: str
     method_id: str
@@ -101,10 +126,14 @@ class ConsensusDecision:
     inconsistent_summary_reports: int
     vector_feasible: bool | None
     event_prefix_ids: tuple[str, ...]
+    candidate_threshold_results: tuple[CandidateThresholdResult, ...] | None = None
+    threshold_min_percent: int | None = None
+    threshold_required_support: int | None = None
+    threshold_denominator_policy: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         """Use a single documented JSON-compatible representation."""
-        return {
+        output = {
             "contract_version": self.contract_version,
             "method_id": self.method_id,
             "method_version": self.method_version,
@@ -130,6 +159,18 @@ class ConsensusDecision:
             },
             "event_prefix_ids": list(self.event_prefix_ids),
         }
+        # Add method-specific diagnostics without changing the existing B0 JSON.
+        if self.candidate_threshold_results is not None:
+            output["threshold"] = {
+                "minimum_percent": self.threshold_min_percent,
+                "required_support": self.threshold_required_support,
+                "denominator_policy": self.threshold_denominator_policy,
+                "denominator": self.eligible_received_reports,
+            }
+            output["candidate_consensus"] = [
+                result.to_dict() for result in self.candidate_threshold_results
+            ]
+        return output
 
 
 def build_consensus_context(

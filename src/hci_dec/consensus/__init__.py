@@ -4,10 +4,11 @@ Consensus algorithms accept only validated, immutable public snapshots.
 """
 
 from .contracts import (
-    ConsensusContext, ConsensusDecision, ReportObservation,
+    ConsensusContext, ConsensusDecision, CandidateThresholdResult, ReportObservation,
     build_consensus_context,
 )
 from .b0 import decide_b0
+from .b1 import decide_b1
 
-__all__ = ["ConsensusContext", "ConsensusDecision", "ReportObservation",
-           "build_consensus_context", "decide_b0"]
+__all__ = ["ConsensusContext", "ConsensusDecision", "CandidateThresholdResult", "ReportObservation",
+           "build_consensus_context", "decide_b0", "decide_b1"]
