@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: hci-dec-research
-Version: 0.3.2
+Version: 0.3.3
 Summary: HCI-DEC synthetic electoral simulator and research consensus baselines
 Requires-Python: >=3.11
 Description-Content-Type: text/markdown
@@ -11,13 +11,13 @@ Requires-Dist: pytest>=8; extra == "test"
 
 # HCI-DEC Research — Synthetic Electoral Simulator
 
-**Package version:** 0.3.2  
+**Package version:** 0.3.3  
 **Generator schema:** 0.1–0.6  
 **Scenario-plan schema:** 0.1
 
 HCI-DEC Research provides a reproducible Python implementation of a synthetic electoral-world and event-history generator. The software constructs station-contest ground truth, contributor reports, documentary evidence surrogates, information-origin relations, ordinary reporting errors, deliberate manipulation mechanisms, and time-visible event streams.
 
-This repository contains a **research simulator and three consensus baselines**, not an operational election system. Step 2.1 implements B0 (complete candidate-vector plurality), Step 2.2 implements B1 (fixed 70% candidate-level score agreement), and Step 2.3 implements B2 (fixed 70% whole-vector agreement) through the same strict observable-input contract. B3, the HCI-DEC inference algorithms and empirical hypothesis evaluation are not yet implemented. Scenario parameters are synthetic design settings, not claims about real elections.
+This repository contains a **research simulator and four consensus baselines**, not an operational election system. Step 2.1 implements B0 (complete candidate-vector plurality), Step 2.2 implements B1 (fixed 70% candidate-level score agreement), Step 2.3 implements B2 (fixed 70% whole-vector agreement), and Step 2.4 implements B3 (fixed 70% whole-vector agreement over disclosed-origin components) through the same strict observable-input contract. The HCI-DEC inference algorithms and empirical hypothesis evaluation are not yet implemented. Scenario parameters are synthetic design settings, not claims about real elections.
 
 ## Installation and tests
 
@@ -123,6 +123,19 @@ From the project root directory (Windows PowerShell):
 ```
 
 The CLI help command serves as an additional Python 3.14 regression check for `argparse` descriptions containing a percent sign. B2 does not score evidence quality, reweight disclosed documentary origins or access restricted electoral truth. See [B2 whole-vector threshold consensus](docs/STEP_2_3_B2_WHOLE_VECTOR_THRESHOLD.md) for the exact threshold rule, denominator, diagnostic outputs and boundaries.
+
+## B3 disclosed-origin-aware baseline (Step 2.4)
+
+B3 applies a fixed **70% threshold over observable origin components**, not raw reports. It groups reports by the transitive closure of documentary-origin links *disclosed by the cutoff*. An eligible-containing component supplies at most one supporting unit for a complete vector; conflicting and partial-only components remain in the component denominator but supply no complete-vector support. The rule does not inspect authentic truth, hidden group labels, unannounced future disclosures or evidence-quality scores. An undisclosed relation is **unknown**, not evidence of genuine independence.
+
+From the project root directory (Windows PowerShell):
+
+```powershell
+.\.venv\Scripts\python.exe -m hci_dec.cli consensus-b3 --public-dir outputs\step1-scenarios\S3\replicate-0001\public --station ST-0001 --cutoff 1000
+.\.venv\Scripts\python.exe -m hci_dec.cli consensus-b3 --public-dir outputs\step1-scenarios\S4\replicate-0001\public --station ST-0001 --cutoff 1000
+```
+
+B3 reports component-level provenance diagnostics and observed component membership; `VALIDATED` denotes a baseline rule decision, not demonstrated correctness. The 70% component policy is a frozen comparator convention for subsequent tests. See [B3 disclosed-origin-aware consensus](docs/STEP_2_4_B3_DEPENDENCE_AWARE_CONSENSUS.md) for component formation, conflict handling, time boundaries, reasons and limitations.
 
 ## Earlier generator features
 

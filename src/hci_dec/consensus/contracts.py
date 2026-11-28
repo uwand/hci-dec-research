@@ -105,6 +105,66 @@ class CandidateThresholdResult:
 
 
 @dataclass(frozen=True)
+class ObservedOriginComponent:
+    """One connected component of *disclosed* shared-documentary-origin links.
+
+    This is an observational grouping, not proof of genuine independence between
+    distinct components or of intentional coordination within a component.
+    """
+
+    component_id: str
+    report_ids: tuple[str, ...]
+    eligible_report_ids: tuple[str, ...]
+    complete_eligible_report_ids: tuple[str, ...]
+    disposition: str
+    supported_candidate_votes: tuple[tuple[str, int], ...] | None
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "component_id": self.component_id,
+            "report_ids": list(self.report_ids),
+            "eligible_report_ids": list(self.eligible_report_ids),
+            "complete_eligible_report_ids": list(self.complete_eligible_report_ids),
+            "disposition": self.disposition,
+            "supported_candidate_votes": (
+                dict(self.supported_candidate_votes)
+                if self.supported_candidate_votes is not None else None
+            ),
+        }
+
+
+@dataclass(frozen=True)
+class ProvenanceConsensusResult:
+    """Public-only provenance trace for the nonhybrid B3 comparator."""
+
+    component_policy: str
+    disclosed_relation_count: int
+    observed_component_count: int
+    eligible_component_count: int
+    linked_component_count: int
+    unlinked_eligible_component_count: int
+    conflicting_component_count: int
+    partial_only_component_count: int
+    supporting_component_ids: tuple[str, ...]
+    components: tuple[ObservedOriginComponent, ...]
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "component_policy": self.component_policy,
+            "disclosed_relation_count": self.disclosed_relation_count,
+            "observed_component_count": self.observed_component_count,
+            "eligible_component_count": self.eligible_component_count,
+            "linked_component_count": self.linked_component_count,
+            "unlinked_eligible_component_count": self.unlinked_eligible_component_count,
+            "conflicting_component_count": self.conflicting_component_count,
+            "partial_only_component_count": self.partial_only_component_count,
+            "supporting_component_ids": list(self.supporting_component_ids),
+            "components": [component.to_dict() for component in self.components],
+            "independence_caveat": "Undisclosed links do not establish independence",
+        }
+
+
+@dataclass(frozen=True)
 class ConsensusDecision:
     contract_version: str
     method_id: str
@@ -130,6 +190,8 @@ class ConsensusDecision:
     threshold_min_percent: int | None = None
     threshold_required_support: int | None = None
     threshold_denominator_policy: str | None = None
+    threshold_denominator_override: int | None = None
+    provenance_consensus: ProvenanceConsensusResult | None = None
 
     def to_dict(self) -> dict[str, Any]:
         """Use a single documented JSON-compatible representation."""
@@ -166,8 +228,14 @@ class ConsensusDecision:
                 "minimum_percent": self.threshold_min_percent,
                 "required_support": self.threshold_required_support,
                 "denominator_policy": self.threshold_denominator_policy,
-                "denominator": self.eligible_received_reports,
+                "denominator": (
+                    self.threshold_denominator_override
+                    if self.threshold_denominator_override is not None
+                    else self.eligible_received_reports
+                ),
             }
+        if self.provenance_consensus is not None:
+            output["provenance_consensus"] = self.provenance_consensus.to_dict()
         if self.candidate_threshold_results is not None:
             output["candidate_consensus"] = [
                 result.to_dict() for result in self.candidate_threshold_results
