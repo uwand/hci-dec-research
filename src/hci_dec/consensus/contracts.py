@@ -159,14 +159,16 @@ class ConsensusDecision:
             },
             "event_prefix_ids": list(self.event_prefix_ids),
         }
-        # Add method-specific diagnostics without changing the existing B0 JSON.
-        if self.candidate_threshold_results is not None:
+        # Fixed-threshold metadata is shared by B1/B2; the B0 schema stays
+        # unchanged. Candidate-level detail is emitted only by B1.
+        if self.threshold_min_percent is not None:
             output["threshold"] = {
                 "minimum_percent": self.threshold_min_percent,
                 "required_support": self.threshold_required_support,
                 "denominator_policy": self.threshold_denominator_policy,
                 "denominator": self.eligible_received_reports,
             }
+        if self.candidate_threshold_results is not None:
             output["candidate_consensus"] = [
                 result.to_dict() for result in self.candidate_threshold_results
             ]

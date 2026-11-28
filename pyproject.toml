@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hci-dec-research"
-version = "0.3.1"
+version = "0.3.2"
 description = "HCI-DEC synthetic electoral simulator and research consensus baselines"
 readme = "README_STEP1.md"
 requires-python = ">=3.11"

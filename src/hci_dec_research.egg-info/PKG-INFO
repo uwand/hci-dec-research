@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: hci-dec-research
-Version: 0.3.1
+Version: 0.3.2
 Summary: HCI-DEC synthetic electoral simulator and research consensus baselines
 Requires-Python: >=3.11
 Description-Content-Type: text/markdown
@@ -11,13 +11,13 @@ Requires-Dist: pytest>=8; extra == "test"
 
 # HCI-DEC Research — Synthetic Electoral Simulator
 
-**Package version:** 0.3.1  
+**Package version:** 0.3.2  
 **Generator schema:** 0.1–0.6  
 **Scenario-plan schema:** 0.1
 
 HCI-DEC Research provides a reproducible Python implementation of a synthetic electoral-world and event-history generator. The software constructs station-contest ground truth, contributor reports, documentary evidence surrogates, information-origin relations, ordinary reporting errors, deliberate manipulation mechanisms, and time-visible event streams.
 
-This repository contains a **research simulator and two consensus baselines**, not an operational election system. Step 2.1 implements B0 (complete candidate-vector plurality), and Step 2.2 implements B1 (fixed 70% candidate-level score agreement), both through a strict observable-input contract. B2–B3, the HCI-DEC inference algorithms and empirical hypothesis evaluation are not yet implemented. Scenario parameters are synthetic design settings, not claims about real elections.
+This repository contains a **research simulator and three consensus baselines**, not an operational election system. Step 2.1 implements B0 (complete candidate-vector plurality), Step 2.2 implements B1 (fixed 70% candidate-level score agreement), and Step 2.3 implements B2 (fixed 70% whole-vector agreement) through the same strict observable-input contract. B3, the HCI-DEC inference algorithms and empirical hypothesis evaluation are not yet implemented. Scenario parameters are synthetic design settings, not claims about real elections.
 
 ## Installation and tests
 
@@ -110,6 +110,19 @@ From the project root directory (Windows PowerShell):
 ```
 
 The decision contains candidate-level supporting scores and report frequencies. B1 does not reweight observations by provenance, inspect hidden truth or use probabilistic uncertainty. See [B1 candidate-level threshold consensus](docs/STEP_2_2_B1_CANDIDATE_THRESHOLD.md) for the exact rule, denominator and arithmetic-feasibility conventions.
+
+## B2 whole-vector threshold baseline (Step 2.3)
+
+B2 applies a fixed **70% threshold to a single complete, exactly matching candidate vote vector**. As in B1, the denominator is all eligible effective reports received by the station at the specified cutoff, including incomplete reports. A partial report provides no support for a complete vector. B2 requires a unique threshold-passing vector whose sum does not exceed the public registered-voter count; ties, insufficient support and infeasible vectors remain unresolved.
+
+From the project root directory (Windows PowerShell):
+
+```powershell
+.\.venv\Scripts\python.exe -m hci_dec.cli --help
+.\.venv\Scripts\python.exe -m hci_dec.cli consensus-b2 --public-dir outputs\step1-scenarios\S3\replicate-0001\public --station ST-0001 --cutoff 1000
+```
+
+The CLI help command serves as an additional Python 3.14 regression check for `argparse` descriptions containing a percent sign. B2 does not score evidence quality, reweight disclosed documentary origins or access restricted electoral truth. See [B2 whole-vector threshold consensus](docs/STEP_2_3_B2_WHOLE_VECTOR_THRESHOLD.md) for the exact threshold rule, denominator, diagnostic outputs and boundaries.
 
 ## Earlier generator features
 

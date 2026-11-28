@@ -9,6 +9,7 @@ from .contracts import (
 )
 from .b0 import decide_b0
 from .b1 import decide_b1
+from .b2 import decide_b2
 
 __all__ = ["ConsensusContext", "ConsensusDecision", "CandidateThresholdResult", "ReportObservation",
-           "build_consensus_context", "decide_b0", "decide_b1"]
+           "build_consensus_context", "decide_b0", "decide_b1", "decide_b2"]

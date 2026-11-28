@@ -13,6 +13,7 @@ from .simulation.functional_audit import audit_plan, write_audit
 from .consensus.runner import load_public_context
 from .consensus.b0 import decide_b0
 from .consensus.b1 import decide_b1
+from .consensus.b2 import decide_b2
 
 
 def main() -> None:
@@ -45,6 +46,10 @@ def main() -> None:
     b1.add_argument("--public-dir", required=True, help="Public contest, stations and events directory")
     b1.add_argument("--station", required=True)
     b1.add_argument("--cutoff", required=True, type=int)
+    b2 = command.add_parser("consensus-b2", help="Evaluate B2 fixed 70%% whole-vector consensus")
+    b2.add_argument("--public-dir", required=True, help="Public contest, stations and events directory")
+    b2.add_argument("--station", required=True)
+    b2.add_argument("--cutoff", required=True, type=int)
     args = parser.parse_args()
     if args.command == "generate":
         config = ScenarioConfig.load(args.config)
@@ -76,6 +81,9 @@ def main() -> None:
     elif args.command == "consensus-b1":
         context = load_public_context(args.public_dir, args.station, args.cutoff)
         print(json.dumps(decide_b1(context).to_dict(), ensure_ascii=False, indent=2, sort_keys=True))
+    elif args.command == "consensus-b2":
+        context = load_public_context(args.public_dir, args.station, args.cutoff)
+        print(json.dumps(decide_b2(context).to_dict(), ensure_ascii=False, indent=2, sort_keys=True))
     elif args.command == "audit-step1":
         result = audit_plan(args.run)
         paths = write_audit(result, args.out)
