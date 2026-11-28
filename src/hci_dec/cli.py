@@ -9,6 +9,7 @@ from .simulation.event_emulator import replay
 from .simulation.generate import generate_world
 from .simulation.stores import read_jsonl, verify_run, write_world
 from .simulation.scenario_plan import ScenarioPlan, generate_plan, verify_plan
+from .simulation.functional_audit import audit_plan, write_audit
 
 
 def main() -> None:
@@ -30,6 +31,9 @@ def main() -> None:
     gen_plan.add_argument("--out", required=True)
     val_plan = command.add_parser("validate-plan", help="Validate plan provenance and every generated world")
     val_plan.add_argument("--run", required=True)
+    audit = command.add_parser("audit-step1", help="Run operator-side functional audit of a generated scenario plan")
+    audit.add_argument("--run", required=True, help="Existing generated scenario-plan directory")
+    audit.add_argument("--out", required=True, help="Fresh folder for audit reports")
     args = parser.parse_args()
     if args.command == "generate":
         config = ScenarioConfig.load(args.config)
@@ -55,6 +59,11 @@ def main() -> None:
         print("NOTE: Scenario-generation verification only; not H1-H5 findings.")
     elif args.command == "validate-plan":
         print(json.dumps(verify_plan(args.run), indent=2, sort_keys=True))
+    elif args.command == "audit-step1":
+        result = audit_plan(args.run)
+        paths = write_audit(result, args.out)
+        print(json.dumps({"result": result["result"], "axes": {c["axis"]: c["status"] for c in result["axes"]},
+                          "worlds": result["validated_plan"]["worlds"], "reports": paths}, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":

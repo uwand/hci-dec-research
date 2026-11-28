@@ -1,6 +1,7 @@
 """Delivery-time event history and leakage-safe replay of an observable prefix."""
 
 from typing import Any
+from copy import deepcopy
 
 import numpy as np
 
@@ -165,8 +166,8 @@ def replay(events: list[dict], station_id: str, cutoff_minute: int) -> dict[str,
     return {
         "station_id": station_id,
         "cutoff_minute": cutoff_minute,
-        "reports": list(reports.values()),
-        "evidence": list(evidence.values()),
-        "disclosed_provenance": provenance,
+        "reports": deepcopy(list(reports.values())),
+        "evidence": deepcopy(list(evidence.values())),
+        "disclosed_provenance": deepcopy(provenance),
         "event_prefix_ids": prefix,
     }

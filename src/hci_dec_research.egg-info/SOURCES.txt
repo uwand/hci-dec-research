@@ -8,6 +8,7 @@ src/hci_dec/simulation/config.py
 src/hci_dec/simulation/coordinated_manipulations.py
 src/hci_dec/simulation/diverse_errors.py
 src/hci_dec/simulation/event_emulator.py
+src/hci_dec/simulation/functional_audit.py
 src/hci_dec/simulation/generate.py
 src/hci_dec/simulation/models.py
 src/hci_dec/simulation/observer_generator.py
@@ -30,3 +31,4 @@ tests/test_report_corrections.py
 tests/test_scenario_plan.py
 tests/test_shared_origins.py
 tests/test_step1.py
+tests/test_step1_functional_audit.py

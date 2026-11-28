@@ -1,6 +1,6 @@
 # HCI-DEC Research — Synthetic Electoral Simulator
 
-**Package version:** 0.2.6  
+**Package version:** 0.2.7  
 **Generator schema:** 0.1–0.6  
 **Scenario-plan schema:** 0.1
 
@@ -54,6 +54,25 @@ See [Configurable Experimental Scenarios](docs/STEP_1_2_6_CONFIGURABLE_SCENARIOS
 Method-facing replay uses only time-visible events and the public station/contest metadata. Synthetic authentic results and ground-truth generation labels are stored separately under `restricted/` for post-decision evaluation. Scenario settings and hidden result summaries are experimental-operator metadata, not algorithm inputs.
 
 This is an API-level separation, not an operating-system security mechanism. Synthetic labels are generated for experimental evaluation; they must not be interpreted as legal or factual findings of electoral fraud.
+
+## Functional audit of a generated scenario plan
+
+The `audit-step1` operator command supplements `validate-plan` with temporal
+replay probes, negative tests for hidden-field injection, deterministic
+regeneration checks and descriptive counts of generated scenario mechanisms.
+It reports unresolved experimental-readiness requirements explicitly, rather
+than treating a passing engineering smoke test as completed H1–H5 evaluation.
+
+From the project root directory (Windows PowerShell):
+
+```powershell
+.\.venv\Scripts\python.exe -m hci_dec.cli audit-step1 --run outputs\step1-scenarios --out outputs\step1-audit
+```
+
+The report files are `outputs/step1-audit/audit.json` and
+`outputs/step1-audit/audit_report.md`. The destination must be empty.
+See [Step 1 Functional Audit](docs/STEP_1_FUNCTIONAL_AUDIT.md) for the
+assessment protocol and limitations.
 
 ## Earlier generator features
 
