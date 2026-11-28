@@ -49,7 +49,7 @@ def write_world(world: GeneratedWorld, config: ScenarioConfig, root: str | Path)
             "python": platform.python_version(),
             "numpy": version("numpy"),
             "pyyaml": version("PyYAML"),
-            "simulator": "0.2.5",
+            "simulator": "0.2.6",
         },
         "counts": {
             "stations": len(world.truth),

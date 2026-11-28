@@ -1,84 +1,70 @@
-# HCI-DEC — Step 1: Synthetic Electoral Simulator (v0.1)
+# HCI-DEC Research — Synthetic Electoral Simulator
 
-**Research prototype, not an operational election system.** This package introduces a small, reproducible synthetic electoral world as a verification milestone. Its numerical settings are illustrative, not empirical prevalence estimates. It does **not** implement the B0–B3 baseline comparators or the HCI-DEC method and produces **no H1–H5 empirical findings**.
+**Package version:** 0.2.6  
+**Generator schema:** 0.1–0.6  
+**Scenario-plan schema:** 0.1
 
-This starter is designed to be extracted into an **existing** project root directory repository. It deliberately contains no `.venv`, no `requirements.txt`, no `.gitignore`, and no generated data, so the local setup is preserved.
+HCI-DEC Research provides a reproducible Python implementation of a synthetic electoral-world and event-history generator. The software constructs station-contest ground truth, contributor reports, documentary evidence surrogates, information-origin relations, ordinary reporting errors, deliberate manipulation mechanisms, and time-visible event streams.
 
-## Prerequisites
+This repository contains a **research simulator**, not an operational election system. It does not yet implement the B0–B3 consensus baselines, the HCI-DEC inference algorithms, or empirical hypothesis evaluation. Scenario parameters are synthetic design settings, not claims about real elections.
 
-- Python 3.14 and an existing `.venv` (already set up by the researcher)
-- NumPy, PyYAML and pytest already installed in `.venv`
-- VS Code with the Python extension
+## Installation and tests
 
-## Windows PowerShell — first run
+Python 3.11+ and NumPy, PyYAML, and pytest are required. Python 3.14 is supported in the target Windows development environment.
 
-Open the project root directory in VS Code and run:
+From the project root directory (Windows PowerShell):
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -e .
 .\.venv\Scripts\python.exe -m pytest -q
+```
+
+The test suite covers both individual-world generation and multi-regime scenario-plan integrity.
+
+## Single-world generation
+
+From the project root directory (Windows PowerShell):
+
+```powershell
 .\.venv\Scripts\python.exe -m hci_dec.cli generate --config configs\step1_smoke.yaml --out outputs\step1-demo
 .\.venv\Scripts\python.exe -m hci_dec.cli validate --run outputs\step1-demo
 .\.venv\Scripts\python.exe -m hci_dec.cli replay --events outputs\step1-demo\public\events.jsonl --station ST-0001 --cutoff 20
 ```
 
-The tests should pass; the validation command should print `"result": "PASS"`. The replay command only returns events observable at synthetic time 20. Choose another cutoff, e.g. `--cutoff 1000`, to see later information.
+`replay` returns only observations received by the requested synthetic time, preserving the original event history when a report is corrected later.
 
-To generate a second world with the same scenario but a different master seed, copy `configs/step1_smoke.yaml`, change `master_seed`, and use a different `--out` directory.
+## Multi-regime S0–S7 scenario plan
 
-## Data model and access boundary
+The versioned plan `configs/step1_scenarios.yaml` describes a small engineering fixture spanning eight scenarios. It uses two independent world replications per ordinary regime and two world replications in each of two ordered S7 phases (18 worlds in total). Its parameter values and sample sizes are not a finalized experimental design.
 
-| Output | Meaning | Method access |
-|---|---|---|
-| `public/contest.json` | Rule set and ordered candidate IDs | Yes |
-| `public/stations.json` | Synthetic station IDs, hierarchy and registered-voter counts | Yes |
-| `public/events.jsonl` | Append-only ordered observable events | Only events received by the cutoff |
-| `restricted/ground_truth.json` | Authentic vote vectors and totals | No |
-| `restricted/hidden_labels.json` | Manipulation labels and actual document-origin groups | No |
-| `scenario.yaml`, `run_manifest.json` | Reproduction configuration, versions and checksums | Experiment operator, not model input |
-
-**Important:** Storing restricted and public data in separate files does not implement operating-system security. The v0.1 guarantee is a **software-contract boundary**: the method-facing `replay()` API accepts only the public event stream and rejects unexpected hidden fields. Real access controls will be a later engineering task.
-
-## Reproducibility and experimental validity
-
-The random generator is NumPy `PCG64`, initialized with separate `SeedSequence([master_seed, stable_stream_tag])` streams for world truth, contributors, ordinary errors, manipulations, documentary origin groups, evidence quality, and network delivery. The manifest records package versions and SHA-256 hashes. Exact byte-level reproducibility requires compatible Python/NumPy/PyYAML versions as well as identical configuration and seed.
-
-Transport redelivery preserves the original report ID and is not counted as an additional report. Genuine shared documentary origins are kept in the hidden labels and may be disclosed later through a visible event. The principal positive report label means **deliberate manipulation by the synthetic generator**, not a verified criminal or legal finding.
-
-## Explicit limitations of v0.1
-
-- One single-choice contest, complete candidate vectors, no genuine media processing.
-- Hierarchical region/department/constituency/center IDs are synthetic.
-- Ordinary errors are count changes or candidate swaps. Intentional manipulations are artificial vector replacements; coordinated collusion and partial reports will be expanded later.
-- Evidence quality is represented only by numerical surrogates, with no image generation or cryptographic provenance verification.
-- Network model provides delayed delivery, duplicates, delayed evidence and delayed true-origin disclosures, but not a full connectivity-state or correction-event model.
-- No baseline or HCI-DEC decisions, no train/calibration/test partitions and no hypothesis tests in this version.
-
-## Git hygiene
-
-Verify that your existing `.gitignore` contains both `outputs/` and `.venv/`. Commit source files, configuration, tests, and documentation. **Do not publish** an experimental evaluation partition's withheld labels or authentic truths before decisions have been committed. For research reproducibility, a published toy fixture with known ground truth should be explicitly marked as a demonstration, never a withheld evaluation set.
-
-To commit:
+From the project root directory (Windows PowerShell):
 
 ```powershell
-git status
-git add pyproject.toml README_STEP1.md configs docs src tests
-# Review staged files before committing:
-git diff --cached --stat
-git commit -m "feat(simulation): add step 1 synthetic electoral world generator"
-git push
+.\.venv\Scripts\python.exe -m hci_dec.cli plan-inspect --plan configs\step1_scenarios.yaml
+.\.venv\Scripts\python.exe -m hci_dec.cli generate-plan --plan configs\step1_scenarios.yaml --out outputs\step1-scenarios
+.\.venv\Scripts\python.exe -m hci_dec.cli validate-plan --run outputs\step1-scenarios
 ```
 
-## Incremental Step 1 updates
+The generated plan contains a top-level `plan_manifest.json`, an immutable copy of each plan input, and one isolated world directory for every regime/phase/replication. Each world carries its own versioned configuration, manifest, checksums, public event artifacts and evaluation-only truth and label files.
 
-The v0.1 workflow above remains a stable legacy verification scenario. Later increments are versioned separately and documented in English:
+See [Configurable Experimental Scenarios](docs/STEP_1_2_6_CONFIGURABLE_SCENARIOS.md) for the plan contract, the regime matrix and its limitations.
 
-- [Step 1.2.1: Partial and Incomplete Electoral Reports](docs/STEP_1_2_1_PARTIAL_REPORTS.md) — scenario schema `0.2`, sparse observations and explicit `null` aggregates.
-- [Step 1.2.2: Diverse Ordinary Transcription Errors](docs/STEP_1_2_2_ORDINARY_ERRORS.md) — scenario schema `0.3`, five weighted ordinary-error mechanisms and expanded restricted evaluation labels.
-- [Step 1.2.3: Shared Documentary Origins](docs/STEP_1_2_3_SHARED_DOCUMENTARY_ORIGINS.md) — scenario schema `0.4`, common documentary claims and distinct source-level versus report-level error labels, including delayed partial provenance disclosure.
+## Method-access boundaries
 
-- [Step 1.2.4: Coordinated Manipulations](docs/STEP_1_2_4_COORDINATED_MANIPULATIONS.md) — scenario schema `0.5`, synchronized deliberately false full vectors across eligible contributors, with sealed coordination labels.
+Method-facing replay uses only time-visible events and the public station/contest metadata. Synthetic authentic results and ground-truth generation labels are stored separately under `restricted/` for post-decision evaluation. Scenario settings and hidden result summaries are experimental-operator metadata, not algorithm inputs.
 
-- [Step 1.2.5: Report Corrections and Temporal Revision](docs/STEP_1_2_5_REPORT_CORRECTIONS.md) — scenario schema `0.6`, append-only correction events with time-cutoff replay and restricted revision labels.
+This is an API-level separation, not an operating-system security mechanism. Synthetic labels are generated for experimental evaluation; they must not be interpreted as legal or factual findings of electoral fraud.
 
-The current research package version is `0.2.5`. The original configuration `configs/step1_smoke.yaml` remains compatible. Execute `python -m pytest -q` in your selected environment before interpreting any generated fixture; none of these fixtures is an H1–H5 experimental result.
+## Earlier generator features
+
+- [Partial and incomplete reports](docs/STEP_1_2_1_PARTIAL_REPORTS.md)
+- [Ordinary transcription errors](docs/STEP_1_2_2_ORDINARY_ERRORS.md)
+- [Shared documentary origins](docs/STEP_1_2_3_SHARED_DOCUMENTARY_ORIGINS.md)
+- [Coordinated manipulations](docs/STEP_1_2_4_COORDINATED_MANIPULATIONS.md)
+- [Report corrections and temporal revision](docs/STEP_1_2_5_REPORT_CORRECTIONS.md)
+
+## Scientific scope and limitations
+
+The reference configurations cover one synthetic single-choice contest. Evidence is represented by numeric quality surrogates, without authentic media or cryptographic verification. World generation uses independent, stable, named pseudorandom streams under NumPy PCG64. Byte-for-byte reproduction additionally depends on compatible software versions.
+
+S0–S7 are **scenario-generator profiles**, not completed hypothesis tests. Some challenging circumstances (e.g. a station for which no report matches authentic truth) may occur probabilistically rather than in every world. S7 represents an abrupt distributional change across ordered world batches; continuous within-world drift, guarded adaptation and delayed label-release controls will require further experimental implementation. The H1–H5 evaluation protocol must be finalized and frozen separately before experimental findings are reported.

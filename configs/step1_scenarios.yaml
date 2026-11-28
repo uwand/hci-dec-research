@@ -1,0 +1,90 @@
+# S0--S7 engineering smoke plan only. A frozen H1--H5 study needs a separate prespecified plan.
+plan_schema: '0.1'
+plan_id: STEP1-SCENARIO-DEMO
+plan_seed: 20261128
+replicates_per_regime: 2
+base_config: scenarios/base.yaml
+regimes:
+- id: S0
+  overrides:
+    reporting:
+      manipulated_report_probability: 0.0
+      coordinated_station_probability: 0.0
+- id: S1
+  overrides:
+    reporting:
+      manipulated_report_probability: 0.02
+      ordinary_error_probability: 0.12
+      coordinated_station_probability: 0.0
+- id: S2
+  overrides:
+    reporting:
+      manipulated_report_probability: 0.3
+      ordinary_error_probability: 0.02
+      partial_report_probability: 0.0
+      document_source_error_probability: 0.0
+      coordinated_station_probability: 0.0
+- id: S3
+  overrides:
+    reporting:
+      manipulated_report_probability: 0.0
+      coordinated_station_probability: 0.95
+      coordinated_participant_fraction: 0.8
+      coordinated_min_participants: 2
+      coordinated_vote_transfer_range:
+      - 1
+      - 5
+      shared_origin_probability: 0.3
+      provenance_disclosure_probability: 0.4
+- id: S4
+  overrides:
+    reporting:
+      manipulated_report_probability: 0.07
+      shared_origin_probability: 0.95
+      document_source_error_probability: 0.35
+      provenance_disclosure_probability: 0.65
+    network:
+      disclosure_delay_minutes: 75
+      evidence_delay_minutes: 30
+- id: S5
+  overrides:
+    reporting:
+      manipulated_report_probability: 0.15
+      ordinary_error_probability: 0.25
+      partial_report_probability: 0.9
+      candidate_omission_probability: 0.75
+      summary_omission_probability: 0.75
+    network:
+      outage_probability: 0.8
+      max_extra_delay_minutes: 110
+      evidence_delay_minutes: 100
+- id: S6
+  overrides:
+    reporting:
+      manipulated_report_probability: 0.15
+      ordinary_error_probability: 0.35
+      shared_origin_probability: 0.65
+      provenance_disclosure_probability: 0.85
+      partial_report_probability: 0.55
+      report_correction_probability: 0.85
+    network:
+      disclosure_delay_minutes: 35
+      evidence_delay_minutes: 40
+- id: S7
+  overrides: {}
+  phases:
+  - id: pre_shift
+    overrides:
+      reporting:
+        manipulated_report_probability: 0.02
+        ordinary_error_probability: 0.05
+        shared_origin_probability: 0.1
+  - id: post_shift
+    overrides:
+      reporting:
+        manipulated_report_probability: 0.25
+        ordinary_error_probability: 0.3
+        shared_origin_probability: 0.55
+        coordinated_station_probability: 0.25
+      network:
+        outage_probability: 0.4

@@ -13,6 +13,7 @@ src/hci_dec/simulation/models.py
 src/hci_dec/simulation/observer_generator.py
 src/hci_dec/simulation/report_corrections.py
 src/hci_dec/simulation/report_schema.py
+src/hci_dec/simulation/scenario_plan.py
 src/hci_dec/simulation/shared_documentary_origins.py
 src/hci_dec/simulation/stores.py
 src/hci_dec/simulation/world_generator.py
@@ -26,5 +27,6 @@ tests/test_coordinated_manipulations.py
 tests/test_diverse_errors.py
 tests/test_partial_reports.py
 tests/test_report_corrections.py
+tests/test_scenario_plan.py
 tests/test_shared_origins.py
 tests/test_step1.py
