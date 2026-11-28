@@ -126,7 +126,7 @@ isolate method inputs in later steps.
 
 ## Quick start (Windows PowerShell)
 
-Run from `C:\dev\hci-dec-research` after applying this patch:
+From the project root directory after applying this patch:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -e .

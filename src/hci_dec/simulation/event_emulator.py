@@ -17,8 +17,28 @@ EVENT_SCHEMAS: dict[str, frozenset[str]] = {
     "REPORT_REDELIVERED": frozenset({"report_id"}),
     "EVIDENCE_DELIVERED": frozenset({"evidence_id", "report_id", "document_type", "legibility", "completeness"}),
     "ORIGIN_DISCLOSED": frozenset({"report_a", "report_b", "relation"}),
+    "REPORT_CORRECTED": frozenset({
+        "report_id", "revision_id", "supersedes_revision_id", "correction_reason", "corrected_report"
+    }),
 }
 EVENT_KEYS = frozenset({"seq", "event_id", "visible_minute", "station_id", "type", "payload"})
+EVENT_PRIORITY = {
+    "REPORT_DELIVERED": 0, "REPORT_REDELIVERED": 1,
+    "EVIDENCE_DELIVERED": 2, "ORIGIN_DISCLOSED": 3, "REPORT_CORRECTED": 4,
+}
+
+
+def order_events(events: list[dict]) -> list[dict]:
+    """Order a completed generated event schedule and assign stable sequence IDs.
+
+    Called before publication of a world; replay never reorders or edits an event.
+    """
+    events.sort(key=lambda e: (e["visible_minute"], EVENT_PRIORITY[e["type"]],
+                               e["station_id"], str(e["payload"])))
+    for i, event in enumerate(events, 1):
+        event["seq"] = i
+        event["event_id"] = f"EV-{i:07d}"
+    return events
 
 
 def make_events(config: ScenarioConfig, reports: list[dict], evidence: list[dict], groups: dict[str, list[list[str]]], rng: np.random.Generator) -> list[dict]:
@@ -53,12 +73,7 @@ def make_events(config: ScenarioConfig, reports: list[dict], evidence: list[dict
                         "report_a": group[0], "report_b": other,
                         "relation": "SHARED_DOCUMENTARY_ORIGIN",
                     })
-    priority = {"REPORT_DELIVERED": 0, "REPORT_REDELIVERED": 1, "EVIDENCE_DELIVERED": 2, "ORIGIN_DISCLOSED": 3}
-    raw_events.sort(key=lambda e: (e["visible_minute"], priority[e["type"]], e["station_id"], str(e["payload"])))
-    for i, event in enumerate(raw_events, 1):
-        event["seq"] = i
-        event["event_id"] = f"EV-{i:07d}"
-    return raw_events
+    return order_events(raw_events)
 
 
 def replay(events: list[dict], station_id: str, cutoff_minute: int) -> dict[str, Any]:
@@ -72,6 +87,8 @@ def replay(events: list[dict], station_id: str, cutoff_minute: int) -> dict[str,
     evidence: dict[str, dict] = {}
     provenance: list[dict] = []
     prefix: list[str] = []
+    current_revision: dict[str, str] = {}
+    used_revision_ids: dict[str, set[str]] = {}
     prior_key = (-1, -1)
     for event in events:
         if set(event) != EVENT_KEYS:
@@ -99,6 +116,41 @@ def replay(events: list[dict], station_id: str, cutoff_minute: int) -> dict[str,
             if rid in reports and reports[rid] != payload:
                 raise ValueError("Conflicting redelivery of report identifier")
             reports.setdefault(rid, payload)
+            current_revision.setdefault(rid, "ORIGINAL")
+            used_revision_ids.setdefault(rid, {"ORIGINAL"})
+        elif etype == "REPORT_CORRECTED":
+            if not all(isinstance(payload[key], str) and payload[key]
+                       for key in ("report_id", "revision_id", "supersedes_revision_id", "correction_reason")):
+                raise ValueError("Correction identifiers and reason must be nonempty strings")
+            if payload["correction_reason"] != "CONTRIBUTOR_RECHECK":
+                raise ValueError("Unknown public correction reason")
+            rid = payload["report_id"]
+            if rid not in reports:
+                raise ValueError("Correction precedes original report")
+            if payload["supersedes_revision_id"] != current_revision[rid]:
+                raise ValueError("Correction supersedes unexpected revision")
+            if payload["revision_id"] in used_revision_ids[rid]:
+                raise ValueError("Invalid or repeated correction revision ID")
+            corrected = payload["corrected_report"]
+            if not isinstance(corrected, dict) or set(corrected) != EVENT_SCHEMAS["REPORT_DELIVERED"]:
+                raise ValueError("Corrected report contains unexpected or missing fields")
+            validate_report_payload(corrected)
+            previous = reports[rid]
+            if corrected["report_id"] != rid or corrected["station_id"] != station_id:
+                raise ValueError("Corrected report identity mismatch")
+            for immutable in ("contest_id", "contributor_id", "eligible_for_consensus", "evidence_ids"):
+                if corrected[immutable] != previous[immutable]:
+                    raise ValueError(f"Correction changes immutable field: {immutable}")
+            if (corrected["capture_minute"] < previous["capture_minute"]
+                or corrected["submission_minute"] < previous["submission_minute"]
+                or corrected["submission_minute"] > event["visible_minute"]):
+                raise ValueError("Invalid correction time ordering")
+            if all(corrected[k] == previous[k] for k in (
+                "claimed_candidate_votes", "claimed_valid_votes", "claimed_invalid_ballots", "claimed_ballots_cast")):
+                raise ValueError("Correction does not change any reported value")
+            reports[rid] = corrected
+            current_revision[rid] = payload["revision_id"]
+            used_revision_ids[rid].add(payload["revision_id"])
         elif etype == "REPORT_REDELIVERED":
             if payload["report_id"] not in reports:
                 raise ValueError("Redelivery precedes original report")

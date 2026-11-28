@@ -49,7 +49,7 @@ def write_world(world: GeneratedWorld, config: ScenarioConfig, root: str | Path)
             "python": platform.python_version(),
             "numpy": version("numpy"),
             "pyyaml": version("PyYAML"),
-            "simulator": "0.2.4",
+            "simulator": "0.2.5",
         },
         "counts": {
             "stations": len(world.truth),
@@ -61,13 +61,16 @@ def write_world(world: GeneratedWorld, config: ScenarioConfig, root: str | Path)
         "access_boundary": "Public prefix replay only; restricted records for post-decision evaluation.",
         "status": "Synthetic generation / implementation verification only; not H1-H5 experimental results.",
     }
-    if config.raw["schema_version"] == "0.5":
+    if config.raw["schema_version"] in ("0.5", "0.6"):
         coordinated = [x for x in world.hidden_labels if x["is_coordinated_manipulation"]]
         manifest["counts"].update({
             "coordinated_reports": len(coordinated),
             "coordination_groups": len({x["coordination_group_id"] for x in coordinated}),
             "coordinated_stations": len({x["station_id"] for x in coordinated}),
         })
+    if config.raw["schema_version"] == "0.6":
+        manifest["counts"]["corrected_reports"] = sum(bool(label["correction_labels"]) for label in world.hidden_labels)
+        manifest["counts"]["correction_events"] = sum(e["type"] == "REPORT_CORRECTED" for e in world.events)
     (root / "run_manifest.json").write_bytes(_json_bytes(manifest))
     return manifest
 
@@ -116,14 +119,14 @@ def verify_run(root: str | Path) -> dict:
             candidates,
         )
         assert label["matches_authentic_vector"] is expected_match
-        if manifest["schema_version"] in ("0.2", "0.3", "0.4", "0.5"):
+        if manifest["schema_version"] in ("0.2", "0.3", "0.4", "0.5", "0.6"):
             observed_totals = {k: report[k] for k in (
                 "claimed_valid_votes", "claimed_invalid_ballots", "claimed_ballots_cast"
             )}
             missing = missing_observation_fields(report["claimed_candidate_votes"], observed_totals, candidates)
             assert label["is_partial_observation"] is bool(missing)
             assert label["omitted_observation_fields"] == missing
-        if manifest["schema_version"] in ("0.3", "0.4", "0.5"):
+        if manifest["schema_version"] in ("0.3", "0.4", "0.5", "0.6"):
             authentic_totals = {
                 "claimed_valid_votes": true_record["valid_votes"],
                 "claimed_invalid_ballots": true_record["invalid_ballots"],
@@ -145,7 +148,7 @@ def verify_run(root: str | Path) -> dict:
             else:
                 assert label["requested_error_mechanism"] == "NONE"
                 assert label["generation_mechanism"] == "NONE"
-    if manifest["schema_version"] in ("0.4", "0.5"):
+    if manifest["schema_version"] in ("0.4", "0.5", "0.6"):
         from .diverse_errors import ERROR_FAMILIES
         origin_metadata: dict[tuple[str, str], tuple] = {}
         for label in labels:
@@ -198,7 +201,7 @@ def verify_run(root: str | Path) -> dict:
             assert a["station_id"] == b["station_id"] == event["station_id"]
             assert a["true_origin_group"] == b["true_origin_group"]
             assert event["payload"]["relation"] == "SHARED_DOCUMENTARY_ORIGIN"
-    if manifest["schema_version"] == "0.5":
+    if manifest["schema_version"] in ("0.5", "0.6"):
         from collections import defaultdict
         group_labels: dict[str, list[dict]] = defaultdict(list)
         group_targets: dict[str, tuple] = {}
@@ -244,4 +247,10 @@ def verify_run(root: str | Path) -> dict:
         assert sum(map(len, group_labels.values())) == manifest["counts"]["coordinated_reports"]
         assert len({members[0]["station_id"] for members in group_labels.values()}) == manifest["counts"]["coordinated_stations"]
         assert len({members[0]["station_id"] for members in group_labels.values()}) == len(group_labels)
+    if manifest["schema_version"] == "0.6":
+        from .event_emulator import replay
+        from .report_corrections import validate_generated_corrections
+        validate_generated_corrections(events, labels, truth_lookup, candidates, manifest["counts"])
+        for station_id in truth_lookup:
+            replay(events, station_id, cutoff_minute=max((e["visible_minute"] for e in events), default=0))
     return {"result": "PASS", "stations": len(truth), "reports": len(labels), "verified_files": len(manifest["sha256"])}

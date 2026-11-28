@@ -48,10 +48,11 @@ All labels, including actual origin groups and generation mechanisms, remain in 
 
 Use `configs/step1_diverse_errors.yaml` for a deterministic verification world. It sets `ordinary_error_probability: 1.0` and `manipulated_report_probability: 0.0` **only to exercise the implementation**, not as estimated prevalence. Its five weights are each `0.20`. Missingness remains independently configurable, in the same way as schema v0.2.
 
-## Run and verify (Windows PowerShell)
+## Run and verify
+
+From the project root directory:
 
 ```powershell
-cd C:\dev\hci-dec-research
 .\.venv\Scripts\python.exe -m pip install -e .
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m hci_dec.cli generate --config configs\step1_diverse_errors.yaml --out outputs\step1-errors

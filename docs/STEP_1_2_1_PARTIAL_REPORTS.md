@@ -60,7 +60,7 @@ The public replay API does not inspect authentic results or restricted labels. A
 
 ## Reproduction (Windows PowerShell)
 
-From `C:\dev\hci-dec-research`:
+From the project root directory:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -e .

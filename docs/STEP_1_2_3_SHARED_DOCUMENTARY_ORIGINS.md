@@ -94,7 +94,7 @@ the same underlying source.
 
 ## Reproduction on Windows PowerShell
 
-From `C:\dev\hci-dec-research`:
+From the project root directory:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -e .

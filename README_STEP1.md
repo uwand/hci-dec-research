@@ -2,7 +2,7 @@
 
 **Research prototype, not an operational election system.** This package introduces a small, reproducible synthetic electoral world as a verification milestone. Its numerical settings are illustrative, not empirical prevalence estimates. It does **not** implement the B0–B3 baseline comparators or the HCI-DEC method and produces **no H1–H5 empirical findings**.
 
-This starter is designed to be extracted into an **existing** `C:\dev\hci-dec-research` repository. It deliberately contains no `.venv`, no `requirements.txt`, no `.gitignore`, and no generated data, so the local setup is preserved.
+This starter is designed to be extracted into an **existing** project root directory repository. It deliberately contains no `.venv`, no `requirements.txt`, no `.gitignore`, and no generated data, so the local setup is preserved.
 
 ## Prerequisites
 
@@ -12,10 +12,9 @@ This starter is designed to be extracted into an **existing** `C:\dev\hci-dec-re
 
 ## Windows PowerShell — first run
 
-Open `C:\dev\hci-dec-research` in VS Code and run:
+Open the project root directory in VS Code and run:
 
 ```powershell
-cd C:\dev\hci-dec-research
 .\.venv\Scripts\python.exe -m pip install -e .
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m hci_dec.cli generate --config configs\step1_smoke.yaml --out outputs\step1-demo
@@ -80,4 +79,6 @@ The v0.1 workflow above remains a stable legacy verification scenario. Later inc
 
 - [Step 1.2.4: Coordinated Manipulations](docs/STEP_1_2_4_COORDINATED_MANIPULATIONS.md) — scenario schema `0.5`, synchronized deliberately false full vectors across eligible contributors, with sealed coordination labels.
 
-The current research package version is `0.2.4`. The original configuration `configs/step1_smoke.yaml` remains compatible. Execute `python -m pytest -q` in your selected environment before interpreting any generated fixture; none of these fixtures is an H1–H5 experimental result.
+- [Step 1.2.5: Report Corrections and Temporal Revision](docs/STEP_1_2_5_REPORT_CORRECTIONS.md) — scenario schema `0.6`, append-only correction events with time-cutoff replay and restricted revision labels.
+
+The current research package version is `0.2.5`. The original configuration `configs/step1_smoke.yaml` remains compatible. Execute `python -m pytest -q` in your selected environment before interpreting any generated fixture; none of these fixtures is an H1–H5 experimental result.

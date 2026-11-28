@@ -1,0 +1,65 @@
+# Synthetic implementation check only: not empirical study parameters.
+schema_version: '0.6'
+scenario_id: STEP1-REPORT-CORRECTIONS
+master_seed: 20261126
+contest:
+  contest_id: DEMO-PRESIDENTIAL
+  rule_set: single_choice
+  candidates:
+  - A
+  - B
+  - C
+stations:
+  count: 12
+  regions: 3
+  registered_voters_range:
+  - 300
+  - 800
+  turnout_rate_range:
+  - 0.55
+  - 0.85
+  invalid_rate_range:
+  - 0.01
+  - 0.05
+contributors:
+  per_station_range:
+  - 2
+  - 8
+  fair_like_eligibility_probability: 1.0
+reporting:
+  manipulated_report_probability: 0.0
+  ordinary_error_probability: 0.75
+  shared_origin_probability: 0.0
+  provenance_disclosure_probability: 0.0
+  partial_report_probability: 0.7
+  candidate_omission_probability: 0.4
+  summary_omission_probability: 0.2
+  ordinary_error_type_weights:
+    CANDIDATE_SWAP: 0.2
+    SINGLE_COUNT_OFFSET: 0.2
+    DIGIT_SUBSTITUTION: 0.2
+    BALANCED_TRANSFER: 0.2
+    SUMMARY_COUNT_OFFSET: 0.2
+  document_source_error_probability: 0.5
+  document_source_error_type_weights:
+    CANDIDATE_SWAP: 0.2
+    SINGLE_COUNT_OFFSET: 0.2
+    DIGIT_SUBSTITUTION: 0.2
+    BALANCED_TRANSFER: 0.2
+    SUMMARY_COUNT_OFFSET: 0.2
+  coordinated_station_probability: 0.0
+  coordinated_participant_fraction: 0.8
+  coordinated_min_participants: 2
+  coordinated_vote_transfer_range:
+  - 1
+  - 5
+  report_correction_probability: 1.0
+network:
+  outage_probability: 0.2
+  max_extra_delay_minutes: 90
+  duplicate_delivery_probability: 0.3
+  evidence_delay_minutes: 15
+  disclosure_delay_minutes: 35
+  correction_delay_minutes_range:
+  - 2
+  - 12

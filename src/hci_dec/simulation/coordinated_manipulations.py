@@ -62,8 +62,8 @@ def apply_coordinated_manipulations(
     timing and its documentary source membership. Deliberate falsification
     takes precedence over that participant's original individual error draw.
     """
-    if config.raw["schema_version"] != "0.5":
-        raise ValueError("Coordinated manipulation overlay requires schema_version 0.5")
+    if config.raw["schema_version"] not in ("0.5", "0.6"):
+        raise ValueError("Coordinated manipulation overlay requires schema_version 0.5 or 0.6")
     rep_cfg = config.raw["reporting"]
     candidates = config.candidates
     reports_by_station: dict[str, list[dict]] = defaultdict(list)
