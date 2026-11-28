@@ -15,6 +15,7 @@ from .consensus.b0 import decide_b0
 from .consensus.b1 import decide_b1
 from .consensus.b2 import decide_b2
 from .consensus.b3 import decide_b3
+from .consensus.integration import run_baselines, run_baseline_batch, verify_baseline_batch
 
 
 def main() -> None:
@@ -55,6 +56,17 @@ def main() -> None:
     b3.add_argument("--public-dir", required=True, help="Public contest, stations and events directory")
     b3.add_argument("--station", required=True)
     b3.add_argument("--cutoff", required=True, type=int)
+    all_methods = command.add_parser("consensus-all", help="Compare B0--B3 on one public event prefix")
+    all_methods.add_argument("--public-dir", required=True)
+    all_methods.add_argument("--station", required=True)
+    all_methods.add_argument("--cutoff", required=True, type=int)
+    batch = command.add_parser("baseline-batch", help="Commit B0--B3 paired public-only decision logs")
+    batch.add_argument("--plan-dir", required=True, help="Generated S0--S7 plan directory")
+    batch.add_argument("--out", required=True, help="Fresh directory for deterministic batch artifacts")
+    batch.add_argument("--cutoffs", required=True, type=int, nargs="+", help="Nonnegative synthetic-minute cutoffs")
+    batch_check = command.add_parser("baseline-verify", help="Verify stored B0--B3 logs by public-only replay")
+    batch_check.add_argument("--run", required=True, help="Existing baseline-batch output directory")
+    batch_check.add_argument("--plan-dir", required=True, help="The original generated scenario plan")
     args = parser.parse_args()
     if args.command == "generate":
         config = ScenarioConfig.load(args.config)
@@ -92,6 +104,13 @@ def main() -> None:
     elif args.command == "consensus-b3":
         context = load_public_context(args.public_dir, args.station, args.cutoff)
         print(json.dumps(decide_b3(context).to_dict(), ensure_ascii=False, indent=2, sort_keys=True))
+    elif args.command == "consensus-all":
+        context = load_public_context(args.public_dir, args.station, args.cutoff)
+        print(json.dumps(run_baselines(context), ensure_ascii=False, indent=2, sort_keys=True))
+    elif args.command == "baseline-batch":
+        print(json.dumps(run_baseline_batch(args.plan_dir, args.out, args.cutoffs), indent=2, sort_keys=True))
+    elif args.command == "baseline-verify":
+        print(json.dumps(verify_baseline_batch(args.plan_dir, args.run), indent=2, sort_keys=True))
     elif args.command == "audit-step1":
         result = audit_plan(args.run)
         paths = write_audit(result, args.out)

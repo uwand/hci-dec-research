@@ -10,6 +10,7 @@ src/hci_dec/consensus/b2.py
 src/hci_dec/consensus/b3.py
 src/hci_dec/consensus/checks.py
 src/hci_dec/consensus/contracts.py
+src/hci_dec/consensus/integration.py
 src/hci_dec/consensus/runner.py
 src/hci_dec/simulation/__init__.py
 src/hci_dec/simulation/config.py
@@ -32,6 +33,7 @@ src/hci_dec_research.egg-info/dependency_links.txt
 src/hci_dec_research.egg-info/entry_points.txt
 src/hci_dec_research.egg-info/requires.txt
 src/hci_dec_research.egg-info/top_level.txt
+tests/test_baseline_integration.py
 tests/test_consensus_b0.py
 tests/test_consensus_b1.py
 tests/test_consensus_b2.py
