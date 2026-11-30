@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hci-dec-research"
-version = "0.3.4"
-description = "HCI-DEC synthetic electoral simulator and research consensus baselines"
+version = "0.4.0"
+description = "HCI-DEC simulator, consensus baselines, and observable-only hybrid architecture contracts"
 readme = "README_STEP1.md"
 requires-python = ">=3.11"
 dependencies = ["numpy>=2.1", "PyYAML>=6.0"]

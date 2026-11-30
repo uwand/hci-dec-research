@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hci-dec:hybrid:inspection:v0.1",
+  "title": "HCI-DEC Hybrid Architecture Inspection v0.1",
+  "description": "Contract-only public snapshot inspection. This is NOT an inference decision.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version", "method_id", "model_version", "contest_id", "station_id",
+    "cutoff_minute", "snapshot_sha256", "observation_counts", "execution_status",
+    "assessment_status", "decision_status", "information_boundary", "stages", "scientific_scope"
+  ],
+  "properties": {
+    "contract_version": { "const": "0.1" },
+    "method_id": { "const": "HCI-DEC" },
+    "model_version": { "type": "string", "minLength": 1 },
+    "contest_id": { "type": "string", "minLength": 1 },
+    "station_id": { "type": "string", "minLength": 1 },
+    "cutoff_minute": { "type": "integer", "minimum": 0 },
+    "snapshot_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "observation_counts": {
+      "type": "object", "additionalProperties": false,
+      "required": ["reports", "eligible_reports", "evidence", "disclosed_origin_links", "event_prefix"],
+      "properties": {
+        "reports": {"type": "integer", "minimum": 0},
+        "eligible_reports": {"type": "integer", "minimum": 0},
+        "evidence": {"type": "integer", "minimum": 0},
+        "disclosed_origin_links": {"type": "integer", "minimum": 0},
+        "event_prefix": {"type": "integer", "minimum": 0}
+      }
+    },
+    "execution_status": {"const": "CONTRACTS_ONLY"},
+    "assessment_status": {"const": "NOT_EXECUTED"},
+    "decision_status": {"const": "NOT_EXECUTED"},
+    "information_boundary": {"const": "PUBLIC_STATION_CONTEST_AND_TIME_VISIBLE_EVENTS_ONLY"},
+    "stages": {
+      "type": "array", "minItems": 8, "maxItems": 8,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["stage_id", "responsibility", "input_types", "output_types", "thesis_section", "implemented"],
+        "properties": {
+          "stage_id": {"type": "string", "minLength": 1},
+          "responsibility": {"type": "string", "minLength": 1},
+          "input_types": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "output_types": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "thesis_section": {"type": "string", "minLength": 1},
+          "implemented": {"const": false}
+        }
+      }
+    },
+    "scientific_scope": {"type": "string", "minLength": 1}
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hci-dec:hybrid:decision:v0.1",
+  "title": "HCI-DEC Hybrid Decision Certificate v0.1",
+  "description": "Future inference output. Structural validation cannot prove decision correctness or probability calibration.",
+  "type": "object", "additionalProperties": false,
+  "required": ["method_id", "contract_version", "contest_id", "station_id", "cutoff_minute", "status", "reason", "candidate_votes", "sufficiency", "explanation"],
+  "properties": {
+    "method_id": {"const": "HCI-DEC"},
+    "contract_version": {"const": "0.1"},
+    "contest_id": {"type": "string", "minLength": 1},
+    "station_id": {"type": "string", "minLength": 1},
+    "cutoff_minute": {"type": "integer", "minimum": 0},
+    "status": {"enum": ["VALIDATED", "PROVISIONAL", "ABSTAIN", "REVIEW"]},
+    "reason": {"type": "string", "minLength": 1},
+    "candidate_votes": {"anyOf": [
+      {"type": "null"},
+      {"type": "object", "minProperties": 1, "additionalProperties": {"type": "integer", "minimum": 0}}
+    ]},
+    "sufficiency": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "rule_version", "blocking_reasons"],
+      "properties": {
+        "status": {"enum": ["PASS", "FAIL", "UNKNOWN"]},
+        "rule_version": {"type": "string", "minLength": 1},
+        "blocking_reasons": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "explanation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["explanation_version", "snapshot_sha256", "inference_rule_version", "model_version", "constraint_checks", "report_ids", "evidence_ids", "disclosed_origin_pairs", "alternative_vectors", "caveats", "event_prefix_ids"],
+      "properties": {
+        "explanation_version": {"type": "string", "minLength": 1},
+        "snapshot_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "inference_rule_version": {"type": "string", "minLength": 1},
+        "model_version": {"type": "string", "minLength": 1},
+        "constraint_checks": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["subject_id", "check_id", "status", "rule_version"],
+            "properties": {
+              "subject_id": {"type": "string", "minLength": 1},
+              "check_id": {"type": "string", "minLength": 1},
+              "status": {"enum": ["PASS", "FAIL", "UNKNOWN"]},
+              "rule_version": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "report_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "evidence_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "disclosed_origin_pairs": {"type": "array", "uniqueItems": true, "items": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 2, "maxItems": 2}},
+        "alternative_vectors": {"type": "array", "items": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}},
+        "caveats": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "event_prefix_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"enum": ["VALIDATED", "PROVISIONAL"]}}}, "then": {"properties": {"candidate_votes": {"type": "object", "minProperties": 1}}}},
+    {"if": {"properties": {"status": {"enum": ["ABSTAIN", "REVIEW"]}}}, "then": {"properties": {"candidate_votes": {"type": "null"}}}}
+  ]
+}

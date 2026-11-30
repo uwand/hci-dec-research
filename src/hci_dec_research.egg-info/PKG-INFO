@@ -1,7 +1,7 @@
 Metadata-Version: 2.4
 Name: hci-dec-research
-Version: 0.3.4
-Summary: HCI-DEC synthetic electoral simulator and research consensus baselines
+Version: 0.4.0
+Summary: HCI-DEC simulator, consensus baselines, and observable-only hybrid architecture contracts
 Requires-Python: >=3.11
 Description-Content-Type: text/markdown
 Requires-Dist: numpy>=2.1
@@ -165,6 +165,20 @@ of electoral accuracy. A separate post-decision evaluator is still required.
 See [Baseline integration and verification](docs/STEP_2_5_BASELINE_INTEGRATION_VERIFICATION.md)
 for precise batch schemas, source hashes, temporal pairing, negative tests,
 scientific limitations and instructions for reproduction.
+
+## HCI-DEC hybrid architecture contracts (Step 3.1)
+
+The first hybrid-prototype module provides **observable-only, immutable contracts** for HCI-DEC and a documented eight-stage architecture. It reuses the exact same time-bounded `ConsensusContext` as B0–B3; for a matching station/cutoff, `hybrid-inspect` and `consensus-all` share the same canonical snapshot SHA-256 fingerprint. All hybrid stages remain **contract-only** in this release; no intelligent decision, report-risk probability or H1–H5 measurement is produced.
+
+From the project root directory (Windows PowerShell):
+
+```powershell
+.\.venv\Scripts\python.exe -m hci_dec.cli hybrid-inspect --public-dir outputs\step1-scenarios\S3\replicate-0001\public --station ST-0001 --cutoff 1000
+.\.venv\Scripts\python.exe -m hci_dec.cli hybrid-inspect --public-dir outputs\step1-scenarios\S3\replicate-0001\public --station ST-0001 --cutoff 0
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+The inspection output is explicitly labeled `CONTRACTS_ONLY` and `NOT_EXECUTED`. Model training, probability calibration, evidence-based acceptance and restricted post-decision evaluation are not implemented by this command. See [Step 3.1 — Hybrid Architecture and Contracts](docs/STEP_3_1_HYBRID_ARCHITECTURE_CONTRACTS.md) and the [portable inspection schema](docs/schemas/hybrid_inspection_v0_1.schema.json) for exact interface details.
 
 ## Earlier generator features
 
