@@ -1,6 +1,6 @@
 # HCI-DEC Research — Synthetic Electoral Simulator
 
-**Package version:** 0.4.2  
+**Package version:** 0.4.3  
 **Generator schema:** 0.1–0.6  
 **Scenario-plan schema:** 0.1
 
@@ -207,3 +207,14 @@ From the project root directory (Windows PowerShell):
 ```
 
 See [Step 3.3 — Fraud-Risk Inference](docs/STEP_3_3_FRAUD_RISK_INFERENCE.md) for the component implementation status, exact screening rules, semantic restrictions and deferred calibration requirements.
+
+
+## Step 3.4 — Intelligent consensus and abstention
+
+`hybrid-consensus` executes a restricted Chapter 7 decision operator on the same public context as B0–B3. It generates feasible complete candidate-vote hypotheses, retains an unresolved outside state, evaluates descriptive group-support sensitivity, represents claim conflicts, and applies typed sufficiency and status precedence. A finite, explicitly supplied conditional model family can be evaluated through the Python API using coherent priors and joint likelihoods, posterior bounds and a common-model robust margin. No default model is fitted or calibrated; the CLI therefore produces only `PROVISIONAL`, `ABSTAIN`, or `REVIEW`, not automatic validation. The Step 3.3 score is not a probability or a source reliability estimate.
+
+```powershell
+.\.venv\Scripts\python.exe -m hci_dec.cli hybrid-consensus --public-dir outputs\step1-scenarios\S4\replicate-0001\public --station ST-0001 --cutoff 1000
+```
+
+See [Step 3.4 — Intelligent Consensus and Abstention](docs/STEP_3_4_INTELLIGENT_CONSENSUS.md) for the mathematical rules, conditional-model interface, status semantics, development-policy assumptions and deferred scientific work. The existing baseline and assessment-only commands remain unchanged. This milestone does not establish H1–H5 performance.

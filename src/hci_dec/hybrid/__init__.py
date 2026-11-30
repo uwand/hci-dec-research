@@ -21,7 +21,13 @@ from .risk import (
 )
 from .risk_runner import inspect_risk_snapshot
 
+from .consensus import (ConsensusPolicy, ConditionalModel, ConditionalModelFamily,
+                        decide_hybrid_consensus, robust_assessments, grounded_extension)
+from .consensus_runner import inspect_consensus_snapshot
+
 __all__ = [
+    "ConsensusPolicy", "ConditionalModel", "ConditionalModelFamily",
+    "decide_hybrid_consensus", "robust_assessments", "grounded_extension", "inspect_consensus_snapshot",
     "HYBRID_CONTRACT_VERSION", "MODEL_VERSION", "STAGES", "DecisionStatus", "CheckStatus",
     "HybridInput", "IntegrityFinding", "AnomalyAssessment", "EvidenceQuality",
     "ReportRiskEstimate", "SupportBound", "SufficiencyAssessment", "ExplanationCertificate",

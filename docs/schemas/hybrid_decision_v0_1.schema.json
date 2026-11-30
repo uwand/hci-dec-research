@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:hci-dec:hybrid:decision:v0.1",
   "title": "HCI-DEC Hybrid Decision Certificate v0.1",
-  "description": "Future inference output. Structural validation cannot prove decision correctness or probability calibration.",
+  "description": "Typed decision output. Structural validation cannot prove decision correctness or probability calibration.",
   "type": "object", "additionalProperties": false,
   "required": ["method_id", "contract_version", "contest_id", "station_id", "cutoff_minute", "status", "reason", "candidate_votes", "sufficiency", "explanation"],
   "properties": {

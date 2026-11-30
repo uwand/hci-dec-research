@@ -1,0 +1,960 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hci-dec:hybrid-consensus:0.1",
+  "title": "HCI-DEC Step 3.4 Consensus Assessment",
+  "description": "Descriptive decision support or explicit conditional model-family acceptance; not calibrated inference.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "method_id",
+    "model_version",
+    "contest_id",
+    "station_id",
+    "cutoff_minute",
+    "snapshot_sha256",
+    "observation_counts",
+    "stage_id",
+    "decision_rule",
+    "execution_status",
+    "executed_stages",
+    "assessment_status",
+    "decision_status",
+    "decision",
+    "calibration_status",
+    "probabilistic_risk_inference_status",
+    "probabilistic_hypothesis_inference_status",
+    "report_manipulation_probabilities",
+    "vector_authenticity_probabilities",
+    "model_family_version",
+    "conditional_models",
+    "outside_hypothesis",
+    "candidate_generation",
+    "numerical_tolerance",
+    "policy_semantics",
+    "rejected_infeasible_vectors",
+    "hypotheses",
+    "descriptive_support_semantics",
+    "provenance_scenario_scope",
+    "acceptance_set",
+    "descriptive_leader_id",
+    "mandatory_review",
+    "conflicts",
+    "argumentation",
+    "observed_provenance",
+    "documentary_assessment",
+    "screening",
+    "review_policy",
+    "scientific_scope"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "0.1"
+    },
+    "method_id": {
+      "const": "HCI-DEC"
+    },
+    "model_version": {
+      "const": "consensus-0.1"
+    },
+    "contest_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "station_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cutoff_minute": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "observation_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reports",
+        "eligible_reports",
+        "evidence",
+        "disclosed_origin_links",
+        "event_prefix"
+      ],
+      "properties": {
+        "reports": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "eligible_reports": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evidence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "disclosed_origin_links": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "event_prefix": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "stage_id": {
+      "const": "CONSENSUS"
+    },
+    "decision_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimum_lower_probability",
+        "minimum_robust_margin",
+        "minimum_documentary_grade",
+        "minimum_documented_groups",
+        "version"
+      ],
+      "properties": {
+        "minimum_lower_probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minimum_robust_margin": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "minimum_documentary_grade": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minimum_documented_groups": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "version": {
+          "const": "consensus-0.1"
+        }
+      }
+    },
+    "execution_status": {
+      "enum": [
+        "CONDITIONAL_MODEL_CONSENSUS",
+        "DESCRIPTIVE_DECISION_SUPPORT_ONLY"
+      ]
+    },
+    "executed_stages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "assessment_status": {
+      "const": "EXECUTED"
+    },
+    "decision_status": {
+      "enum": [
+        "VALIDATED",
+        "PROVISIONAL",
+        "ABSTAIN",
+        "REVIEW"
+      ]
+    },
+    "decision": {
+      "$ref": "urn:hci-dec:hybrid:decision:v0.1"
+    },
+    "calibration_status": {
+      "const": "NOT_PERFORMED"
+    },
+    "probabilistic_risk_inference_status": {
+      "const": "NOT_EXECUTED"
+    },
+    "probabilistic_hypothesis_inference_status": {
+      "enum": [
+        "CONDITIONAL_MODEL_ONLY",
+        "UNAVAILABLE"
+      ]
+    },
+    "report_manipulation_probabilities": {
+      "type": "null"
+    },
+    "vector_authenticity_probabilities": {
+      "anyOf": [
+        {
+          "type": "object",
+          "minProperties": 2,
+          "additionalProperties": {
+            "$ref": "#/$defs/bound"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "model_family_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "conditional_models": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/model"
+          },
+          "minItems": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "outside_hypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hypothesis_id",
+        "probability_defined"
+      ],
+      "properties": {
+        "hypothesis_id": {
+          "const": "OUTSIDE"
+        },
+        "probability_defined": {
+          "type": "boolean"
+        }
+      }
+    },
+    "candidate_generation": {
+      "const": "OBSERVED_COMPLETE_ELIGIBLE_FEASIBLE_ONLY"
+    },
+    "numerical_tolerance": {
+      "const": 1e-12
+    },
+    "policy_semantics": {
+      "const": "ILLUSTRATIVE_UNCALIBRATED_DEVELOPMENT_POLICY"
+    },
+    "rejected_infeasible_vectors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "hypotheses": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/hypothesis"
+      }
+    },
+    "descriptive_support_semantics": {
+      "const": "UNWEIGHTED_GROUP_COMPATIBILITY_SCENARIO_SENSITIVITY_NOT_PROBABILITY"
+    },
+    "provenance_scenario_scope": {
+      "enum": [
+        "SUPPLIED_MODEL_PARTITIONS",
+        "TWO_ILLUSTRATIVE_EXTREMES_NOT_EXHAUSTIVE"
+      ]
+    },
+    "acceptance_set": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "maxItems": 1,
+          "uniqueItems": true
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "descriptive_leader_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mandatory_review": {
+      "type": "boolean"
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/conflict"
+      }
+    },
+    "argumentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "arguments",
+        "attacks",
+        "grounded_extension"
+      ],
+      "properties": {
+        "arguments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/argument"
+          }
+        },
+        "attacks": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "grounded_extension": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "observed_provenance": {
+      "$ref": "urn:hci-dec:hybrid-evidence:0.1#/$defs/provenance"
+    },
+    "documentary_assessment": {
+      "$ref": "urn:hci-dec:hybrid-evidence:0.1"
+    },
+    "screening": {
+      "$ref": "urn:hci-dec:hybrid-risk-screen:0.1"
+    },
+    "review_policy": {
+      "const": "VISIBLE_QUALITY_QUALIFIED_NONFAILING_REPORT_CONTRADICTION_WITHIN_DISCLOSED_COMPONENT"
+    },
+    "scientific_scope": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "$defs": {
+    "bound": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hypothesis_id",
+        "lower",
+        "upper",
+        "uncertainty_model_version"
+      ],
+      "properties": {
+        "hypothesis_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lower": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "upper": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "uncertainty_model_version": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "group": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "report_ids",
+        "compatible_report_ids",
+        "opposing_report_ids",
+        "internally_conflicting",
+        "weight",
+        "compatibility",
+        "documented_complete_support"
+      ],
+      "properties": {
+        "report_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "compatible_report_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "opposing_report_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "internally_conflicting": {
+          "type": "boolean"
+        },
+        "weight": {
+          "const": 1.0
+        },
+        "compatibility": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "documented_complete_support": {
+          "type": "boolean"
+        }
+      }
+    },
+    "conflict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "report_ids",
+        "candidate_ids",
+        "disclosed_common_origin",
+        "evidence_ids",
+        "mandatory_review"
+      ],
+      "properties": {
+        "report_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "candidate_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "disclosed_common_origin": {
+          "type": "boolean"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "mandatory_review": {
+          "type": "boolean"
+        }
+      }
+    },
+    "argument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "report_id",
+        "candidate_votes",
+        "evidence_ids",
+        "observed_origin_group",
+        "rule_version"
+      ],
+      "properties": {
+        "report_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_votes": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "observed_origin_group": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "rule_version": {
+          "const": "consensus-0.1"
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_id",
+        "origin_groups",
+        "prior",
+        "likelihood",
+        "posterior",
+        "justification",
+        "outside_definition"
+      ],
+      "properties": {
+        "model_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin_groups": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        },
+        "prior": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "likelihood": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "posterior": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "justification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outside_definition": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scenario_id",
+        "groups",
+        "descriptive_support",
+        "documented_complete_groups"
+      ],
+      "properties": {
+        "scenario_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/group"
+          }
+        },
+        "descriptive_support": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "documented_complete_groups": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "hypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hypothesis_id",
+        "candidate_votes",
+        "descriptive_support_lower",
+        "descriptive_support_upper",
+        "support_scenarios",
+        "gates",
+        "sufficiency_status",
+        "posterior_bound",
+        "robust_margin",
+        "accepted"
+      ],
+      "properties": {
+        "hypothesis_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_votes": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "descriptive_support_lower": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "descriptive_support_upper": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "support_scenarios": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scenario"
+          }
+        },
+        "gates": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "context",
+            "evidence",
+            "provenance",
+            "conflict"
+          ],
+          "properties": {
+            "context": {
+              "enum": [
+                "PASS",
+                "FAIL",
+                "UNKNOWN"
+              ]
+            },
+            "evidence": {
+              "enum": [
+                "PASS",
+                "FAIL",
+                "UNKNOWN"
+              ]
+            },
+            "provenance": {
+              "enum": [
+                "PASS",
+                "FAIL",
+                "UNKNOWN"
+              ]
+            },
+            "conflict": {
+              "enum": [
+                "PASS",
+                "FAIL",
+                "UNKNOWN"
+              ]
+            }
+          }
+        },
+        "sufficiency_status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNKNOWN"
+          ]
+        },
+        "posterior_bound": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/bound"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "robust_margin": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "accepted": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision_status": {
+            "const": "VALIDATED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "status": {
+                "const": "VALIDATED"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision_status": {
+            "const": "PROVISIONAL"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "status": {
+                "const": "PROVISIONAL"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision_status": {
+            "const": "ABSTAIN"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "status": {
+                "const": "ABSTAIN"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision_status": {
+            "const": "REVIEW"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "properties": {
+              "status": {
+                "const": "REVIEW"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_status": {
+            "const": "DESCRIPTIVE_DECISION_SUPPORT_ONLY"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "decision_status": {
+            "enum": [
+              "PROVISIONAL",
+              "ABSTAIN",
+              "REVIEW"
+            ]
+          },
+          "probabilistic_hypothesis_inference_status": {
+            "const": "UNAVAILABLE"
+          },
+          "conditional_models": {
+            "type": "null"
+          },
+          "model_family_version": {
+            "type": "null"
+          },
+          "vector_authenticity_probabilities": {
+            "type": "null"
+          },
+          "acceptance_set": {
+            "type": "null"
+          },
+          "outside_hypothesis": {
+            "properties": {
+              "probability_defined": {
+                "const": false
+              }
+            }
+          },
+          "hypotheses": {
+            "items": {
+              "properties": {
+                "posterior_bound": {
+                  "type": "null"
+                },
+                "robust_margin": {
+                  "type": "null"
+                },
+                "accepted": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "conditional_models": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/model"
+            },
+            "minItems": 1
+          },
+          "probabilistic_hypothesis_inference_status": {
+            "const": "CONDITIONAL_MODEL_ONLY"
+          },
+          "model_family_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "vector_authenticity_probabilities": {
+            "type": "object"
+          },
+          "acceptance_set": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "maxItems": 1
+          },
+          "outside_hypothesis": {
+            "properties": {
+              "probability_defined": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
