@@ -21,7 +21,22 @@ It supports the following operations within one station–contest and a specifie
 
 **No** source reliability parameter, postulated source independence, report manipulation probability, station-vector authenticity posterior, risk decision or HCI-DEC consensus decision is computed in this step.
 
-## 2. Information-access boundary
+## 2. Implemented Functional Components
+
+Step 3.2 implements the following functional components:
+
+| Component | Implemented functionality |
+|---|---|
+| **Evidence Quality Assessment** | Documentary feature extraction and descriptive type-1 fuzzy memberships |
+| **Report–Evidence Association** | Available, pending, and missing documentary evidence |
+| **Report Completeness Assessment** | Explicit candidate-score completeness without imputation |
+| **Observable Provenance Graph** | Connected components from disclosed documentary-origin relations |
+| **Dependence and Contradiction Reasoning** | Detection of conflicting claims within observed provenance components |
+| **Temporal Reasoning and Traceability** | Cutoff-aware observations, deterministic assessments, and snapshot fingerprints |
+
+These components provide descriptive evidence and provenance assessments based exclusively on authorized observable information. They do not perform probabilistic fraud-risk inference or intelligent electoral consensus.
+
+## 3. Information-access boundary
 
 The CLI runs on:
 
@@ -38,7 +53,7 @@ An `EvidenceProvenanceResult` includes the same observable snapshot digest as th
 
 The `hybrid-inspect` command remains the Step 3.1 **architecture snapshot** (`CONTRACTS_ONLY`): it is intentionally retained for backward compatibility. The new `hybrid-evidence` command reports the executable `EVIDENCE` stage (`ASSESSMENT_STATUS: EXECUTED`) while the other hybrid stages remain outside this release.
 
-## 3. Evidence quality: feature values and descriptive memberships
+## 4. Evidence quality: feature values and descriptive memberships
 
 For each delivered synthetic documentary surrogate, the public observable record currently contains:
 
@@ -64,7 +79,7 @@ The fixed engineering defaults are `low = 0.25` and `high = 0.75`, with `0 <= lo
 
 These outputs must **never** be interpreted as percentages of documentary authenticity, voter-result correctness, observer honesty, or electoral manipulation.
 
-## 4. Report-to-evidence linkage and missingness
+## 5. Report-to-evidence linkage and missingness
 
 Each effective report lists its **declared** evidence IDs. The stage separates:
 
@@ -78,7 +93,7 @@ Each effective report lists its **declared** evidence IDs. The stage separates:
 
 The normalized public contract currently requires legibility and completeness values for **delivered** evidence surrogates. Future evidence formats may include unknown feature coordinates: the `EvidenceQuality` contract already permits `None`; a future schema revision will need to specify how partial delivered features propagate to membership calculations. No claim is made that the simulator's surrogate attributes represent image-processing measurements on actual documents.
 
-## 5. Observable provenance and dependence
+## 6. Observable provenance and dependence
 
 `disclosed-origin-0.1` constructs a graph whose vertices are **visible reports** and whose undirected edges are **already disclosed** `SHARED_DOCUMENTARY_ORIGIN` relations. It finds transitive connected components in deterministic report-ID order. Reports ineligible for consensus may connect other reports through a disclosed origin path, but their vote claims do not establish consensus support or create eligibility. Report numerical equality, shared contributor characteristics or equal quality grades are **not** treated as an origin link.
 
@@ -95,13 +110,13 @@ For `CONSISTENT_COMPLETE_VECTOR`, `compatible_complete_vector` is **only an inte
 
 Observed components are **not certified independent origins**. Missing provenance edges leave dependence unknown. This is especially important for coordinated manipulations that imitate separate documentary origins; the future uncertainty operator must address unobserved dependence with explicit model assumptions and sensitivity analysis.
 
-## 6. Temporal interpretation
+## 7. Temporal interpretation
 
 Only information received by `cutoff_minute` is admissible. A provenance edge disclosed after the cutoff must not appear in the result or connect components retroactively. A delivered document changes quality visibility only from its delivery event onward. Report corrections are processed by the existing append-only replay engine: the visible effective report may change at a later cutoff, and prior snapshots remain reproducible.
 
 A fixed reproducible fixture demonstrates delayed provenance disclosure for station `ST-0006` in `configs/step1_shared_origins.yaml`: no disclosed links are available at synthetic minute 52; two become available at minute 53. This verifies time-gating, **not** the effectiveness of a fraud detector.
 
-## 7. Public CLI
+## 8. Public CLI
 
 From the project root directory (Windows PowerShell):
 
@@ -120,13 +135,13 @@ To compare information-access parity on the same source:
 
 All commands should report the same `snapshot_sha256`. The hybrid evidence stage returns `execution_status: EVIDENCE_AND_PROVENANCE_ONLY`, `assessment_status: EXECUTED`, and `decision_status: NOT_EXECUTED`. Its JSON structure is documented in [`schemas/hybrid_evidence_v0_1.schema.json`](schemas/hybrid_evidence_v0_1.schema.json); the schema also provides a language-independent target for future JVM implementations.
 
-## 8. Verification coverage
+## 9. Verification coverage
 
 The automated checks cover frozen contracts; input type validation; fuzzy membership boundaries and invalid settings; null versus zero semantics; report/document linkage; candidate missingness; visible/pending evidence; component transitivity; contradictions; partial components; noneligible bridges; deterministic ordering; consistency with B3's **observable** origin partition; cutoff-gated provenance; corrected reports; JSON serialization; CLI help and invocation; and public-directory-only operation. All pre-existing baseline tests remain part of the regression suite.
 
 Tests of these deterministic operations are **engineering evidence**. They do not estimate uncertainty of H1–H5, establish calibration, prove actual source independence or provide a scientific estimate of performance.
 
-## 9. Limitations and next interfaces
+## 10. Limitations and next interfaces
 
 - Current observed evidence fields are synthetic surrogate grades; real image analysis, metadata verification and independent document authentication are absent.
 - The type-1 memberships are explicitly **illustrative and uncalibrated**; they do not implement interval type-2 inference or rough-set classification from Chapter 6 §6.6 in full.
