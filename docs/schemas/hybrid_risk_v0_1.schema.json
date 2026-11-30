@@ -1,0 +1,403 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hci-dec:hybrid-risk-screen:0.1",
+  "title": "HCI-DEC Step 3.3 Uncalibrated Report-Level Risk Screening",
+  "description": "Observable-only deterministic integrity checks and anomaly screening; never a calibrated manipulation probability or station-vector authenticity posterior.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "method_id",
+    "model_version",
+    "contest_id",
+    "station_id",
+    "cutoff_minute",
+    "snapshot_sha256",
+    "observation_counts",
+    "stage_id",
+    "executed_stages",
+    "execution_status",
+    "assessment_status",
+    "decision_status",
+    "calibration_status",
+    "probabilistic_risk_inference_status",
+    "report_manipulation_probabilities",
+    "vector_authenticity_probabilities",
+    "screening_rule",
+    "scientific_scope",
+    "reports"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "0.1"
+    },
+    "method_id": {
+      "const": "HCI-DEC"
+    },
+    "model_version": {
+      "const": "risk-screen-0.1"
+    },
+    "contest_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "station_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cutoff_minute": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "observation_counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reports",
+        "eligible_reports",
+        "evidence",
+        "disclosed_origin_links",
+        "event_prefix"
+      ],
+      "properties": {
+        "reports": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "eligible_reports": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evidence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "disclosed_origin_links": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "event_prefix": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "stage_id": {
+      "const": "RISK_SCREENING"
+    },
+    "executed_stages": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "const": "INTEGRITY"
+        },
+        {
+          "const": "PATTERNS"
+        },
+        {
+          "const": "EVIDENCE"
+        },
+        {
+          "const": "RISK_SCREENING"
+        }
+      ],
+      "minItems": 4,
+      "maxItems": 4,
+      "items": false
+    },
+    "execution_status": {
+      "const": "DESCRIPTIVE_UNCALIBRATED_SCREENING_ONLY"
+    },
+    "assessment_status": {
+      "const": "EXECUTED"
+    },
+    "decision_status": {
+      "const": "NOT_EXECUTED"
+    },
+    "calibration_status": {
+      "const": "NOT_PERFORMED"
+    },
+    "probabilistic_risk_inference_status": {
+      "const": "NOT_EXECUTED"
+    },
+    "report_manipulation_probabilities": {
+      "type": "null"
+    },
+    "vector_authenticity_probabilities": {
+      "type": "null"
+    },
+    "screening_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule_version",
+        "integrity_weight",
+        "pattern_weight",
+        "documentary_weight",
+        "candidate_disagreement_scale",
+        "weights_semantics"
+      ],
+      "properties": {
+        "rule_version": {
+          "const": "risk-screen-0.1"
+        },
+        "integrity_weight": {
+          "type": "number",
+          "minimum": 0
+        },
+        "pattern_weight": {
+          "type": "number",
+          "minimum": 0
+        },
+        "documentary_weight": {
+          "type": "number",
+          "minimum": 0
+        },
+        "candidate_disagreement_scale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "weights_semantics": {
+          "const": "ILLUSTRATIVE_NOT_TRAINED_OR_CALIBRATED"
+        }
+      }
+    },
+    "scientific_scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "report_id",
+          "integrity_findings",
+          "features",
+          "anomaly_assessment",
+          "risk_estimate",
+          "active_detector_families",
+          "unavailable_detector_families",
+          "normalized_active_weights",
+          "observed_component_id"
+        ],
+        "properties": {
+          "report_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "integrity_findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "subject_id",
+                "check_id",
+                "status",
+                "rule_version"
+              ],
+              "properties": {
+                "subject_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "check_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "status": {
+                  "enum": [
+                    "PASS",
+                    "FAIL",
+                    "UNKNOWN"
+                  ]
+                },
+                "rule_version": {
+                  "const": "integrity-0.1"
+                }
+              }
+            }
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "feature_id",
+                "value",
+                "source_report_ids",
+                "source_evidence_ids",
+                "source_disclosed_pairs",
+                "interpretation"
+              ],
+              "properties": {
+                "feature_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "value": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "source_report_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "source_evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                },
+                "source_disclosed_pairs": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "interpretation": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "anomaly_assessment": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "report_id",
+              "bounded_score",
+              "detector_version",
+              "score_semantics"
+            ],
+            "properties": {
+              "report_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "bounded_score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "detector_version": {
+                "const": "patterns-0.1"
+              },
+              "score_semantics": {
+                "const": "DESCRIPTIVE_ANOMALY_NOT_PROBABILITY"
+              }
+            }
+          },
+          "risk_estimate": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "report_id",
+              "value",
+              "kind",
+              "model_version",
+              "calibration_id"
+            ],
+            "properties": {
+              "report_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "kind": {
+                "const": "UNCALIBRATED_SCORE"
+              },
+              "model_version": {
+                "const": "risk-screen-0.1"
+              },
+              "calibration_id": {
+                "type": "null"
+              }
+            }
+          },
+          "active_detector_families": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "INTEGRITY",
+                "PATTERNS",
+                "DOCUMENTARY"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "unavailable_detector_families": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "INTEGRITY",
+                "PATTERNS",
+                "DOCUMENTARY"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "normalized_active_weights": {
+            "type": "object",
+            "propertyNames": {
+              "enum": [
+                "INTEGRITY",
+                "PATTERNS",
+                "DOCUMENTARY"
+              ]
+            },
+            "additionalProperties": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minProperties": 1
+          },
+          "observed_component_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -14,6 +14,12 @@ from .evidence import (
     EvidenceProvenanceResult, assess_evidence_and_provenance,
 )
 from .evidence_runner import inspect_evidence_snapshot
+from .risk import (
+    INTEGRITY_VERSION, PATTERN_VERSION, RISK_VERSION, SCORE_KIND,
+    ScreeningRule, FeatureValue, RiskScreeningReport, RiskScreeningResult,
+    check_report_integrity, screen_report_risk,
+)
+from .risk_runner import inspect_risk_snapshot
 
 __all__ = [
     "HYBRID_CONTRACT_VERSION", "MODEL_VERSION", "STAGES", "DecisionStatus", "CheckStatus",
@@ -24,4 +30,7 @@ __all__ = [
     "FuzzyQualityRule", "EvidenceAssessment", "ReportEvidenceAssessment",
     "ProvenanceComponent", "ProvenanceAssessment", "EvidenceProvenanceResult",
     "assess_evidence_and_provenance", "inspect_evidence_snapshot",
+    "INTEGRITY_VERSION", "PATTERN_VERSION", "RISK_VERSION", "SCORE_KIND",
+    "ScreeningRule", "FeatureValue", "RiskScreeningReport", "RiskScreeningResult",
+    "check_report_integrity", "screen_report_risk", "inspect_risk_snapshot",
 ]

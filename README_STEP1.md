@@ -1,12 +1,12 @@
 # HCI-DEC Research — Synthetic Electoral Simulator
 
-**Package version:** 0.4.1  
+**Package version:** 0.4.2  
 **Generator schema:** 0.1–0.6  
 **Scenario-plan schema:** 0.1
 
 HCI-DEC Research provides a reproducible Python implementation of a synthetic electoral-world and event-history generator. The software constructs station-contest ground truth, contributor reports, documentary evidence surrogates, information-origin relations, ordinary reporting errors, deliberate manipulation mechanisms, and time-visible event streams.
 
-This repository contains a **research simulator and four consensus baselines**, not an operational election system. Step 2.1 implements B0 (complete candidate-vector plurality), Step 2.2 implements B1 (fixed 70% candidate-level score agreement), Step 2.3 implements B2 (fixed 70% whole-vector agreement), and Step 2.4 implements B3 (fixed 70% whole-vector agreement over disclosed-origin components) through the same strict observable-input contract. Step 2.5 integrates all four methods on paired event prefixes, with versioned and hash-verified public-only decision logs. The HCI-DEC intelligent consensus and empirical hypothesis evaluation are not yet implemented. Step 3.1 establishes the observable-only hybrid contracts; Step 3.2 executes descriptive evidence-quality and disclosed-provenance assessment without trained risk inference or electoral validation. Scenario parameters are synthetic design settings, not claims about real elections.
+This repository contains a **research simulator and four consensus baselines**, not an operational election system. Step 2.1 implements B0 (complete candidate-vector plurality), Step 2.2 implements B1 (fixed 70% candidate-level score agreement), Step 2.3 implements B2 (fixed 70% whole-vector agreement), and Step 2.4 implements B3 (fixed 70% whole-vector agreement over disclosed-origin components) through the same strict observable-input contract. Step 2.5 integrates all four methods on paired event prefixes, with versioned and hash-verified public-only decision logs. The HCI-DEC intelligent consensus and empirical hypothesis evaluation are not yet implemented. Step 3.1 establishes the observable-only hybrid contracts; Step 3.2 executes descriptive evidence-quality and disclosed-provenance assessment. Step 3.3 adds arithmetic integrity checks and traceable, uncalibrated anomaly/risk-screening scores without probabilistic manipulation inference or electoral validation. Scenario parameters are synthetic design settings, not claims about real elections.
 
 ## Installation and tests
 
@@ -195,3 +195,15 @@ From the project root directory (Windows PowerShell):
 ```
 
 The output includes the original `snapshot_sha256`, visible documentary grades, missingness-aware report linkage and transitive disclosed-origin components. See [Evidence and Provenance Reasoning](docs/STEP_3_2_EVIDENCE_PROVENANCE_REASONING.md) and the [language-independent JSON schema](docs/schemas/hybrid_evidence_v0_1.schema.json). The `hybrid-inspect` command remains the historical Step 3.1 architectural inspection and does not represent executed inference.
+
+## Step 3.3 — Integrity, anomaly features and uncalibrated risk screening
+
+Step 3.3 provides public-only, deterministic and traceable report-level **screening scores**. Its `UNCALIBRATED_SCORE` is **not** a manipulation probability or an inference about authentic station results; no training labels enter the command and no intelligent consensus decision is made. The stage carries structured integrity checks (`PASS`, `FAIL`, `UNKNOWN`), descriptive numerical and documentary features, disclosed-origin-aware peer comparisons, active detector weights, and the snapshot fingerprint shared with B0–B3.
+
+From the project root directory (Windows PowerShell):
+
+```powershell
+.\.venv\Scripts\python.exe -m hci_dec.cli hybrid-risk --public-dir outputs\step1-scenarios\S4\replicate-0001\public --station ST-0001 --cutoff 1000
+```
+
+See [Step 3.3 — Fraud-Risk Inference](docs/STEP_3_3_FRAUD_RISK_INFERENCE.md) for the component implementation status, exact screening rules, semantic restrictions and deferred calibration requirements.

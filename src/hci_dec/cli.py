@@ -18,6 +18,7 @@ from .consensus.b3 import decide_b3
 from .consensus.integration import run_baselines, run_baseline_batch, verify_baseline_batch
 from .hybrid.runner import inspect_hybrid_snapshot
 from .hybrid.evidence_runner import inspect_evidence_snapshot
+from .hybrid.risk_runner import inspect_risk_snapshot
 
 
 def main() -> None:
@@ -78,6 +79,10 @@ def main() -> None:
     hybrid_evidence.add_argument("--public-dir", required=True, help="Public contest, stations and events directory")
     hybrid_evidence.add_argument("--station", required=True)
     hybrid_evidence.add_argument("--cutoff", required=True, type=int)
+    hybrid_risk = command.add_parser("hybrid-risk", help="Inspect uncalibrated report-level screening (no probabilities or consensus)")
+    hybrid_risk.add_argument("--public-dir", required=True, help="Public contest, stations and events directory")
+    hybrid_risk.add_argument("--station", required=True)
+    hybrid_risk.add_argument("--cutoff", required=True, type=int)
     args = parser.parse_args()
     if args.command == "generate":
         config = ScenarioConfig.load(args.config)
@@ -124,6 +129,9 @@ def main() -> None:
         print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
     elif args.command == "hybrid-evidence":
         result = inspect_evidence_snapshot(args.public_dir, args.station, args.cutoff)
+        print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+    elif args.command == "hybrid-risk":
+        result = inspect_risk_snapshot(args.public_dir, args.station, args.cutoff)
         print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
     elif args.command == "baseline-batch":
         print(json.dumps(run_baseline_batch(args.plan_dir, args.out, args.cutoffs), indent=2, sort_keys=True))
