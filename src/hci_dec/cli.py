@@ -17,6 +17,7 @@ from .consensus.b2 import decide_b2
 from .consensus.b3 import decide_b3
 from .consensus.integration import run_baselines, run_baseline_batch, verify_baseline_batch
 from .hybrid.runner import inspect_hybrid_snapshot
+from .hybrid.evidence_runner import inspect_evidence_snapshot
 
 
 def main() -> None:
@@ -73,6 +74,10 @@ def main() -> None:
     hybrid_inspect.add_argument("--station", required=True)
     hybrid_inspect.add_argument("--cutoff", required=True, type=int)
     hybrid_inspect.add_argument("--model-version", default="architecture-0.1")
+    hybrid_evidence = command.add_parser("hybrid-evidence", help="Assess visible documentary evidence and disclosed provenance (no risk inference)")
+    hybrid_evidence.add_argument("--public-dir", required=True, help="Public contest, stations and events directory")
+    hybrid_evidence.add_argument("--station", required=True)
+    hybrid_evidence.add_argument("--cutoff", required=True, type=int)
     args = parser.parse_args()
     if args.command == "generate":
         config = ScenarioConfig.load(args.config)
@@ -116,6 +121,9 @@ def main() -> None:
     elif args.command == "hybrid-inspect":
         result = inspect_hybrid_snapshot(args.public_dir, args.station, args.cutoff,
                                          model_version=args.model_version)
+        print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
+    elif args.command == "hybrid-evidence":
+        result = inspect_evidence_snapshot(args.public_dir, args.station, args.cutoff)
         print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
     elif args.command == "baseline-batch":
         print(json.dumps(run_baseline_batch(args.plan_dir, args.out, args.cutoffs), indent=2, sort_keys=True))

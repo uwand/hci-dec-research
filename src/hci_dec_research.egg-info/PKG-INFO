@@ -1,7 +1,7 @@
 Metadata-Version: 2.4
 Name: hci-dec-research
-Version: 0.4.0
-Summary: HCI-DEC simulator, consensus baselines, and observable-only hybrid architecture contracts
+Version: 0.4.1
+Summary: HCI-DEC simulator, consensus baselines, and observable-only hybrid evidence and provenance reasoning
 Requires-Python: >=3.11
 Description-Content-Type: text/markdown
 Requires-Dist: numpy>=2.1
@@ -11,13 +11,13 @@ Requires-Dist: pytest>=8; extra == "test"
 
 # HCI-DEC Research — Synthetic Electoral Simulator
 
-**Package version:** 0.3.4  
+**Package version:** 0.4.1  
 **Generator schema:** 0.1–0.6  
 **Scenario-plan schema:** 0.1
 
 HCI-DEC Research provides a reproducible Python implementation of a synthetic electoral-world and event-history generator. The software constructs station-contest ground truth, contributor reports, documentary evidence surrogates, information-origin relations, ordinary reporting errors, deliberate manipulation mechanisms, and time-visible event streams.
 
-This repository contains a **research simulator and four consensus baselines**, not an operational election system. Step 2.1 implements B0 (complete candidate-vector plurality), Step 2.2 implements B1 (fixed 70% candidate-level score agreement), Step 2.3 implements B2 (fixed 70% whole-vector agreement), and Step 2.4 implements B3 (fixed 70% whole-vector agreement over disclosed-origin components) through the same strict observable-input contract. Step 2.5 integrates all four methods on paired event prefixes, with versioned and hash-verified public-only decision logs. The HCI-DEC inference algorithms and empirical hypothesis evaluation are not yet implemented. Scenario parameters are synthetic design settings, not claims about real elections.
+This repository contains a **research simulator and four consensus baselines**, not an operational election system. Step 2.1 implements B0 (complete candidate-vector plurality), Step 2.2 implements B1 (fixed 70% candidate-level score agreement), Step 2.3 implements B2 (fixed 70% whole-vector agreement), and Step 2.4 implements B3 (fixed 70% whole-vector agreement over disclosed-origin components) through the same strict observable-input contract. Step 2.5 integrates all four methods on paired event prefixes, with versioned and hash-verified public-only decision logs. The HCI-DEC intelligent consensus and empirical hypothesis evaluation are not yet implemented. Step 3.1 establishes the observable-only hybrid contracts; Step 3.2 executes descriptive evidence-quality and disclosed-provenance assessment without trained risk inference or electoral validation. Scenario parameters are synthetic design settings, not claims about real elections.
 
 ## Installation and tests
 
@@ -193,3 +193,16 @@ The inspection output is explicitly labeled `CONTRACTS_ONLY` and `NOT_EXECUTED`.
 The reference configurations cover one synthetic single-choice contest. Evidence is represented by numeric quality surrogates, without authentic media or cryptographic verification. World generation uses independent, stable, named pseudorandom streams under NumPy PCG64. Byte-for-byte reproduction additionally depends on compatible software versions.
 
 S0–S7 are **scenario-generator profiles**, not completed hypothesis tests. Some challenging circumstances (e.g. a station for which no report matches authentic truth) may occur probabilistically rather than in every world. S7 represents an abrupt distributional change across ordered world batches; continuous within-world drift, guarded adaptation and delayed label-release controls will require further experimental implementation. The H1–H5 evaluation protocol must be finalized and frozen separately before experimental findings are reported.
+
+
+## HCI-DEC evidence and observed provenance (Step 3.2)
+
+The `hybrid-evidence` command computes reproducible evidence-quality feature memberships, report-to-evidence availability and disclosed shared-origin components from the **same public snapshot** used by B0–B3. Its illustrative type-1 fuzzy membership grades are uncalibrated and are **not probabilities of authenticity**. Unknown origin links are not treated as evidence of independence, and the stage does not make a vote-vector decision.
+
+From the project root directory (Windows PowerShell):
+
+```powershell
+.\.venv\Scripts\python.exe -m hci_dec.cli hybrid-evidence --public-dir outputs\step1-scenarios\S4\replicate-0001\public --station ST-0001 --cutoff 1000
+```
+
+The output includes the original `snapshot_sha256`, visible documentary grades, missingness-aware report linkage and transitive disclosed-origin components. See [Evidence and Provenance Reasoning](docs/STEP_3_2_EVIDENCE_PROVENANCE_REASONING.md) and the [language-independent JSON schema](docs/schemas/hybrid_evidence_v0_1.schema.json). The `hybrid-inspect` command remains the historical Step 3.1 architectural inspection and does not represent executed inference.

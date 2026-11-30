@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hci-dec:hybrid-evidence:0.1",
+  "title": "HCI-DEC Descriptive Evidence and Provenance Assessment",
+  "description": "Observable-only evidence/provenance stage; outputs are not calibrated authenticity probabilities or electoral decisions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version", "method_id", "model_version", "contest_id", "station_id",
+    "cutoff_minute", "snapshot_sha256", "observation_counts", "stage_id",
+    "execution_status", "assessment_status", "decision_status", "scientific_scope",
+    "quality_rule", "evidence_assessments", "report_assessments", "provenance_assessment"
+  ],
+  "properties": {
+    "contract_version": {"const": "0.1"},
+    "method_id": {"const": "HCI-DEC"},
+    "model_version": {"type": "string", "minLength": 1},
+    "contest_id": {"type": "string", "minLength": 1},
+    "station_id": {"type": "string", "minLength": 1},
+    "cutoff_minute": {"type": "integer", "minimum": 0},
+    "snapshot_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "observation_counts": {
+      "type": "object", "additionalProperties": false,
+      "required": ["reports", "eligible_reports", "evidence", "disclosed_origin_links", "event_prefix"],
+      "properties": {
+        "reports": {"$ref": "#/$defs/count"},
+        "eligible_reports": {"$ref": "#/$defs/count"},
+        "evidence": {"$ref": "#/$defs/count"},
+        "disclosed_origin_links": {"$ref": "#/$defs/count"},
+        "event_prefix": {"$ref": "#/$defs/count"}
+      }
+    },
+    "stage_id": {"const": "EVIDENCE"},
+    "execution_status": {"const": "EVIDENCE_AND_PROVENANCE_ONLY"},
+    "assessment_status": {"const": "EXECUTED"},
+    "decision_status": {"const": "NOT_EXECUTED"},
+    "scientific_scope": {"type": "string", "minLength": 1},
+    "quality_rule": {
+      "type": "object", "additionalProperties": false,
+      "required": ["rule_version", "low", "high", "membership", "conjunction", "semantics"],
+      "properties": {
+        "rule_version": {"const": "evidence-0.1"},
+        "low": {"$ref": "#/$defs/fraction"},
+        "high": {"$ref": "#/$defs/fraction"},
+        "membership": {"const": "LINEAR_RIGHT_SHOULDER"},
+        "conjunction": {"const": "MINIMUM_T_NORM"},
+        "semantics": {"const": "ILLUSTRATIVE_UNCALIBRATED_TYPE1_MEMBERSHIP"}
+      }
+    },
+    "evidence_assessments": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "report_assessments": {"type": "array", "items": {"$ref": "#/$defs/report"}},
+    "provenance_assessment": {"$ref": "#/$defs/provenance"}
+  },
+  "$defs": {
+    "count": {"type": "integer", "minimum": 0},
+    "fraction": {"type": "number", "minimum": 0, "maximum": 1},
+    "optionalFraction": {"anyOf": [{"$ref": "#/$defs/fraction"}, {"type": "null"}]},
+    "identifiers": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "pair": {"type": "array", "prefixItems": [{"type": "string", "minLength": 1}, {"type": "string", "minLength": 1}], "minItems": 2, "maxItems": 2},
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["evidence_id", "legibility", "completeness", "legibility_membership", "completeness_membership", "conjunctive_membership", "assessor_version"],
+      "properties": {
+        "evidence_id": {"type": "string", "minLength": 1},
+        "legibility": {"$ref": "#/$defs/optionalFraction"},
+        "completeness": {"$ref": "#/$defs/optionalFraction"},
+        "legibility_membership": {"$ref": "#/$defs/optionalFraction"},
+        "completeness_membership": {"$ref": "#/$defs/optionalFraction"},
+        "conjunctive_membership": {"$ref": "#/$defs/optionalFraction"},
+        "assessor_version": {"const": "evidence-0.1"}
+      }
+    },
+    "report": {
+      "type": "object", "additionalProperties": false,
+      "required": ["report_id", "eligible_for_consensus", "candidate_field_completeness", "omitted_candidates", "declared_evidence_ids", "visible_evidence_ids", "pending_evidence_ids", "linkage_status", "complete_evidence_fuzzy_minimum"],
+      "properties": {
+        "report_id": {"type": "string", "minLength": 1},
+        "eligible_for_consensus": {"type": "boolean"},
+        "candidate_field_completeness": {"$ref": "#/$defs/fraction"},
+        "omitted_candidates": {"$ref": "#/$defs/identifiers"},
+        "declared_evidence_ids": {"$ref": "#/$defs/identifiers"},
+        "visible_evidence_ids": {"$ref": "#/$defs/identifiers"},
+        "pending_evidence_ids": {"$ref": "#/$defs/identifiers"},
+        "linkage_status": {"enum": ["NO_EVIDENCE_DECLARED", "AWAITING_EVIDENCE", "PARTIALLY_AVAILABLE", "ALL_DECLARED_AVAILABLE"]},
+        "complete_evidence_fuzzy_minimum": {"$ref": "#/$defs/optionalFraction"}
+      }
+    },
+    "component": {
+      "type": "object", "additionalProperties": false,
+      "required": ["component_id", "report_ids", "eligible_report_ids", "disclosed_pairs", "classification", "compatible_complete_vector"],
+      "properties": {
+        "component_id": {"type": "string", "minLength": 1},
+        "report_ids": {"$ref": "#/$defs/identifiers"},
+        "eligible_report_ids": {"$ref": "#/$defs/identifiers"},
+        "disclosed_pairs": {"type": "array", "items": {"$ref": "#/$defs/pair"}},
+        "classification": {"enum": ["NO_ELIGIBLE_REPORTS", "CONFLICTING_ELIGIBLE_CLAIMS", "PARTIAL_ONLY", "CONSISTENT_COMPLETE_VECTOR"]},
+        "compatible_complete_vector": {"anyOf": [{"type": "null"}, {"type": "object", "minProperties": 1, "additionalProperties": {"type": "integer", "minimum": 0}}]}
+      }
+    },
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["rule_version", "scope", "independence_caveat", "disclosed_pairs", "observed_component_count", "linked_component_count", "conflicting_component_count", "components"],
+      "properties": {
+        "rule_version": {"const": "disclosed-origin-0.1"},
+        "scope": {"const": "DISCLOSED_LINKS_ONLY_INDEPENDENCE_UNKNOWN"},
+        "independence_caveat": {"type": "string", "minLength": 1},
+        "disclosed_pairs": {"type": "array", "items": {"$ref": "#/$defs/pair"}},
+        "observed_component_count": {"$ref": "#/$defs/count"},
+        "linked_component_count": {"$ref": "#/$defs/count"},
+        "conflicting_component_count": {"$ref": "#/$defs/count"},
+        "components": {"type": "array", "items": {"$ref": "#/$defs/component"}}
+      }
+    }
+  }
+}
