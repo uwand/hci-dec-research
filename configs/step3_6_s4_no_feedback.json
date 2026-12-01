@@ -1,0 +1,37 @@
+{
+  "plan_version": "adaptive-plan-0.1",
+  "worlds": [
+    {
+      "world_id": "S4-replicate-0001",
+      "partition": "TRAIN",
+      "public_dir": "../outputs/step1-scenarios/S4/replicate-0001/public"
+    }
+  ],
+  "steps": [
+    {
+      "tick": 0,
+      "world_id": "S4-replicate-0001",
+      "station_id": "ST-0001",
+      "cutoff_minute": 0,
+      "release_file": null,
+      "rollback_revision": null
+    },
+    {
+      "tick": 1000,
+      "world_id": "S4-replicate-0001",
+      "station_id": "ST-0001",
+      "cutoff_minute": 1000,
+      "release_file": null,
+      "rollback_revision": null
+    },
+    {
+      "tick": 1001,
+      "world_id": "S4-replicate-0001",
+      "station_id": "ST-0001",
+      "cutoff_minute": 1001,
+      "release_file": null,
+      "rollback_revision": null
+    }
+  ],
+  "policy": {}
+}

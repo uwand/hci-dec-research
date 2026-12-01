@@ -1,12 +1,12 @@
 # HCI-DEC Research — Synthetic Electoral Simulator
 
-**Package version:** 0.4.4  
+**Package version:** 0.4.5  
 **Generator schema:** 0.1–0.6  
 **Scenario-plan schema:** 0.1
 
 HCI-DEC Research provides a reproducible Python implementation of a synthetic electoral-world and event-history generator. The software constructs station-contest ground truth, contributor reports, documentary evidence surrogates, information-origin relations, ordinary reporting errors, deliberate manipulation mechanisms, and time-visible event streams.
 
-This repository contains a **research simulator and four consensus baselines**, not an operational election system. Step 2.1 implements B0 (complete candidate-vector plurality), Step 2.2 implements B1 (fixed 70% candidate-level score agreement), Step 2.3 implements B2 (fixed 70% whole-vector agreement), and Step 2.4 implements B3 (fixed 70% whole-vector agreement over disclosed-origin components) through the same strict observable-input contract. Step 2.5 integrates all four methods on paired event prefixes, with versioned and hash-verified public-only decision logs. The HCI-DEC intelligent consensus and empirical hypothesis evaluation are not yet implemented. Step 3.1 establishes the observable-only hybrid contracts; Step 3.2 executes descriptive evidence-quality and disclosed-provenance assessment. Step 3.3 adds arithmetic integrity checks and traceable, uncalibrated anomaly/risk-screening scores without probabilistic manipulation inference or electoral validation. Scenario parameters are synthetic design settings, not claims about real elections.
+This repository contains a **research simulator and four consensus baselines**, not an operational election system. Step 2.1 implements B0 (complete candidate-vector plurality), Step 2.2 implements B1 (fixed 70% candidate-level score agreement), Step 2.3 implements B2 (fixed 70% whole-vector agreement), and Step 2.4 implements B3 (fixed 70% whole-vector agreement over disclosed-origin components) through the same strict observable-input contract. Step 2.5 integrates all four methods on paired event prefixes, with versioned and hash-verified public-only decision logs. The HCI-DEC prototype now includes a conditional decision operator, descriptive default consensus, reproducible explanations, and guarded report-level adaptation; empirical hypothesis evaluation remains separate. Step 3.1 establishes the observable-only hybrid contracts; Step 3.2 executes descriptive evidence-quality and disclosed-provenance assessment. Step 3.3 adds arithmetic integrity checks and traceable, uncalibrated anomaly/risk-screening scores without probabilistic manipulation inference or electoral validation. Scenario parameters are synthetic design settings, not claims about real elections.
 
 ## Installation and tests
 
@@ -225,3 +225,9 @@ See [Step 3.4 — Intelligent Consensus and Abstention](docs/STEP_3_4_INTELLIGEN
 `hybrid-explain` produces a versioned explanation certificate for one public snapshot; `hybrid-explain-verify` verifies a saved default certificate by replay. `hybrid-history`, `hybrid-history-append`, and `hybrid-history-verify` create, extend and verify fixed-policy hash-linked histories. The documentary producer version is now correctly reported even inside the consensus result. These commands preserve the Step 3.4 decision semantics and do not introduce calibrated inference or H4 performance findings.
 
 See [Step 3.5 — Explainability and Auditability](docs/STEP_3_5_EXPLAINABILITY_AUDITABILITY.md) for the specification, commands, schemas and verification limits.
+
+## Step 3.6 — Guarded adaptive optimization
+
+`hybrid-adaptation-run` executes a time-ordered public-snapshot plan and explicitly authorized TRAIN/DEVELOPMENT releases, committing each prediction before feedback. The additional uncalibrated report-level alert predictor can update its weights and threshold through a bounded, two-objective development search. The Chapter 7 consensus operator, prior predictions, and the original fixed-policy CLI remain unchanged. `hybrid-adaptation-verify` replays the protected adaptation history with the same authorized releases; `hybrid-adaptation-demo` generates a constructed engineering fixture. Evaluation is locked, and no calibrated probabilities or H5 performance findings are produced.
+
+See [Step 3.6 — Guarded Adaptive Optimization](docs/STEP_3_6_ADAPTIVE_OPTIMIZATION.md) for the policy, contracts, commands, limitations and verification procedure.

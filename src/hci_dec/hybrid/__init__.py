@@ -28,7 +28,14 @@ from .consensus_runner import inspect_consensus_snapshot
 from .explanation import EXPLANATION_VERSION, explain_hybrid_snapshot, verify_explanation
 from .audit import HISTORY_VERSION, inspect_explanation_snapshot, verify_explanation_file, create_history, append_history, verify_history
 
+from .adaptation import (AdaptiveParameters, AdaptationPolicy, ParameterState, AdaptiveSession,
+                         drift_statistic, classification_metrics, dominates, search)
+from .adaptation_runner import run_adaptation, verify_adaptation, create_demo
+
 __all__ = [
+    "AdaptiveParameters", "AdaptationPolicy", "ParameterState", "AdaptiveSession",
+    "drift_statistic", "classification_metrics", "dominates", "search",
+    "run_adaptation", "verify_adaptation", "create_demo",
     "EXPLANATION_VERSION", "explain_hybrid_snapshot", "verify_explanation", "HISTORY_VERSION",
     "inspect_explanation_snapshot", "verify_explanation_file", "create_history", "append_history", "verify_history",
     "ConsensusPolicy", "ConditionalModel", "ConditionalModelFamily",

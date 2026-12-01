@@ -22,6 +22,8 @@ from .hybrid.risk_runner import inspect_risk_snapshot
 from .hybrid.consensus_runner import inspect_consensus_snapshot
 from .hybrid.audit import inspect_explanation_snapshot, verify_explanation_file, create_history, append_history, verify_history
 
+from .hybrid.adaptation_runner import run_adaptation, verify_adaptation, create_demo
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="hci-dec", description="HCI-DEC research simulator and consensus baselines")
@@ -112,6 +114,15 @@ def main() -> None:
     verify.add_argument("--public-dir", required=True)
     verify.add_argument("--run", required=True)
     verify.add_argument("--expected-head")
+    adaptive = command.add_parser("hybrid-adaptation-run", help="Run guarded report-level adaptation on an explicit partition/release plan")
+    adaptive.add_argument("--plan", required=True)
+    adaptive.add_argument("--out", required=True)
+    adaptive_verify = command.add_parser("hybrid-adaptation-verify", help="Replay an adaptive history with authorized releases")
+    adaptive_verify.add_argument("--plan", required=True)
+    adaptive_verify.add_argument("--run", required=True)
+    adaptive_verify.add_argument("--expected-head")
+    adaptive_demo = command.add_parser("hybrid-adaptation-demo", help="Create constructed public-only adaptation engineering fixtures")
+    adaptive_demo.add_argument("--out", required=True)
     args = parser.parse_args()
     if args.command == "generate":
         config = ScenarioConfig.load(args.config)
@@ -176,6 +187,12 @@ def main() -> None:
         print(json.dumps(append_history(args.public_dir, args.run, args.cutoffs, expected_head=args.expected_head), indent=2, sort_keys=True))
     elif args.command == "hybrid-history-verify":
         print(json.dumps(verify_history(args.public_dir, args.run, expected_head=args.expected_head), indent=2, sort_keys=True))
+    elif args.command == "hybrid-adaptation-run":
+        print(json.dumps(run_adaptation(args.plan, args.out), indent=2, sort_keys=True, allow_nan=False))
+    elif args.command == "hybrid-adaptation-verify":
+        print(json.dumps(verify_adaptation(args.plan, args.run, expected_head=args.expected_head), indent=2, sort_keys=True, allow_nan=False))
+    elif args.command == "hybrid-adaptation-demo":
+        print(json.dumps(create_demo(args.out), indent=2, sort_keys=True))
     elif args.command == "baseline-batch":
         print(json.dumps(run_baseline_batch(args.plan_dir, args.out, args.cutoffs), indent=2, sort_keys=True))
     elif args.command == "baseline-verify":

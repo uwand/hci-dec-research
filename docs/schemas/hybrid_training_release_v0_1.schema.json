@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hci-dec:training-release:0.1",
+  "title": "HCI-DEC explicit authorized training release batch",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "release_version",
+    "labels"
+  ],
+  "properties": {
+    "release_version": {
+      "const": "explicit-training-release-0.1"
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "world_id",
+          "report_id",
+          "partition",
+          "label",
+          "release_minute",
+          "release_id",
+          "report_sha256"
+        ],
+        "properties": {
+          "world_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "report_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "partition": {
+            "enum": [
+              "TRAIN",
+              "DEVELOPMENT"
+            ]
+          },
+          "label": {
+            "enum": [
+              "MANIPULATED",
+              "NOT_MANIPULATED"
+            ]
+          },
+          "release_minute": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "release_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "report_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  }
+}
