@@ -25,7 +25,12 @@ from .consensus import (ConsensusPolicy, ConditionalModel, ConditionalModelFamil
                         decide_hybrid_consensus, robust_assessments, grounded_extension)
 from .consensus_runner import inspect_consensus_snapshot
 
+from .explanation import EXPLANATION_VERSION, explain_hybrid_snapshot, verify_explanation
+from .audit import HISTORY_VERSION, inspect_explanation_snapshot, verify_explanation_file, create_history, append_history, verify_history
+
 __all__ = [
+    "EXPLANATION_VERSION", "explain_hybrid_snapshot", "verify_explanation", "HISTORY_VERSION",
+    "inspect_explanation_snapshot", "verify_explanation_file", "create_history", "append_history", "verify_history",
     "ConsensusPolicy", "ConditionalModel", "ConditionalModelFamily",
     "decide_hybrid_consensus", "robust_assessments", "grounded_extension", "inspect_consensus_snapshot",
     "HYBRID_CONTRACT_VERSION", "MODEL_VERSION", "STAGES", "DecisionStatus", "CheckStatus",

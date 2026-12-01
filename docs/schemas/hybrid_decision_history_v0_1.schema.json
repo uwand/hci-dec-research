@@ -1,0 +1,488 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hci-dec:decision-history:0.1",
+  "title": "HCI-DEC hash-linked decision history record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "history_version",
+    "sequence",
+    "previous_record_sha256",
+    "certificate",
+    "transition",
+    "record_sha256"
+  ],
+  "properties": {
+    "history_version": {
+      "const": "decision-history-0.1"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "previous_record_sha256": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "certificate": {
+      "$ref": "urn:hci-dec:hybrid-explanation:0.1"
+    },
+    "transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "trigger",
+        "previous_status",
+        "current_status",
+        "previous_reason",
+        "current_reason",
+        "previous_candidate_votes",
+        "current_candidate_votes",
+        "status_changed",
+        "vector_changed",
+        "reason_changed",
+        "decision_revised",
+        "validation_withdrawn",
+        "new_event_ids",
+        "reports",
+        "evidence",
+        "new_disclosed_origin_pairs",
+        "hypothesis_changes",
+        "human_readable_summary",
+        "interpretation"
+      ],
+      "properties": {
+        "trigger": {
+          "enum": [
+            "INITIAL_DECISION",
+            "NEW_VISIBLE_EVENTS",
+            "NO_NEW_VISIBLE_EVENTS"
+          ]
+        },
+        "previous_status": {
+          "enum": [
+            "REVIEW",
+            "VALIDATED",
+            "PROVISIONAL",
+            "ABSTAIN",
+            null
+          ]
+        },
+        "current_status": {
+          "enum": [
+            "REVIEW",
+            "VALIDATED",
+            "PROVISIONAL",
+            "ABSTAIN"
+          ]
+        },
+        "previous_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "current_reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previous_candidate_votes": {
+          "oneOf": [
+            {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "current_candidate_votes": {
+          "oneOf": [
+            {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status_changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "vector_changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "reason_changed": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "decision_revised": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "validation_withdrawn": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "new_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "reports": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "added",
+            "removed",
+            "changed"
+          ],
+          "properties": {
+            "added": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "removed": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "changed": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "added",
+            "removed",
+            "changed"
+          ],
+          "properties": {
+            "added": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "removed": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "changed": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "new_disclosed_origin_pairs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "hypothesis_changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "candidate_votes",
+              "previous",
+              "current"
+            ],
+            "properties": {
+              "candidate_votes": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "previous": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "hypothesis_id",
+                      "descriptive_support_lower",
+                      "descriptive_support_upper",
+                      "gates",
+                      "posterior_bound",
+                      "robust_margin",
+                      "accepted"
+                    ],
+                    "properties": {
+                      "hypothesis_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "descriptive_support_lower": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "descriptive_support_upper": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "gates": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "context",
+                          "evidence",
+                          "provenance",
+                          "conflict"
+                        ],
+                        "properties": {
+                          "context": {
+                            "enum": [
+                              "PASS",
+                              "FAIL",
+                              "UNKNOWN"
+                            ]
+                          },
+                          "evidence": {
+                            "enum": [
+                              "PASS",
+                              "FAIL",
+                              "UNKNOWN"
+                            ]
+                          },
+                          "provenance": {
+                            "enum": [
+                              "PASS",
+                              "FAIL",
+                              "UNKNOWN"
+                            ]
+                          },
+                          "conflict": {
+                            "enum": [
+                              "PASS",
+                              "FAIL",
+                              "UNKNOWN"
+                            ]
+                          }
+                        }
+                      },
+                      "posterior_bound": {
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      },
+                      "robust_margin": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": -1,
+                        "maximum": 1
+                      },
+                      "accepted": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "current": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "hypothesis_id",
+                      "descriptive_support_lower",
+                      "descriptive_support_upper",
+                      "gates",
+                      "posterior_bound",
+                      "robust_margin",
+                      "accepted"
+                    ],
+                    "properties": {
+                      "hypothesis_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "descriptive_support_lower": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "descriptive_support_upper": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "gates": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "context",
+                          "evidence",
+                          "provenance",
+                          "conflict"
+                        ],
+                        "properties": {
+                          "context": {
+                            "enum": [
+                              "PASS",
+                              "FAIL",
+                              "UNKNOWN"
+                            ]
+                          },
+                          "evidence": {
+                            "enum": [
+                              "PASS",
+                              "FAIL",
+                              "UNKNOWN"
+                            ]
+                          },
+                          "provenance": {
+                            "enum": [
+                              "PASS",
+                              "FAIL",
+                              "UNKNOWN"
+                            ]
+                          },
+                          "conflict": {
+                            "enum": [
+                              "PASS",
+                              "FAIL",
+                              "UNKNOWN"
+                            ]
+                          }
+                        }
+                      },
+                      "posterior_bound": {
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      },
+                      "robust_margin": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "minimum": -1,
+                        "maximum": 1
+                      },
+                      "accepted": {
+                        "type": [
+                          "boolean",
+                          "null"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "human_readable_summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "interpretation": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "record_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

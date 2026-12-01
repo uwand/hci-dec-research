@@ -20,6 +20,7 @@ from .hybrid.runner import inspect_hybrid_snapshot
 from .hybrid.evidence_runner import inspect_evidence_snapshot
 from .hybrid.risk_runner import inspect_risk_snapshot
 from .hybrid.consensus_runner import inspect_consensus_snapshot
+from .hybrid.audit import inspect_explanation_snapshot, verify_explanation_file, create_history, append_history, verify_history
 
 
 def main() -> None:
@@ -88,6 +89,29 @@ def main() -> None:
     hybrid_consensus.add_argument("--public-dir", required=True)
     hybrid_consensus.add_argument("--station", required=True)
     hybrid_consensus.add_argument("--cutoff", required=True, type=int)
+    explain = command.add_parser("hybrid-explain", help="Generate a replay-verifiable explanation certificate")
+    explain.add_argument("--public-dir", required=True)
+    explain.add_argument("--station", required=True)
+    explain.add_argument("--cutoff", required=True, type=int)
+    explain_verify = command.add_parser("hybrid-explain-verify", help="Check a saved certificate against public replay")
+    explain_verify.add_argument("--public-dir", required=True)
+    explain_verify.add_argument("--station", required=True)
+    explain_verify.add_argument("--cutoff", required=True, type=int)
+    explain_verify.add_argument("--certificate", required=True)
+    history = command.add_parser("hybrid-history", help="Create a fresh fixed-policy public decision history")
+    history.add_argument("--public-dir", required=True)
+    history.add_argument("--station", required=True)
+    history.add_argument("--cutoffs", required=True, type=int, nargs="+")
+    history.add_argument("--out", required=True)
+    append = command.add_parser("hybrid-history-append", help="Verify and extend a decision history without overwriting records")
+    append.add_argument("--public-dir", required=True)
+    append.add_argument("--run", required=True)
+    append.add_argument("--cutoffs", required=True, type=int, nargs="+")
+    append.add_argument("--expected-head")
+    verify = command.add_parser("hybrid-history-verify", help="Verify a history against public replay")
+    verify.add_argument("--public-dir", required=True)
+    verify.add_argument("--run", required=True)
+    verify.add_argument("--expected-head")
     args = parser.parse_args()
     if args.command == "generate":
         config = ScenarioConfig.load(args.config)
@@ -141,6 +165,17 @@ def main() -> None:
     elif args.command == "hybrid-consensus":
         result = inspect_consensus_snapshot(args.public_dir, args.station, args.cutoff)
         print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False))
+    elif args.command == "hybrid-explain":
+        result = inspect_explanation_snapshot(args.public_dir, args.station, args.cutoff)
+        print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False))
+    elif args.command == "hybrid-explain-verify":
+        print(json.dumps(verify_explanation_file(args.public_dir, args.station, args.cutoff, args.certificate), indent=2, sort_keys=True))
+    elif args.command == "hybrid-history":
+        print(json.dumps(create_history(args.public_dir, args.station, args.cutoffs, args.out), indent=2, sort_keys=True))
+    elif args.command == "hybrid-history-append":
+        print(json.dumps(append_history(args.public_dir, args.run, args.cutoffs, expected_head=args.expected_head), indent=2, sort_keys=True))
+    elif args.command == "hybrid-history-verify":
+        print(json.dumps(verify_history(args.public_dir, args.run, expected_head=args.expected_head), indent=2, sort_keys=True))
     elif args.command == "baseline-batch":
         print(json.dumps(run_baseline_batch(args.plan_dir, args.out, args.cutoffs), indent=2, sort_keys=True))
     elif args.command == "baseline-verify":

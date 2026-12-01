@@ -133,6 +133,7 @@ class RiskScreeningResult:
     def to_dict(self) -> dict[str, Any]:
         return {
             **self.state.to_summary(),
+            "model_version": self.rule.version,
             "stage_id": "RISK_SCREENING",
             "executed_stages": ["INTEGRITY", "PATTERNS", "EVIDENCE", "RISK_SCREENING"],
             "execution_status": "DESCRIPTIVE_UNCALIBRATED_SCREENING_ONLY",

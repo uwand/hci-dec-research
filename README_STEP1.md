@@ -1,6 +1,6 @@
 # HCI-DEC Research — Synthetic Electoral Simulator
 
-**Package version:** 0.4.3  
+**Package version:** 0.4.4  
 **Generator schema:** 0.1–0.6  
 **Scenario-plan schema:** 0.1
 
@@ -218,3 +218,10 @@ See [Step 3.3 — Fraud-Risk Inference](docs/STEP_3_3_FRAUD_RISK_INFERENCE.md) f
 ```
 
 See [Step 3.4 — Intelligent Consensus and Abstention](docs/STEP_3_4_INTELLIGENT_CONSENSUS.md) for the mathematical rules, conditional-model interface, status semantics, development-policy assumptions and deferred scientific work. The existing baseline and assessment-only commands remain unchanged. This milestone does not establish H1–H5 performance.
+
+
+## Step 3.5 — Explainability and auditability
+
+`hybrid-explain` produces a versioned explanation certificate for one public snapshot; `hybrid-explain-verify` verifies a saved default certificate by replay. `hybrid-history`, `hybrid-history-append`, and `hybrid-history-verify` create, extend and verify fixed-policy hash-linked histories. The documentary producer version is now correctly reported even inside the consensus result. These commands preserve the Step 3.4 decision semantics and do not introduce calibrated inference or H4 performance findings.
+
+See [Step 3.5 — Explainability and Auditability](docs/STEP_3_5_EXPLAINABILITY_AUDITABILITY.md) for the specification, commands, schemas and verification limits.

@@ -136,6 +136,7 @@ class EvidenceProvenanceResult:
     def to_dict(self) -> dict[str, Any]:
         return {
             **self.state.to_summary(),
+            "model_version": self.quality_rule.version,
             "stage_id": "EVIDENCE",
             "execution_status": "EVIDENCE_AND_PROVENANCE_ONLY",
             "assessment_status": "EXECUTED",

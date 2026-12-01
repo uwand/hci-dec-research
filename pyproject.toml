@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hci-dec-research"
-version = "0.4.3"
+version = "0.4.4"
 description = "HCI-DEC simulator, consensus baselines, and observable-only hybrid decision-support research"
 readme = "README_STEP1.md"
 requires-python = ">=3.11"

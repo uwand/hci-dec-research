@@ -1,0 +1,514 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hci-dec:hybrid-explanation:0.1",
+  "title": "HCI-DEC replay-verifiable explanation certificate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "certificate_version",
+    "method_id",
+    "contest_id",
+    "station_id",
+    "cutoff_minute",
+    "snapshot_sha256",
+    "stage_id",
+    "executed_stages",
+    "versions",
+    "observation_manifest",
+    "context",
+    "decision_trace",
+    "human_readable_summary",
+    "consensus_sha256",
+    "consensus",
+    "verification_scope",
+    "certificate_sha256"
+  ],
+  "properties": {
+    "certificate_version": {
+      "const": "explanation-0.1"
+    },
+    "method_id": {
+      "const": "HCI-DEC"
+    },
+    "contest_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "station_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cutoff_minute": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "stage_id": {
+      "const": "EXPLANATION"
+    },
+    "executed_stages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "versions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_contract",
+        "observable_contract",
+        "contest_rule_set",
+        "INTEGRITY",
+        "PATTERNS",
+        "EVIDENCE",
+        "PROVENANCE",
+        "RISK_SCREENING",
+        "CONSENSUS",
+        "decision_rule",
+        "consensus_trace",
+        "EXPLANATION",
+        "conditional_model_family"
+      ],
+      "properties": {
+        "input_contract": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observable_contract": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contest_rule_set": {
+          "type": "string",
+          "minLength": 1
+        },
+        "INTEGRITY": {
+          "type": "string",
+          "minLength": 1
+        },
+        "PATTERNS": {
+          "type": "string",
+          "minLength": 1
+        },
+        "EVIDENCE": {
+          "const": "evidence-0.1"
+        },
+        "PROVENANCE": {
+          "type": "string",
+          "minLength": 1
+        },
+        "RISK_SCREENING": {
+          "type": "string",
+          "minLength": 1
+        },
+        "CONSENSUS": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "consensus_trace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "EXPLANATION": {
+          "const": "explanation-0.1"
+        },
+        "conditional_model_family": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "observation_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_prefix_ids",
+        "report_sha256",
+        "evidence_sha256",
+        "disclosed_origin_pairs"
+      ],
+      "properties": {
+        "event_prefix_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "report_sha256": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "evidence_sha256": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "disclosed_origin_pairs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_ids",
+        "registered_voters",
+        "complete_eligible_reports",
+        "eligible_reports"
+      ],
+      "properties": {
+        "candidate_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "registered_voters": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "complete_eligible_reports": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "eligible_reports": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "decision_trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "precedence",
+        "hypothesis_predicates",
+        "mandatory_review_conflicts",
+        "descriptive_ranking",
+        "acceptance_set",
+        "selected_hypothesis_id",
+        "status",
+        "reason",
+        "candidate_votes",
+        "selection_semantics"
+      ],
+      "properties": {
+        "precedence": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "branch",
+              "condition",
+              "evaluation"
+            ],
+            "properties": {
+              "branch": {
+                "enum": [
+                  "REVIEW",
+                  "VALIDATED",
+                  "PROVISIONAL",
+                  "ABSTAIN"
+                ]
+              },
+              "condition": {
+                "enum": [
+                  "TRUE",
+                  "FALSE",
+                  "UNAVAILABLE"
+                ]
+              },
+              "evaluation": {
+                "enum": [
+                  "SELECTED",
+                  "NOT_SELECTED",
+                  "SKIPPED_BY_PRECEDENCE"
+                ]
+              }
+            }
+          }
+        },
+        "hypothesis_predicates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "hypothesis_id",
+              "feasibility",
+              "gates",
+              "sufficiency_status",
+              "lower_probability_test",
+              "robust_margin_test",
+              "accepted"
+            ],
+            "properties": {
+              "hypothesis_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "feasibility": {
+                "const": "PASS"
+              },
+              "gates": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "context",
+                  "evidence",
+                  "provenance",
+                  "conflict"
+                ],
+                "properties": {
+                  "context": {
+                    "enum": [
+                      "PASS",
+                      "FAIL",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "evidence": {
+                    "enum": [
+                      "PASS",
+                      "FAIL",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "provenance": {
+                    "enum": [
+                      "PASS",
+                      "FAIL",
+                      "UNKNOWN"
+                    ]
+                  },
+                  "conflict": {
+                    "enum": [
+                      "PASS",
+                      "FAIL",
+                      "UNKNOWN"
+                    ]
+                  }
+                }
+              },
+              "sufficiency_status": {
+                "enum": [
+                  "PASS",
+                  "FAIL",
+                  "UNKNOWN"
+                ]
+              },
+              "lower_probability_test": {
+                "enum": [
+                  "TRUE",
+                  "FALSE",
+                  "UNAVAILABLE"
+                ]
+              },
+              "robust_margin_test": {
+                "enum": [
+                  "TRUE",
+                  "FALSE",
+                  "UNAVAILABLE"
+                ]
+              },
+              "accepted": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "mandatory_review_conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "report_ids",
+              "candidate_ids",
+              "evidence_ids",
+              "disclosed_common_origin",
+              "mandatory_review"
+            ],
+            "properties": {
+              "report_ids": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "candidate_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "evidence_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "disclosed_common_origin": {
+                "type": "boolean"
+              },
+              "mandatory_review": {
+                "const": true
+              }
+            }
+          }
+        },
+        "descriptive_ranking": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "best_lower_support",
+            "second_lower_support",
+            "unique_positive_leader_id"
+          ],
+          "properties": {
+            "best_lower_support": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "second_lower_support": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "unique_positive_leader_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "acceptance_set": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selected_hypothesis_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "REVIEW",
+            "VALIDATED",
+            "PROVISIONAL",
+            "ABSTAIN"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_votes": {
+          "oneOf": [
+            {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selection_semantics": {
+          "enum": [
+            "CONDITIONAL_VALIDATION",
+            "NONVALIDATED_HYPOTHESIS",
+            "NO_SELECTION"
+          ]
+        }
+      }
+    },
+    "human_readable_summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "consensus_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "consensus": {
+      "$ref": "urn:hci-dec:hybrid-consensus:0.1"
+    },
+    "verification_scope": {
+      "const": "DETERMINISTIC_PUBLIC_REPLAY_AND_DECISION_PATH_CHECK_NOT_H4_VALIDATION"
+    },
+    "certificate_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}
