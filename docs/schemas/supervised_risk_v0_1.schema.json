@@ -1,0 +1,1048 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hci-dec.example/schemas/supervised_risk_v0_1.schema.json",
+  "title": "Step 4.3 supervised manipulation-risk artifacts",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/selection"
+    },
+    {
+      "$ref": "#/$defs/calibration"
+    },
+    {
+      "$ref": "#/$defs/prediction_result"
+    }
+  ],
+  "$defs": {
+    "source": {
+      "type": "object",
+      "properties": {
+        "partition": {
+          "enum": [
+            "TRAIN",
+            "DEVELOPMENT",
+            "CALIBRATION"
+          ]
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "rows_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "row_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "class_counts": {
+          "type": "object",
+          "properties": {
+            "positive": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "negative": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "positive",
+            "negative"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "partition",
+        "manifest_sha256",
+        "rows_sha256",
+        "row_count",
+        "class_counts"
+      ],
+      "additionalProperties": false
+    },
+    "producer": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": "supervised-risk-0.1"
+        },
+        "source_sha256": {
+          "type": "object",
+          "properties": {
+            "risk_models.py": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "risk_training.py": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "dataset.py": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "artifacts.py": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "risk_models.py",
+            "risk_training.py",
+            "dataset.py",
+            "artifacts.py"
+          ],
+          "additionalProperties": false
+        },
+        "numeric_precision": {
+          "const": 12
+        },
+        "optimizer": {
+          "const": "DAMPED_NEWTON_L2_ALL_COEFFICIENTS"
+        },
+        "max_iterations": {
+          "const": 200
+        },
+        "gradient_tolerance": {
+          "const": 1e-08
+        }
+      },
+      "required": [
+        "version",
+        "source_sha256",
+        "numeric_precision",
+        "optimizer",
+        "max_iterations",
+        "gradient_tolerance"
+      ],
+      "additionalProperties": false
+    },
+    "point": {
+      "type": "object",
+      "properties": {
+        "threshold": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "balanced_error": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "rule": {
+          "const": "RAW_SCORE_GE_THRESHOLD_NULL_NO_ALERT"
+        }
+      },
+      "required": [
+        "threshold",
+        "balanced_error",
+        "rule"
+      ],
+      "additionalProperties": false
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "positive": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "negative": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scored": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing_scores": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "prevalence": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pr_auc_ap": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fn": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tn": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "precision": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recall": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "false_positive_rate": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "rows",
+        "positive",
+        "negative",
+        "scored",
+        "missing_scores",
+        "prevalence",
+        "pr_auc_ap"
+      ],
+      "additionalProperties": false
+    },
+    "diag": {
+      "type": "object",
+      "properties": {
+        "pooled_all": {
+          "$ref": "#/$defs/metrics"
+        },
+        "pooled_s1_s2": {
+          "$ref": "#/$defs/metrics"
+        },
+        "by_regime": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/metrics"
+          }
+        }
+      },
+      "required": [
+        "pooled_all",
+        "pooled_s1_s2",
+        "by_regime"
+      ],
+      "additionalProperties": false
+    },
+    "grid": {
+      "type": "object",
+      "properties": {
+        "ridge": {
+          "enum": [
+            0.01,
+            0.1
+          ]
+        },
+        "positive_weight": {
+          "enum": [
+            1.0,
+            3.0
+          ]
+        }
+      },
+      "required": [
+        "ridge",
+        "positive_weight"
+      ],
+      "additionalProperties": false
+    },
+    "candidate": {
+      "type": "object",
+      "properties": {
+        "ridge": {
+          "enum": [
+            0.01,
+            0.1
+          ]
+        },
+        "positive_weight": {
+          "enum": [
+            1.0,
+            3.0
+          ]
+        },
+        "pr_auc_ap": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "ridge",
+        "positive_weight",
+        "pr_auc_ap"
+      ],
+      "additionalProperties": false
+    },
+    "preprocessor": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "enum": [
+            "LOGISTIC",
+            "SVM",
+            "HCI-DEC"
+          ]
+        },
+        "medians": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "observed_train_counts": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "feature_names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "mean": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "scale": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      },
+      "required": [
+        "method",
+        "medians",
+        "observed_train_counts",
+        "feature_names",
+        "mean",
+        "scale"
+      ],
+      "additionalProperties": false
+    },
+    "fitted": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "enum": [
+            "LOGISTIC",
+            "SVM",
+            "HCI-DEC"
+          ]
+        },
+        "ridge": {
+          "enum": [
+            0.01,
+            0.1
+          ]
+        },
+        "positive_weight": {
+          "enum": [
+            1.0,
+            3.0
+          ]
+        },
+        "preprocessor": {
+          "$ref": "#/$defs/preprocessor"
+        },
+        "coefficients": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "method",
+        "ridge",
+        "positive_weight",
+        "preprocessor",
+        "coefficients"
+      ],
+      "additionalProperties": false
+    },
+    "model": {
+      "type": "object",
+      "properties": {
+        "fitted_model": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/fitted"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "candidate_search": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/candidate"
+          }
+        },
+        "operating_point": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/point"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selection_pr_auc_ap": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "development_diagnostics": {
+          "$ref": "#/$defs/diag"
+        }
+      },
+      "required": [
+        "fitted_model",
+        "candidate_search",
+        "operating_point",
+        "selection_pr_auc_ap",
+        "development_diagnostics"
+      ],
+      "additionalProperties": false
+    },
+    "selection_policy": {
+      "type": "object",
+      "properties": {
+        "primary_regimes": {
+          "const": [
+            "S1",
+            "S2"
+          ]
+        },
+        "aggregation": {
+          "const": "POOLED_REPORT_WEIGHTED_DEVELOPMENT_ONLY"
+        },
+        "pr_auc": {
+          "const": "AVERAGE_PRECISION_GROUPED_TIES_NO_POSITIVES_OR_MISSING_SCORES_NULL"
+        },
+        "candidate_grid": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/grid"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "candidate_tie_break": {
+          "const": "STRONGER_RIDGE_THEN_LOWER_POSITIVE_WEIGHT"
+        },
+        "comparator_tie_break": {
+          "const": "LEXICOGRAPHIC_METHOD_ID"
+        },
+        "threshold": {
+          "const": "MIN_BALANCED_ERROR_HIGHER_THRESHOLD_TIE_BREAK_NULL_NO_ALERT"
+        }
+      },
+      "required": [
+        "primary_regimes",
+        "aggregation",
+        "pr_auc",
+        "candidate_grid",
+        "candidate_tie_break",
+        "comparator_tie_break",
+        "threshold"
+      ],
+      "additionalProperties": false
+    },
+    "reliability_bin": {
+      "type": "object",
+      "properties": {
+        "lower": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "upper": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mean_probability": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "positive_fraction": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "lower",
+        "upper",
+        "count",
+        "mean_probability",
+        "positive_fraction"
+      ],
+      "additionalProperties": false
+    },
+    "cal_metrics": {
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "positive": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "brier": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "log_loss": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ece_10_bins": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reliability_bins": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reliability_bin"
+          },
+          "minItems": 10,
+          "maxItems": 10
+        }
+      },
+      "required": [
+        "rows",
+        "positive",
+        "brier",
+        "log_loss",
+        "ece_10_bins",
+        "reliability_bins"
+      ],
+      "additionalProperties": false
+    },
+    "mapping": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "MONOTONE_SIGMOID"
+        },
+        "mean": {
+          "type": "number"
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "intercept": {
+          "type": "number"
+        },
+        "slope": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ridge": {
+          "const": 0.001
+        }
+      },
+      "required": [
+        "kind",
+        "mean",
+        "scale",
+        "intercept",
+        "slope",
+        "ridge"
+      ],
+      "additionalProperties": false
+    },
+    "cal_result": {
+      "type": "object",
+      "properties": {
+        "mapping": {
+          "$ref": "#/$defs/mapping"
+        },
+        "diagnostics": {
+          "type": "object",
+          "properties": {
+            "pooled_all": {
+              "$ref": "#/$defs/cal_metrics"
+            },
+            "by_regime": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/cal_metrics"
+              }
+            }
+          },
+          "required": [
+            "pooled_all",
+            "by_regime"
+          ],
+          "additionalProperties": false
+        },
+        "diagnostics_scope": {
+          "const": "IN_SAMPLE_CALIBRATION_FIT_NOT_INDEPENDENT_ASSESSMENT"
+        }
+      },
+      "required": [
+        "mapping",
+        "diagnostics",
+        "diagnostics_scope"
+      ],
+      "additionalProperties": false
+    },
+    "selection": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "RISK_SELECTION"
+        },
+        "scope": {
+          "const": "DEVELOPMENT_ONLY_NOT_H1_H5_EVALUATION"
+        },
+        "design_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "as_of_minute": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "producer": {
+          "$ref": "#/$defs/producer"
+        },
+        "strongest_individual": {
+          "enum": [
+            "INTEGRITY",
+            "PATTERN",
+            "FUZZY",
+            "LOGISTIC",
+            "SVM"
+          ]
+        },
+        "feature_ids": {
+          "const": [
+            "integrity_violation_fraction",
+            "candidate_missing_fraction",
+            "cross_component_disagreement",
+            "documentary_quality_deficit"
+          ]
+        },
+        "sources": {
+          "type": "object",
+          "properties": {
+            "TRAIN": {
+              "$ref": "#/$defs/source"
+            },
+            "DEVELOPMENT": {
+              "$ref": "#/$defs/source"
+            }
+          },
+          "required": [
+            "TRAIN",
+            "DEVELOPMENT"
+          ],
+          "additionalProperties": false
+        },
+        "selection_policy": {
+          "$ref": "#/$defs/selection_policy"
+        },
+        "models": {
+          "type": "object",
+          "properties": {
+            "INTEGRITY": {
+              "$ref": "#/$defs/model"
+            },
+            "PATTERN": {
+              "$ref": "#/$defs/model"
+            },
+            "FUZZY": {
+              "$ref": "#/$defs/model"
+            },
+            "LOGISTIC": {
+              "$ref": "#/$defs/model"
+            },
+            "SVM": {
+              "$ref": "#/$defs/model"
+            },
+            "HCI-DEC": {
+              "$ref": "#/$defs/model"
+            }
+          },
+          "required": [
+            "INTEGRITY",
+            "PATTERN",
+            "FUZZY",
+            "LOGISTIC",
+            "SVM",
+            "HCI-DEC"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "scope",
+        "design_sha256",
+        "as_of_minute",
+        "producer",
+        "strongest_individual",
+        "feature_ids",
+        "sources",
+        "selection_policy",
+        "models"
+      ],
+      "additionalProperties": false
+    },
+    "calibration": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "RISK_CALIBRATION"
+        },
+        "scope": {
+          "const": "DEVELOPMENT_ONLY_NOT_H1_H5_EVALUATION"
+        },
+        "design_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "as_of_minute": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "producer": {
+          "$ref": "#/$defs/producer"
+        },
+        "strongest_individual": {
+          "enum": [
+            "INTEGRITY",
+            "PATTERN",
+            "FUZZY",
+            "LOGISTIC",
+            "SVM"
+          ]
+        },
+        "selection_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "mappings": {
+          "type": "object",
+          "properties": {
+            "LOGISTIC": {
+              "$ref": "#/$defs/cal_result"
+            },
+            "SVM": {
+              "$ref": "#/$defs/cal_result"
+            },
+            "HCI-DEC": {
+              "$ref": "#/$defs/cal_result"
+            }
+          },
+          "required": [
+            "LOGISTIC",
+            "SVM",
+            "HCI-DEC"
+          ],
+          "additionalProperties": false
+        },
+        "uncalibrated_detectors": {
+          "const": [
+            "INTEGRITY",
+            "PATTERN",
+            "FUZZY"
+          ]
+        },
+        "calibration_policy": {
+          "const": "UNWEIGHTED_REGULARIZED_MONOTONE_SIGMOID_ON_CALIBRATION_ONLY"
+        },
+        "probability_semantics": {
+          "const": "ESTIMATED_SYNTHETIC_MANIPULATION_RISK_NOT_ELECTORAL_TRUTH"
+        },
+        "qualification_status": {
+          "const": "CALIBRATION_FITTED_NOT_INDEPENDENTLY_QUALIFIED"
+        }
+      },
+      "required": [
+        "kind",
+        "scope",
+        "design_sha256",
+        "as_of_minute",
+        "producer",
+        "strongest_individual",
+        "selection_sha256",
+        "source",
+        "mappings",
+        "uncalibrated_detectors",
+        "calibration_policy",
+        "probability_semantics",
+        "qualification_status"
+      ],
+      "additionalProperties": false
+    },
+    "prediction": {
+      "type": "object",
+      "properties": {
+        "raw_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "alert": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "manipulation_probability": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "probability_status": {
+          "enum": [
+            "FITTED_NOT_INDEPENDENTLY_QUALIFIED",
+            "NOT_APPLICABLE_UNCALIBRATED_DETECTOR"
+          ]
+        }
+      },
+      "required": [
+        "raw_score",
+        "alert",
+        "manipulation_probability",
+        "probability_status"
+      ],
+      "additionalProperties": false
+    },
+    "prediction_result": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "const": "PASS"
+        },
+        "scope": {
+          "const": "DEVELOPMENT_ONLY_NOT_H1_H5_EVALUATION"
+        },
+        "design_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "selection_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "calibration_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "strongest_individual": {
+          "enum": [
+            "INTEGRITY",
+            "PATTERN",
+            "FUZZY",
+            "LOGISTIC",
+            "SVM"
+          ]
+        },
+        "feature_ids": {
+          "const": [
+            "integrity_violation_fraction",
+            "candidate_missing_fraction",
+            "cross_component_disagreement",
+            "documentary_quality_deficit"
+          ]
+        },
+        "predictions": {
+          "type": "object",
+          "properties": {
+            "INTEGRITY": {
+              "$ref": "#/$defs/prediction"
+            },
+            "PATTERN": {
+              "$ref": "#/$defs/prediction"
+            },
+            "FUZZY": {
+              "$ref": "#/$defs/prediction"
+            },
+            "LOGISTIC": {
+              "$ref": "#/$defs/prediction"
+            },
+            "SVM": {
+              "$ref": "#/$defs/prediction"
+            },
+            "HCI-DEC": {
+              "$ref": "#/$defs/prediction"
+            }
+          },
+          "required": [
+            "INTEGRITY",
+            "PATTERN",
+            "FUZZY",
+            "LOGISTIC",
+            "SVM",
+            "HCI-DEC"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "result",
+        "scope",
+        "design_sha256",
+        "selection_sha256",
+        "calibration_sha256",
+        "strongest_individual",
+        "feature_ids",
+        "predictions"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

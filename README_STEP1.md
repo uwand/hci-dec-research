@@ -1,6 +1,6 @@
 # HCI-DEC Research — Synthetic Electoral Simulator
 
-**Package version:** 0.4.6  
+**Package version:** 0.5.2  
 **Generator schema:** 0.1–0.6  
 **Scenario-plan schema:** 0.1
 
@@ -247,3 +247,7 @@ The operator-side experimental design layer allocates disjoint TRAIN, DEVELOPMEN
 The supervised-development data interface builds committed fixed-cutoff public features, operator-authorized binary manipulation-label releases, and joined datasets for TRAIN, DEVELOPMENT and CALIBRATION. It preserves the Step 4.1 design and held-out lock. Features retain nulls and use the existing observable-only screening rules. The learner-side join requires externally retained parent-manifest digests and a permitted synthetic cutoff; it has no source-world path. No model fitting, calibration or hypothesis evaluation occurs here.
 
 See [Step 4.2 documentation](docs/STEP_4_2_CONTROLLED_LABEL_RELEASE_FEATURE_EXTRACTION.md) and [bundle schema](docs/schemas/supervised_data_v0_1.schema.json). The CLI exposes `experiment-features-build`, `experiment-features-verify`, `experiment-labels-release`, `experiment-labels-verify`, `experiment-dataset-build` and `experiment-dataset-verify`.
+
+### Step 4.3 — Supervised Risk Models and Calibration (0.5.2)
+
+Role-separated report-risk development fits regularized logistic, linear squared-hinge SVM and a supervised interaction fusion on TRAIN, selects models and raw operating points on DEVELOPMENT S1/S2, and fits monotone sigmoid mappings on CALIBRATION only. Integrity, pattern and fuzzy comparators retain uncalibrated scores. `experiment-risk-select`, `experiment-risk-select-verify`, `experiment-risk-calibrate`, `experiment-risk-calibrate-verify` and `experiment-risk-predict` use digest-anchored artifacts. No held-out experiment or probabilistic consensus is introduced. See [Step 4.3 documentation](docs/STEP_4_3_SUPERVISED_RISK_MODELS_CALIBRATION.md) and [artifact schema](docs/schemas/supervised_risk_v0_1.schema.json).

@@ -19,6 +19,9 @@ src/hci_dec/experiment/dataset.py
 src/hci_dec/experiment/features.py
 src/hci_dec/experiment/labels.py
 src/hci_dec/experiment/protocol.py
+src/hci_dec/experiment/risk_cli.py
+src/hci_dec/experiment/risk_models.py
+src/hci_dec/experiment/risk_training.py
 src/hci_dec/hybrid/__init__.py
 src/hci_dec/hybrid/adaptation.py
 src/hci_dec/hybrid/adaptation_runner.py
@@ -62,6 +65,7 @@ tests/test_consensus_b3.py
 tests/test_coordinated_manipulations.py
 tests/test_diverse_errors.py
 tests/test_experiment_protocol.py
+tests/test_experiment_risk_models.py
 tests/test_experiment_supervised_data.py
 tests/test_hybrid_adaptation.py
 tests/test_hybrid_architecture.py
