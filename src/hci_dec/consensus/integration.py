@@ -61,14 +61,13 @@ def _validated_context(context: ConsensusContext) -> None:
         raise ValueError("Methods require the immutable public ConsensusContext")
 
 
-def run_baselines(context: ConsensusContext) -> dict[str, Any]:
-    """Run four comparators on exactly one frozen public snapshot.
+class InvalidBaselineVector(ValueError):
+    """An attempted selection violates the encoded vector contract."""
 
-    Returns a self-contained decision group for a single station and cutoff.
-    No model receives a world or a filesystem location.
-    """
+
+def validate_baseline_decision(context: ConsensusContext, method_id: str, decision: ConsensusDecision) -> dict:
+    """Shared native output checks for paired runners; no algorithm changes."""
     _validated_context(context)
-    fingerprint = _sha(_canonical_bytes(asdict(context)))
     received_eligible = tuple(r for r in context.reports if r.eligible_for_consensus)
     eligible_ids = {r.report_id for r in received_eligible}
     expected_counts = {
@@ -79,30 +78,41 @@ def run_baselines(context: ConsensusContext) -> dict[str, Any]:
     expected_counts["partial_eligible_reports"] = (
         expected_counts["eligible_received_reports"] - expected_counts["complete_eligible_reports"]
     )
-    decisions = []
-    for method_id, decide in METHODS:
-        decision = decide(context)
-        if (not isinstance(decision, ConsensusDecision)
-            or decision.method_id != method_id
-            or decision.contract_version != context.contract_version
-            or decision.contest_id != context.contest_id
-            or decision.station_id != context.station_id
-            or decision.cutoff_minute != context.cutoff_minute
-            or decision.event_prefix_ids != context.event_prefix_ids
-            or decision.method_version != METHOD_VERSIONS[method_id]
-            or decision.status not in VALID_STATUSES
-            or not decision.reason
-            or any(getattr(decision, name) != expected for name, expected in expected_counts.items())
-            or len(decision.supporting_report_ids) != len(set(decision.supporting_report_ids))
-            or not set(decision.supporting_report_ids).issubset(eligible_ids)
-            or ((decision.selected_candidate_votes is None) != (decision.status == "UNRESOLVED"))
-            or (decision.selected_candidate_votes is not None and (
-                tuple(candidate for candidate, _ in decision.selected_candidate_votes) != context.candidates
-                or any(type(v) is not int or v < 0 for _, v in decision.selected_candidate_votes)
-                or sum(v for _, v in decision.selected_candidate_votes) > context.registered_voters
-            ))):
-            raise ValueError(f"Invalid cross-method decision contract: {method_id}")
-        decisions.append(decision.to_dict())
+    if (not isinstance(decision, ConsensusDecision)
+        or decision.method_id != method_id
+        or decision.contract_version != context.contract_version
+        or decision.contest_id != context.contest_id
+        or decision.station_id != context.station_id
+        or decision.cutoff_minute != context.cutoff_minute
+        or decision.event_prefix_ids != context.event_prefix_ids
+        or decision.method_version != METHOD_VERSIONS[method_id]
+        or decision.status not in VALID_STATUSES
+        or not decision.reason
+        or any(getattr(decision, name) != expected for name, expected in expected_counts.items())
+        or len(decision.supporting_report_ids) != len(set(decision.supporting_report_ids))
+        or not set(decision.supporting_report_ids).issubset(eligible_ids)):
+        raise ValueError(f"Invalid cross-method decision contract: {method_id}")
+    vector = decision.selected_candidate_votes
+    if ((vector is None) != (decision.status == "UNRESOLVED")
+        or (vector is not None and (
+            tuple(candidate for candidate, _ in vector) != context.candidates
+            or any(type(v) is not int or v < 0 for _, v in vector)
+            or sum(v for _, v in vector) > context.registered_voters
+        ))):
+        raise InvalidBaselineVector(f"Invalid cross-method decision contract: {method_id} (vector)")
+    return decision.to_dict()
+
+
+def run_baselines(context: ConsensusContext) -> dict[str, Any]:
+    """Run four comparators on exactly one frozen public snapshot.
+
+    Returns a self-contained decision group for a single station and cutoff.
+    No model receives a world or a filesystem location.
+    """
+    _validated_context(context)
+    fingerprint = _sha(_canonical_bytes(asdict(context)))
+    decisions = [validate_baseline_decision(context, method_id, decide(context))
+                 for method_id, decide in METHODS]
 
     validated = [d for d in decisions if d["status"] == "VALIDATED"]
     vectors = {_canonical_bytes(d["selected_candidate_votes"]) for d in validated}

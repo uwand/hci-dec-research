@@ -32,7 +32,10 @@ from .adaptation import (AdaptiveParameters, AdaptationPolicy, ParameterState, A
                          drift_statistic, classification_metrics, dominates, search)
 from .adaptation_runner import run_adaptation, verify_adaptation, create_demo
 
+from .integration import (compare_methods, compare_public_snapshot, run_integration, verify_integration, verify_integration_adaptation)
+
 __all__ = [
+    "compare_methods", "compare_public_snapshot", "run_integration", "verify_integration", "verify_integration_adaptation",
     "AdaptiveParameters", "AdaptationPolicy", "ParameterState", "AdaptiveSession",
     "drift_statistic", "classification_metrics", "dominates", "search",
     "run_adaptation", "verify_adaptation", "create_demo",

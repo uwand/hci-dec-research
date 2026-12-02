@@ -1,6 +1,6 @@
 # HCI-DEC Research — Synthetic Electoral Simulator
 
-**Package version:** 0.4.5  
+**Package version:** 0.4.6  
 **Generator schema:** 0.1–0.6  
 **Scenario-plan schema:** 0.1
 
@@ -231,3 +231,9 @@ See [Step 3.5 — Explainability and Auditability](docs/STEP_3_5_EXPLAINABILITY_
 `hybrid-adaptation-run` executes a time-ordered public-snapshot plan and explicitly authorized TRAIN/DEVELOPMENT releases, committing each prediction before feedback. The additional uncalibrated report-level alert predictor can update its weights and threshold through a bounded, two-objective development search. The Chapter 7 consensus operator, prior predictions, and the original fixed-policy CLI remain unchanged. `hybrid-adaptation-verify` replays the protected adaptation history with the same authorized releases; `hybrid-adaptation-demo` generates a constructed engineering fixture. Evaluation is locked, and no calibrated probabilities or H5 performance findings are produced.
 
 See [Step 3.6 — Guarded Adaptive Optimization](docs/STEP_3_6_ADAPTIVE_OPTIMIZATION.md) for the policy, contracts, commands, limitations and verification procedure.
+
+## Step 3.7 — Integration and verification
+
+`hybrid-compare` executes B0–B3 and the fixed HCI-DEC prototype on one immutable public snapshot. `hybrid-integration-run` writes paired engineering logs with five native decisions per snapshot, distinct method execution outcomes, full HCI-DEC certificates, descriptive counts, and source/output hashes. `hybrid-integration-verify` recomputes the entire batch without opening the sealed stores. `hybrid-integration-verify-adaptation` separately cross-checks fixed certificates and screening scores in an authorized-feedback history. The adaptive report predictor is not a sixth consensus method.
+
+See [Step 3.7 — Integration and Verification](docs/STEP_3_7_INTEGRATION_VERIFICATION.md) for contracts, commands, reference smoke counts, limitations and the remaining scientific prerequisites. Phase 3 completes an integrated research prototype, not the qualified probabilistic model or H1–H5 evaluation.

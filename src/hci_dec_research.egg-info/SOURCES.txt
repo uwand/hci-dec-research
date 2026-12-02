@@ -22,6 +22,7 @@ src/hci_dec/hybrid/contracts.py
 src/hci_dec/hybrid/evidence.py
 src/hci_dec/hybrid/evidence_runner.py
 src/hci_dec/hybrid/explanation.py
+src/hci_dec/hybrid/integration.py
 src/hci_dec/hybrid/risk.py
 src/hci_dec/hybrid/risk_runner.py
 src/hci_dec/hybrid/runner.py
@@ -58,6 +59,7 @@ tests/test_hybrid_architecture.py
 tests/test_hybrid_consensus.py
 tests/test_hybrid_evidence.py
 tests/test_hybrid_explanation.py
+tests/test_hybrid_integration.py
 tests/test_hybrid_risk.py
 tests/test_partial_reports.py
 tests/test_report_corrections.py

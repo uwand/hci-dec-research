@@ -24,6 +24,9 @@ from .hybrid.audit import inspect_explanation_snapshot, verify_explanation_file,
 
 from .hybrid.adaptation_runner import run_adaptation, verify_adaptation, create_demo
 
+from .hybrid.integration import (compare_public_snapshot, run_integration, verify_integration,
+                                 verify_integration_adaptation)
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="hci-dec", description="HCI-DEC research simulator and consensus baselines")
@@ -123,6 +126,22 @@ def main() -> None:
     adaptive_verify.add_argument("--expected-head")
     adaptive_demo = command.add_parser("hybrid-adaptation-demo", help="Create constructed public-only adaptation engineering fixtures")
     adaptive_demo.add_argument("--out", required=True)
+    compare = command.add_parser("hybrid-compare", help="Pair B0--B3 and fixed HCI-DEC on one public snapshot")
+    compare.add_argument("--public-dir", required=True)
+    compare.add_argument("--station", required=True)
+    compare.add_argument("--cutoff", required=True, type=int)
+    integrated = command.add_parser("hybrid-integration-run", help="Execute paired public-only engineering verification")
+    integrated.add_argument("--plan-dir", required=True)
+    integrated.add_argument("--out", required=True)
+    integrated.add_argument("--cutoffs", required=True, type=int, nargs="+")
+    integrated_verify = command.add_parser("hybrid-integration-verify", help="Replay and verify paired engineering outputs")
+    integrated_verify.add_argument("--plan-dir", required=True)
+    integrated_verify.add_argument("--run", required=True)
+    integrated_verify.add_argument("--expected-manifest")
+    integrated_adaptive = command.add_parser("hybrid-integration-verify-adaptation", help="Cross-check fixed certificates in an authorized-feedback history")
+    integrated_adaptive.add_argument("--plan", required=True)
+    integrated_adaptive.add_argument("--run", required=True)
+    integrated_adaptive.add_argument("--expected-head")
     args = parser.parse_args()
     if args.command == "generate":
         config = ScenarioConfig.load(args.config)
@@ -193,6 +212,18 @@ def main() -> None:
         print(json.dumps(verify_adaptation(args.plan, args.run, expected_head=args.expected_head), indent=2, sort_keys=True, allow_nan=False))
     elif args.command == "hybrid-adaptation-demo":
         print(json.dumps(create_demo(args.out), indent=2, sort_keys=True))
+    elif args.command in {"hybrid-compare", "hybrid-integration-run", "hybrid-integration-verify", "hybrid-integration-verify-adaptation"}:
+        if args.command == "hybrid-compare":
+            result = compare_public_snapshot(args.public_dir, args.station, args.cutoff)
+        elif args.command == "hybrid-integration-run":
+            result = run_integration(args.plan_dir, args.out, args.cutoffs)
+        elif args.command == "hybrid-integration-verify":
+            result = verify_integration(args.plan_dir, args.run, expected_manifest=args.expected_manifest)
+        else:
+            result = verify_integration_adaptation(args.plan, args.run, expected_head=args.expected_head)
+        print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False))
+        if result["result"] != "PASS":
+            raise SystemExit(1)
     elif args.command == "baseline-batch":
         print(json.dumps(run_baseline_batch(args.plan_dir, args.out, args.cutoffs), indent=2, sort_keys=True))
     elif args.command == "baseline-verify":
