@@ -241,3 +241,9 @@ See [Step 3.7 — Integration and Verification](docs/STEP_3_7_INTEGRATION_VERIFI
 ## Phase 4 — Step 4.1: Experimental Protocol and Data Partitioning (0.5.0)
 
 The operator-side experimental design layer allocates disjoint TRAIN, DEVELOPMENT, CALIBRATION, EVALUATION and ROBUSTNESS worlds, binds generator source and configuration digests, and freezes a candidate design before model fitting. Only the first three partitions can be generated through the new interface. The engineering protocol allocates 78 worlds (54 open, 24 reserved); the provisional scientific candidate allocates 1,320 worlds and is not an approved final experiment. Existing Phase 1–3 commands and public inference semantics are unchanged. See [Step 4.1 documentation](docs/STEP_4_1_EXPERIMENTAL_PROTOCOL_PARTITIONING.md) for commands, limitations, and final qualification requirements. No H1–H5 result is produced.
+
+### Step 4.2 — Controlled Label Release and Feature Extraction (0.5.1)
+
+The supervised-development data interface builds committed fixed-cutoff public features, operator-authorized binary manipulation-label releases, and joined datasets for TRAIN, DEVELOPMENT and CALIBRATION. It preserves the Step 4.1 design and held-out lock. Features retain nulls and use the existing observable-only screening rules. The learner-side join requires externally retained parent-manifest digests and a permitted synthetic cutoff; it has no source-world path. No model fitting, calibration or hypothesis evaluation occurs here.
+
+See [Step 4.2 documentation](docs/STEP_4_2_CONTROLLED_LABEL_RELEASE_FEATURE_EXTRACTION.md) and [bundle schema](docs/schemas/supervised_data_v0_1.schema.json). The CLI exposes `experiment-features-build`, `experiment-features-verify`, `experiment-labels-release`, `experiment-labels-verify`, `experiment-dataset-build` and `experiment-dataset-verify`.

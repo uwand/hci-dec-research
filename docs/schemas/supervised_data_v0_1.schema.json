@@ -1,0 +1,948 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hci-dec.example/schemas/supervised_data_v0_1.schema.json",
+  "title": "HCI-DEC supervised development data, Step 4.2",
+  "description": "Canonical feature, label and dataset rows and manifests. Temporal constraints, counts, identity, integrity and replay are enforced by the implementation.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/feature_row"
+    },
+    {
+      "$ref": "#/$defs/label_row"
+    },
+    {
+      "$ref": "#/$defs/dataset_row"
+    },
+    {
+      "$ref": "#/$defs/feature_manifest"
+    },
+    {
+      "$ref": "#/$defs/label_manifest"
+    },
+    {
+      "$ref": "#/$defs/dataset_manifest"
+    }
+  ],
+  "$defs": {
+    "partition": {
+      "enum": [
+        "TRAIN",
+        "DEVELOPMENT",
+        "CALIBRATION"
+      ]
+    },
+    "feature_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "design_sha256",
+        "world_id",
+        "report_id",
+        "partition",
+        "station_id",
+        "contest_id",
+        "cutoff_minute",
+        "report_sha256",
+        "snapshot_sha256",
+        "values"
+      ],
+      "properties": {
+        "design_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "world_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "report_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "partition": {
+          "$ref": "#/$defs/partition"
+        },
+        "station_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contest_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cutoff_minute": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "report_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "integrity_violation_fraction",
+            "candidate_missing_fraction",
+            "cross_component_disagreement",
+            "documentary_quality_deficit"
+          ],
+          "properties": {
+            "integrity_violation_fraction": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "candidate_missing_fraction": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "cross_component_disagreement": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "documentary_quality_deficit": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
+    "label_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "design_sha256",
+        "world_id",
+        "report_id",
+        "partition",
+        "feature_sha256",
+        "label",
+        "release_minute"
+      ],
+      "properties": {
+        "design_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "world_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "report_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "partition": {
+          "$ref": "#/$defs/partition"
+        },
+        "feature_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "label": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "release_minute": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        }
+      }
+    },
+    "dataset_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "design_sha256",
+        "world_id",
+        "report_id",
+        "partition",
+        "station_id",
+        "contest_id",
+        "cutoff_minute",
+        "report_sha256",
+        "snapshot_sha256",
+        "values",
+        "label",
+        "release_minute",
+        "release_sha256"
+      ],
+      "properties": {
+        "design_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "world_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "report_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "partition": {
+          "$ref": "#/$defs/partition"
+        },
+        "station_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contest_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cutoff_minute": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "report_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "values": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "integrity_violation_fraction",
+            "candidate_missing_fraction",
+            "cross_component_disagreement",
+            "documentary_quality_deficit"
+          ],
+          "properties": {
+            "integrity_violation_fraction": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "candidate_missing_fraction": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "cross_component_disagreement": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "documentary_quality_deficit": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "label": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "release_minute": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "release_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "feature_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "design_sha256",
+        "partition",
+        "permitted_use",
+        "cutoff_minute",
+        "row_count",
+        "rows_sha256",
+        "kind",
+        "scope",
+        "feature_ids",
+        "producer",
+        "public_sources",
+        "snapshot_count",
+        "visible_report_count",
+        "excluded_ineligible_count",
+        "missing_counts"
+      ],
+      "properties": {
+        "version": {
+          "const": "supervised-data-0.1"
+        },
+        "design_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "partition": {
+          "$ref": "#/$defs/partition"
+        },
+        "permitted_use": {
+          "enum": [
+            "FIT_CANDIDATE_MODELS",
+            "SELECT_MODELS_AND_OPERATING_POINTS",
+            "FIT_CALIBRATION_MAPPINGS_ONLY"
+          ]
+        },
+        "cutoff_minute": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "row_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rows_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "kind": {
+          "const": "FEATURES"
+        },
+        "scope": {
+          "const": "PUBLIC_FIXED_CUTOFF_FEATURES_ONLY"
+        },
+        "feature_ids": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "integrity_violation_fraction"
+            },
+            {
+              "const": "candidate_missing_fraction"
+            },
+            {
+              "const": "cross_component_disagreement"
+            },
+            {
+              "const": "documentary_quality_deficit"
+            }
+          ],
+          "items": false,
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "producer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "feature_version",
+            "integrity_version",
+            "pattern_version",
+            "evidence_version",
+            "provenance_version",
+            "source_sha256",
+            "screening_rule"
+          ],
+          "properties": {
+            "feature_version": {
+              "const": "fixed-cutoff-features-0.1"
+            },
+            "integrity_version": {
+              "const": "integrity-0.1"
+            },
+            "pattern_version": {
+              "const": "patterns-0.1"
+            },
+            "evidence_version": {
+              "const": "evidence-0.1"
+            },
+            "provenance_version": {
+              "const": "disclosed-origin-0.1"
+            },
+            "source_sha256": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "experiment/features.py",
+                "experiment/artifacts.py",
+                "consensus/contracts.py",
+                "hybrid/contracts.py",
+                "hybrid/risk.py",
+                "hybrid/evidence.py",
+                "simulation/event_emulator.py",
+                "simulation/report_schema.py"
+              ],
+              "properties": {
+                "experiment/features.py": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "experiment/artifacts.py": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "consensus/contracts.py": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "hybrid/contracts.py": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "hybrid/risk.py": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "hybrid/evidence.py": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "simulation/event_emulator.py": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "simulation/report_schema.py": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "screening_rule": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "rule_version",
+                "integrity_weight",
+                "pattern_weight",
+                "documentary_weight",
+                "candidate_disagreement_scale",
+                "weights_semantics"
+              ],
+              "properties": {
+                "rule_version": {
+                  "const": "risk-screen-0.1"
+                },
+                "integrity_weight": {
+                  "const": 0.4
+                },
+                "pattern_weight": {
+                  "const": 0.35
+                },
+                "documentary_weight": {
+                  "const": 0.25
+                },
+                "candidate_disagreement_scale": {
+                  "const": 5.0
+                },
+                "weights_semantics": {
+                  "const": "ILLUSTRATIVE_NOT_TRAINED_OR_CALIBRATED"
+                }
+              }
+            }
+          }
+        },
+        "public_sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "world_id",
+              "public_sha256"
+            ],
+            "properties": {
+              "world_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "public_sha256": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "contest.json",
+                  "stations.json",
+                  "events.jsonl"
+                ],
+                "properties": {
+                  "contest.json": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "stations.json": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "events.jsonl": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "snapshot_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "visible_report_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "excluded_ineligible_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "integrity_violation_fraction",
+            "candidate_missing_fraction",
+            "cross_component_disagreement",
+            "documentary_quality_deficit"
+          ],
+          "properties": {
+            "integrity_violation_fraction": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "candidate_missing_fraction": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cross_component_disagreement": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "documentary_quality_deficit": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "partition": {
+                "const": "TRAIN"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "permitted_use": {
+                "const": "FIT_CANDIDATE_MODELS"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "partition": {
+                "const": "DEVELOPMENT"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "permitted_use": {
+                "const": "SELECT_MODELS_AND_OPERATING_POINTS"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "partition": {
+                "const": "CALIBRATION"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "permitted_use": {
+                "const": "FIT_CALIBRATION_MAPPINGS_ONLY"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "label_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "design_sha256",
+        "partition",
+        "permitted_use",
+        "cutoff_minute",
+        "row_count",
+        "rows_sha256",
+        "kind",
+        "scope",
+        "feature_manifest_sha256",
+        "partition_manifest_sha256",
+        "release_minute",
+        "authorized_as_of_minute",
+        "class_counts"
+      ],
+      "properties": {
+        "version": {
+          "const": "supervised-data-0.1"
+        },
+        "design_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "partition": {
+          "$ref": "#/$defs/partition"
+        },
+        "permitted_use": {
+          "enum": [
+            "FIT_CANDIDATE_MODELS",
+            "SELECT_MODELS_AND_OPERATING_POINTS",
+            "FIT_CALIBRATION_MAPPINGS_ONLY"
+          ]
+        },
+        "cutoff_minute": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "row_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rows_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "kind": {
+          "const": "LABELS"
+        },
+        "scope": {
+          "const": "OPERATOR_AUTHORIZED_SYNTHETIC_MANIPULATION_LABELS"
+        },
+        "feature_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "partition_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "release_minute": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "authorized_as_of_minute": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "class_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "positive",
+            "negative"
+          ],
+          "properties": {
+            "positive": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "negative": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "partition": {
+                "const": "TRAIN"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "permitted_use": {
+                "const": "FIT_CANDIDATE_MODELS"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "partition": {
+                "const": "DEVELOPMENT"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "permitted_use": {
+                "const": "SELECT_MODELS_AND_OPERATING_POINTS"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "partition": {
+                "const": "CALIBRATION"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "permitted_use": {
+                "const": "FIT_CALIBRATION_MAPPINGS_ONLY"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "dataset_manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "design_sha256",
+        "partition",
+        "permitted_use",
+        "cutoff_minute",
+        "row_count",
+        "rows_sha256",
+        "kind",
+        "scope",
+        "feature_manifest_sha256",
+        "label_manifest_sha256",
+        "feature_ids",
+        "as_of_minute",
+        "class_counts",
+        "missing_counts"
+      ],
+      "properties": {
+        "version": {
+          "const": "supervised-data-0.1"
+        },
+        "design_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "partition": {
+          "$ref": "#/$defs/partition"
+        },
+        "permitted_use": {
+          "enum": [
+            "FIT_CANDIDATE_MODELS",
+            "SELECT_MODELS_AND_OPERATING_POINTS",
+            "FIT_CALIBRATION_MAPPINGS_ONLY"
+          ]
+        },
+        "cutoff_minute": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "row_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rows_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "kind": {
+          "const": "DATASET"
+        },
+        "scope": {
+          "const": "SUPERVISED_DEVELOPMENT_DATA_NOT_H1_H5_EVALUATION"
+        },
+        "feature_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "label_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "feature_ids": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": "integrity_violation_fraction"
+            },
+            {
+              "const": "candidate_missing_fraction"
+            },
+            {
+              "const": "cross_component_disagreement"
+            },
+            {
+              "const": "documentary_quality_deficit"
+            }
+          ],
+          "items": false,
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "as_of_minute": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "class_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "positive",
+            "negative"
+          ],
+          "properties": {
+            "positive": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "negative": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "missing_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "integrity_violation_fraction",
+            "candidate_missing_fraction",
+            "cross_component_disagreement",
+            "documentary_quality_deficit"
+          ],
+          "properties": {
+            "integrity_violation_fraction": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "candidate_missing_fraction": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cross_component_disagreement": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "documentary_quality_deficit": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "partition": {
+                "const": "TRAIN"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "permitted_use": {
+                "const": "FIT_CANDIDATE_MODELS"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "partition": {
+                "const": "DEVELOPMENT"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "permitted_use": {
+                "const": "SELECT_MODELS_AND_OPERATING_POINTS"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "partition": {
+                "const": "CALIBRATION"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "permitted_use": {
+                "const": "FIT_CALIBRATION_MAPPINGS_ONLY"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

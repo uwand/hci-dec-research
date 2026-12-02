@@ -31,6 +31,8 @@ from .hybrid.integration import (compare_public_snapshot, run_integration, verif
 from .experiment.protocol import (inspect_protocol, freeze_protocol, verify_design,
                                   generate_partition, verify_partition)
 
+from .experiment import data_cli
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="hci-dec", description="HCI-DEC research simulator and consensus baselines")
     command = parser.add_subparsers(dest="command", required=True)
@@ -162,8 +164,11 @@ def main() -> None:
         partition_cmd.add_argument("--out" if name.endswith("generate") else "--run", required=True)
         if name.endswith("verify"):
             partition_cmd.add_argument("--expected-manifest", required=True)
+    data_cli.register(command)
     args = parser.parse_args()
-    if args.command.startswith("experiment-"):
+    if args.command in data_cli.COMMANDS:
+        print(json.dumps(data_cli.execute(args), ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False))
+    elif args.command.startswith("experiment-"):
         if args.command == "experiment-design-inspect":
             result = inspect_protocol(args.protocol)
         elif args.command == "experiment-design-freeze":
