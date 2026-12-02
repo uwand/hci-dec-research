@@ -28,6 +28,9 @@ from .hybrid.integration import (compare_public_snapshot, run_integration, verif
                                  verify_integration_adaptation)
 
 
+from .experiment.protocol import (inspect_protocol, freeze_protocol, verify_design,
+                                  generate_partition, verify_partition)
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="hci-dec", description="HCI-DEC research simulator and consensus baselines")
     command = parser.add_subparsers(dest="command", required=True)
@@ -142,8 +145,38 @@ def main() -> None:
     integrated_adaptive.add_argument("--plan", required=True)
     integrated_adaptive.add_argument("--run", required=True)
     integrated_adaptive.add_argument("--expected-head")
+    protocol_inspect = command.add_parser("experiment-design-inspect", help="Inspect a candidate experimental allocation without generating worlds")
+    protocol_inspect.add_argument("--protocol", required=True)
+    protocol_freeze = command.add_parser("experiment-design-freeze", help="Commit an operator-side design lock (not final model qualification)")
+    protocol_freeze.add_argument("--protocol", required=True)
+    protocol_freeze.add_argument("--out", required=True)
+    protocol_verify = command.add_parser("experiment-design-verify", help="Verify a frozen design against its external digest")
+    protocol_verify.add_argument("--design", required=True)
+    protocol_verify.add_argument("--expected-design", required=True)
+    for name, help_text in [("experiment-partition-generate", "Generate one permitted development partition"),
+                            ("experiment-partition-verify", "Operator-side partition allocation and integrity check")]:
+        partition_cmd = command.add_parser(name, help=help_text)
+        partition_cmd.add_argument("--design", required=True)
+        partition_cmd.add_argument("--expected-design", required=True)
+        partition_cmd.add_argument("--partition", required=True, choices=["TRAIN", "DEVELOPMENT", "CALIBRATION", "EVALUATION", "ROBUSTNESS"])
+        partition_cmd.add_argument("--out" if name.endswith("generate") else "--run", required=True)
+        if name.endswith("verify"):
+            partition_cmd.add_argument("--expected-manifest", required=True)
     args = parser.parse_args()
-    if args.command == "generate":
+    if args.command.startswith("experiment-"):
+        if args.command == "experiment-design-inspect":
+            result = inspect_protocol(args.protocol)
+        elif args.command == "experiment-design-freeze":
+            result = freeze_protocol(args.protocol, args.out)
+        elif args.command == "experiment-design-verify":
+            result = verify_design(args.design, args.expected_design)
+        elif args.command == "experiment-partition-generate":
+            result = generate_partition(args.design, args.expected_design, args.partition, args.out)
+        else:
+            result = verify_partition(args.design, args.expected_design, args.partition, args.run,
+                                      expected_manifest=args.expected_manifest)
+        print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False))
+    elif args.command == "generate":
         config = ScenarioConfig.load(args.config)
         world = generate_world(config)
         manifest = write_world(world, config, args.out)

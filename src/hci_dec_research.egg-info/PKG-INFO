@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: hci-dec-research
-Version: 0.4.6
+Version: 0.5.0
 Summary: HCI-DEC simulator, consensus baselines, and observable-only hybrid decision-support research
 Requires-Python: >=3.11
 Description-Content-Type: text/markdown
@@ -248,3 +248,7 @@ See [Step 3.6 — Guarded Adaptive Optimization](docs/STEP_3_6_ADAPTIVE_OPTIMIZA
 `hybrid-compare` executes B0–B3 and the fixed HCI-DEC prototype on one immutable public snapshot. `hybrid-integration-run` writes paired engineering logs with five native decisions per snapshot, distinct method execution outcomes, full HCI-DEC certificates, descriptive counts, and source/output hashes. `hybrid-integration-verify` recomputes the entire batch without opening the sealed stores. `hybrid-integration-verify-adaptation` separately cross-checks fixed certificates and screening scores in an authorized-feedback history. The adaptive report predictor is not a sixth consensus method.
 
 See [Step 3.7 — Integration and Verification](docs/STEP_3_7_INTEGRATION_VERIFICATION.md) for contracts, commands, reference smoke counts, limitations and the remaining scientific prerequisites. Phase 3 completes an integrated research prototype, not the qualified probabilistic model or H1–H5 evaluation.
+
+## Phase 4 — Step 4.1: Experimental Protocol and Data Partitioning (0.5.0)
+
+The operator-side experimental design layer allocates disjoint TRAIN, DEVELOPMENT, CALIBRATION, EVALUATION and ROBUSTNESS worlds, binds generator source and configuration digests, and freezes a candidate design before model fitting. Only the first three partitions can be generated through the new interface. The engineering protocol allocates 78 worlds (54 open, 24 reserved); the provisional scientific candidate allocates 1,320 worlds and is not an approved final experiment. Existing Phase 1–3 commands and public inference semantics are unchanged. See [Step 4.1 documentation](docs/STEP_4_1_EXPERIMENTAL_PROTOCOL_PARTITIONING.md) for commands, limitations, and final qualification requirements. No H1–H5 result is produced.

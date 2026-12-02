@@ -1,0 +1,650 @@
+{
+  "$defs": {
+    "allocation": {
+      "additionalProperties": false,
+      "properties": {
+        "config_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "factor_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "partition": {
+          "enum": [
+            "TRAIN",
+            "DEVELOPMENT",
+            "CALIBRATION",
+            "EVALUATION",
+            "ROBUSTNESS"
+          ]
+        },
+        "phase_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "regime_id": {
+          "enum": [
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        },
+        "relative_path": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "replicate": {
+          "maximum": 100000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "seed": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "station_count": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "world_id": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "world_id",
+        "partition",
+        "regime_id",
+        "phase_id",
+        "replicate",
+        "seed",
+        "relative_path",
+        "config_sha256",
+        "factor_sha256",
+        "station_count"
+      ],
+      "type": "object"
+    },
+    "lock": {
+      "additionalProperties": false,
+      "properties": {
+        "allocation": {
+          "items": {
+            "$ref": "#/$defs/allocation"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "analysis_commitments": {
+          "type": "object"
+        },
+        "design_version": {
+          "const": "experimental-design-0.1"
+        },
+        "endpoints": {
+          "additionalProperties": false,
+          "properties": {
+            "H1": {
+              "additionalProperties": false,
+              "properties": {
+                "companion": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "contrast": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "regimes": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "unit": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "unit",
+                "regimes",
+                "contrast",
+                "companion"
+              ],
+              "type": "object"
+            },
+            "H2": {
+              "additionalProperties": false,
+              "properties": {
+                "companion": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "contrast": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "regimes": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "unit": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "unit",
+                "regimes",
+                "contrast",
+                "companion"
+              ],
+              "type": "object"
+            },
+            "H3": {
+              "additionalProperties": false,
+              "properties": {
+                "companion": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "contrast": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "regimes": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "unit": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "unit",
+                "regimes",
+                "contrast",
+                "companion"
+              ],
+              "type": "object"
+            },
+            "H4": {
+              "additionalProperties": false,
+              "properties": {
+                "companion": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "contrast": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "regimes": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "unit": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "unit",
+                "regimes",
+                "contrast",
+                "companion"
+              ],
+              "type": "object"
+            },
+            "H5": {
+              "additionalProperties": false,
+              "properties": {
+                "companion": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "contrast": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "regimes": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "unit": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "unit",
+                "regimes",
+                "contrast",
+                "companion"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "H1",
+            "H2",
+            "H3",
+            "H4",
+            "H5"
+          ],
+          "type": "object"
+        },
+        "generator": {
+          "additionalProperties": false,
+          "properties": {
+            "rng": {
+              "const": "PCG64"
+            },
+            "scenario_schema": {
+              "const": "0.6"
+            },
+            "source_sha256": {
+              "additionalProperties": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "minProperties": 1,
+              "type": "object"
+            },
+            "stream_tags": {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            }
+          },
+          "required": [
+            "scenario_schema",
+            "rng",
+            "stream_tags",
+            "source_sha256"
+          ],
+          "type": "object"
+        },
+        "held_out_generation_allowed": {
+          "const": false
+        },
+        "identity_scope": {
+          "const": [
+            "DESIGN_SHA256",
+            "WORLD_ID",
+            "LOCAL_ID"
+          ]
+        },
+        "independent_replication_unit": {
+          "const": "WORLD"
+        },
+        "partition_roles": {
+          "additionalProperties": false,
+          "properties": {
+            "CALIBRATION": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "DEVELOPMENT": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "EVALUATION": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "ROBUSTNESS": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "TRAIN": {
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "TRAIN",
+            "DEVELOPMENT",
+            "CALIBRATION",
+            "EVALUATION",
+            "ROBUSTNESS"
+          ],
+          "type": "object"
+        },
+        "pending_final_qualification": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "protocol": {
+          "$ref": "#/$defs/protocol"
+        },
+        "scope": {
+          "const": "DESIGN_FROZEN_NOT_EXPERIMENT_QUALIFIED"
+        },
+        "station_counts": {
+          "additionalProperties": false,
+          "properties": {
+            "CALIBRATION": {
+              "maximum": 1000000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "DEVELOPMENT": {
+              "maximum": 1000000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "EVALUATION": {
+              "maximum": 1000000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "ROBUSTNESS": {
+              "maximum": 1000000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "TRAIN": {
+              "maximum": 1000000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "TRAIN",
+            "DEVELOPMENT",
+            "CALIBRATION",
+            "EVALUATION",
+            "ROBUSTNESS"
+          ],
+          "type": "object"
+        },
+        "world_counts": {
+          "additionalProperties": false,
+          "properties": {
+            "CALIBRATION": {
+              "maximum": 1000000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "DEVELOPMENT": {
+              "maximum": 1000000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "EVALUATION": {
+              "maximum": 1000000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "ROBUSTNESS": {
+              "maximum": 1000000000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "TRAIN": {
+              "maximum": 1000000000000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "TRAIN",
+            "DEVELOPMENT",
+            "CALIBRATION",
+            "EVALUATION",
+            "ROBUSTNESS"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "design_version",
+        "scope",
+        "protocol",
+        "partition_roles",
+        "generator",
+        "allocation",
+        "world_counts",
+        "station_counts",
+        "independent_replication_unit",
+        "identity_scope",
+        "endpoints",
+        "analysis_commitments",
+        "pending_final_qualification",
+        "held_out_generation_allowed"
+      ],
+      "type": "object"
+    },
+    "phase": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "overrides": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "overrides"
+      ],
+      "type": "object"
+    },
+    "protocol": {
+      "additionalProperties": false,
+      "properties": {
+        "base_config": {
+          "additionalProperties": true,
+          "properties": {
+            "schema_version": {
+              "const": "0.6"
+            }
+          },
+          "required": [
+            "schema_version",
+            "scenario_id",
+            "master_seed",
+            "contest",
+            "stations",
+            "contributors",
+            "reporting",
+            "network"
+          ],
+          "type": "object"
+        },
+        "core_regimes": {
+          "items": {
+            "$ref": "#/$defs/regime"
+          },
+          "maxItems": 8,
+          "minItems": 8,
+          "type": "array"
+        },
+        "fixed_cutoff": {
+          "maximum": 1000000000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "protocol_version": {
+          "const": "experimental-design-0.1"
+        },
+        "purpose": {
+          "enum": [
+            "ENGINEERING",
+            "CANDIDATE_STUDY"
+          ]
+        },
+        "replicates": {
+          "additionalProperties": false,
+          "properties": {
+            "CALIBRATION": {
+              "maximum": 100000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "DEVELOPMENT": {
+              "maximum": 100000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "EVALUATION": {
+              "maximum": 100000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "ROBUSTNESS": {
+              "maximum": 100000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "TRAIN": {
+              "maximum": 100000,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "TRAIN",
+            "DEVELOPMENT",
+            "CALIBRATION",
+            "EVALUATION",
+            "ROBUSTNESS"
+          ],
+          "type": "object"
+        },
+        "robustness_regimes": {
+          "items": {
+            "$ref": "#/$defs/regime"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "type": "array"
+        },
+        "sequential_cutoffs": {
+          "items": {
+            "maximum": 1000000000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "minItems": 2,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "study_id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$",
+          "type": "string"
+        },
+        "study_seed": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "protocol_version",
+        "study_id",
+        "study_seed",
+        "purpose",
+        "base_config",
+        "core_regimes",
+        "robustness_regimes",
+        "replicates",
+        "fixed_cutoff",
+        "sequential_cutoffs"
+      ],
+      "type": "object"
+    },
+    "regime": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "enum": [
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7"
+          ]
+        },
+        "overrides": {
+          "type": "object"
+        },
+        "phases": {
+          "items": {
+            "$ref": "#/$defs/phase"
+          },
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "overrides"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:hci-dec:experimental-protocol:0.1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Structural schema. The runtime additionally checks scenario schema, ordering, semantic constraints, allocation uniqueness, and generator fingerprint.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/protocol"
+    },
+    {
+      "$ref": "#/$defs/lock"
+    }
+  ],
+  "title": "Step 4.1 operator protocol or frozen design"
+}
