@@ -31,7 +31,7 @@ from .hybrid.integration import (compare_public_snapshot, run_integration, verif
 from .experiment.protocol import (inspect_protocol, freeze_protocol, verify_design,
                                   generate_partition, verify_partition)
 
-from .experiment import data_cli, risk_cli, consensus_cli, adaptive_cli
+from .experiment import data_cli, risk_cli, consensus_cli, adaptive_cli, evaluation_cli
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="hci-dec", description="HCI-DEC research simulator and consensus baselines")
@@ -168,8 +168,11 @@ def main() -> None:
     risk_cli.register(command)
     consensus_cli.register(command)
     adaptive_cli.register(command)
+    evaluation_cli.register(command)
     args = parser.parse_args()
-    if args.command in adaptive_cli.COMMANDS:
+    if args.command in evaluation_cli.COMMANDS:
+        print(json.dumps(evaluation_cli.execute(args), ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False))
+    elif args.command in adaptive_cli.COMMANDS:
         print(json.dumps(adaptive_cli.execute(args), ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False))
     elif args.command in consensus_cli.COMMANDS:
         print(json.dumps(consensus_cli.execute(args), ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False))

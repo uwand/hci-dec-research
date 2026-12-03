@@ -1,0 +1,1442 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hci-dec:restricted-evaluation:0.1",
+  "title": "Step 4.6 restricted engineering evaluation artifacts",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": "restricted-evaluation-0.1"
+        },
+        "scope": {
+          "const": "ENGINEERING_RESTRICTED_EVALUATOR_NOT_SCIENTIFIC_EVALUATION"
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "kind": {
+          "const": "PUBLIC_EVALUATION_COMMIT"
+        },
+        "policy": {
+          "type": "object"
+        },
+        "producer": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "design_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "partition": {
+          "const": "DEVELOPMENT"
+        },
+        "mode": {
+          "enum": [
+            "fixed",
+            "sequential"
+          ]
+        },
+        "model_artifacts": {
+          "type": "object",
+          "properties": {
+            "selection": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "calibration": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "consensus": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "selection",
+            "calibration",
+            "consensus"
+          ],
+          "additionalProperties": false
+        },
+        "as_of_minute": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "strongest_individual": {
+          "type": "string",
+          "minLength": 1
+        },
+        "public_sources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "contest.json": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "stations.json": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "events.jsonl": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "contest.json",
+              "stations.json",
+              "events.jsonl"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "predictions_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "snapshot_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "version",
+        "scope",
+        "scientific_qualification",
+        "kind",
+        "policy",
+        "producer",
+        "design_sha256",
+        "partition",
+        "mode",
+        "model_artifacts",
+        "as_of_minute",
+        "strongest_individual",
+        "public_sources",
+        "predictions_sha256",
+        "snapshot_count"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": "restricted-evaluation-0.1"
+        },
+        "scope": {
+          "const": "ENGINEERING_RESTRICTED_EVALUATOR_NOT_SCIENTIFIC_EVALUATION"
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "kind": {
+          "const": "RESTRICTED_ENGINEERING_SCORE"
+        },
+        "policy": {
+          "type": "object"
+        },
+        "design_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "public_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "partition_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "release_minute": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "files_sha256": {
+          "type": "object",
+          "properties": {
+            "scored.json": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "summary.json": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "scored.json",
+            "summary.json"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "scope",
+        "scientific_qualification",
+        "kind",
+        "policy",
+        "design_sha256",
+        "public_manifest_sha256",
+        "partition_manifest_sha256",
+        "release_minute",
+        "files_sha256"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": "restricted-evaluation-0.1"
+        },
+        "scope": {
+          "const": "ENGINEERING_RESTRICTED_EVALUATOR_NOT_SCIENTIFIC_EVALUATION"
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "kind": {
+          "const": "RESTRICTED_EVALUATION_SUMMARY"
+        },
+        "result": {
+          "const": "PASS"
+        },
+        "design_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "partition": {
+          "const": "DEVELOPMENT"
+        },
+        "mode": {
+          "enum": [
+            "fixed",
+            "sequential"
+          ]
+        },
+        "snapshot_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "report_observations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "strongest_individual": {
+          "type": "string",
+          "minLength": 1
+        },
+        "endpoints": {
+          "type": "object",
+          "properties": {
+            "H1": {
+              "type": "object"
+            },
+            "H2": {
+              "type": "object"
+            },
+            "H3": {
+              "type": "object"
+            },
+            "H4": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "H1",
+            "H2",
+            "H3",
+            "H4"
+          ],
+          "additionalProperties": false
+        },
+        "regime_metrics": {
+          "type": "array"
+        },
+        "world_metrics": {
+          "type": "array"
+        },
+        "sequential_diagnostics": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "h5_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "multiplicity_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "failure_policy": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "version",
+        "scope",
+        "scientific_qualification",
+        "kind",
+        "result",
+        "design_sha256",
+        "partition",
+        "mode",
+        "snapshot_count",
+        "report_observations",
+        "strongest_individual",
+        "endpoints",
+        "regime_metrics",
+        "world_metrics",
+        "sequential_diagnostics",
+        "h5_status",
+        "multiplicity_status",
+        "failure_policy"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": "restricted-evaluation-0.1"
+        },
+        "scope": {
+          "const": "ENGINEERING_RESTRICTED_EVALUATOR_NOT_SCIENTIFIC_EVALUATION"
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "kind": {
+          "const": "ADAPTIVE_ENDPOINT_AUDIT"
+        },
+        "result": {
+          "const": "PASS"
+        },
+        "adaptive_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "head_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "world_metrics": {
+          "type": "array"
+        },
+        "phase_metrics": {
+          "type": "object"
+        },
+        "post_shift_report_weighted_static_minus_guarded": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "post_shift_report_weighted_static_minus_scheduled": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "post_shift_equal_world_mean_static_minus_guarded": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "post_shift_world_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uncertainty_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification_scope": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "version",
+        "scope",
+        "scientific_qualification",
+        "kind",
+        "result",
+        "adaptive_manifest_sha256",
+        "head_sha256",
+        "world_metrics",
+        "phase_metrics",
+        "post_shift_report_weighted_static_minus_guarded",
+        "post_shift_report_weighted_static_minus_scheduled",
+        "post_shift_equal_world_mean_static_minus_guarded",
+        "post_shift_world_count",
+        "uncertainty_status",
+        "verification_scope"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "world_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "regime": {
+            "type": "string",
+            "minLength": 1
+          },
+          "phase": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "station_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cutoff_minute": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "contest_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "snapshot_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "reports": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "features": {
+                  "type": "object",
+                  "properties": {
+                    "station_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "contest_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "report_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "cutoff_minute": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "report_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "snapshot_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "values": {
+                      "type": "object",
+                      "properties": {
+                        "integrity_violation_fraction": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "candidate_missing_fraction": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "cross_component_disagreement": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "documentary_quality_deficit": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      },
+                      "required": [
+                        "integrity_violation_fraction",
+                        "candidate_missing_fraction",
+                        "cross_component_disagreement",
+                        "documentary_quality_deficit"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "station_id",
+                    "contest_id",
+                    "report_id",
+                    "cutoff_minute",
+                    "report_sha256",
+                    "snapshot_sha256",
+                    "values"
+                  ],
+                  "additionalProperties": false
+                },
+                "predictions": {
+                  "type": "object",
+                  "properties": {
+                    "INTEGRITY": {
+                      "type": "object",
+                      "properties": {
+                        "raw_score": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "alert": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "manipulation_probability": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "failure": {
+                          "enum": [
+                            null,
+                            "INVALID_VECTOR",
+                            "INVALID_OUTPUT",
+                            "TIMEOUT",
+                            "NUMERICAL_ERROR",
+                            "MISSING_OUTPUT",
+                            "EXECUTION_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "raw_score",
+                        "alert",
+                        "manipulation_probability",
+                        "failure"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "PATTERN": {
+                      "type": "object",
+                      "properties": {
+                        "raw_score": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "alert": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "manipulation_probability": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "failure": {
+                          "enum": [
+                            null,
+                            "INVALID_VECTOR",
+                            "INVALID_OUTPUT",
+                            "TIMEOUT",
+                            "NUMERICAL_ERROR",
+                            "MISSING_OUTPUT",
+                            "EXECUTION_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "raw_score",
+                        "alert",
+                        "manipulation_probability",
+                        "failure"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "FUZZY": {
+                      "type": "object",
+                      "properties": {
+                        "raw_score": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "alert": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "manipulation_probability": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "failure": {
+                          "enum": [
+                            null,
+                            "INVALID_VECTOR",
+                            "INVALID_OUTPUT",
+                            "TIMEOUT",
+                            "NUMERICAL_ERROR",
+                            "MISSING_OUTPUT",
+                            "EXECUTION_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "raw_score",
+                        "alert",
+                        "manipulation_probability",
+                        "failure"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "LOGISTIC": {
+                      "type": "object",
+                      "properties": {
+                        "raw_score": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "alert": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "manipulation_probability": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "failure": {
+                          "enum": [
+                            null,
+                            "INVALID_VECTOR",
+                            "INVALID_OUTPUT",
+                            "TIMEOUT",
+                            "NUMERICAL_ERROR",
+                            "MISSING_OUTPUT",
+                            "EXECUTION_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "raw_score",
+                        "alert",
+                        "manipulation_probability",
+                        "failure"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "SVM": {
+                      "type": "object",
+                      "properties": {
+                        "raw_score": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "alert": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "manipulation_probability": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "failure": {
+                          "enum": [
+                            null,
+                            "INVALID_VECTOR",
+                            "INVALID_OUTPUT",
+                            "TIMEOUT",
+                            "NUMERICAL_ERROR",
+                            "MISSING_OUTPUT",
+                            "EXECUTION_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "raw_score",
+                        "alert",
+                        "manipulation_probability",
+                        "failure"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "HCI-DEC": {
+                      "type": "object",
+                      "properties": {
+                        "raw_score": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "alert": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "manipulation_probability": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "failure": {
+                          "enum": [
+                            null,
+                            "INVALID_VECTOR",
+                            "INVALID_OUTPUT",
+                            "TIMEOUT",
+                            "NUMERICAL_ERROR",
+                            "MISSING_OUTPUT",
+                            "EXECUTION_ERROR"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "raw_score",
+                        "alert",
+                        "manipulation_probability",
+                        "failure"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "INTEGRITY",
+                    "PATTERN",
+                    "FUZZY",
+                    "LOGISTIC",
+                    "SVM",
+                    "HCI-DEC"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "features",
+                "predictions"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "decisions": {
+            "type": "object",
+            "properties": {
+              "B0": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "enum": [
+                      null,
+                      "VALIDATED",
+                      "PROVISIONAL",
+                      "ABSTAIN",
+                      "REVIEW",
+                      "UNRESOLVED"
+                    ]
+                  },
+                  "vector": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "additionalProperties": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "failure": {
+                    "enum": [
+                      null,
+                      "INVALID_VECTOR",
+                      "INVALID_OUTPUT",
+                      "TIMEOUT",
+                      "NUMERICAL_ERROR",
+                      "MISSING_OUTPUT",
+                      "EXECUTION_ERROR"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "vector",
+                  "failure"
+                ],
+                "additionalProperties": false
+              },
+              "B1": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "enum": [
+                      null,
+                      "VALIDATED",
+                      "PROVISIONAL",
+                      "ABSTAIN",
+                      "REVIEW",
+                      "UNRESOLVED"
+                    ]
+                  },
+                  "vector": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "additionalProperties": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "failure": {
+                    "enum": [
+                      null,
+                      "INVALID_VECTOR",
+                      "INVALID_OUTPUT",
+                      "TIMEOUT",
+                      "NUMERICAL_ERROR",
+                      "MISSING_OUTPUT",
+                      "EXECUTION_ERROR"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "vector",
+                  "failure"
+                ],
+                "additionalProperties": false
+              },
+              "B2": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "enum": [
+                      null,
+                      "VALIDATED",
+                      "PROVISIONAL",
+                      "ABSTAIN",
+                      "REVIEW",
+                      "UNRESOLVED"
+                    ]
+                  },
+                  "vector": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "additionalProperties": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "failure": {
+                    "enum": [
+                      null,
+                      "INVALID_VECTOR",
+                      "INVALID_OUTPUT",
+                      "TIMEOUT",
+                      "NUMERICAL_ERROR",
+                      "MISSING_OUTPUT",
+                      "EXECUTION_ERROR"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "vector",
+                  "failure"
+                ],
+                "additionalProperties": false
+              },
+              "B3": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "enum": [
+                      null,
+                      "VALIDATED",
+                      "PROVISIONAL",
+                      "ABSTAIN",
+                      "REVIEW",
+                      "UNRESOLVED"
+                    ]
+                  },
+                  "vector": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "additionalProperties": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "failure": {
+                    "enum": [
+                      null,
+                      "INVALID_VECTOR",
+                      "INVALID_OUTPUT",
+                      "TIMEOUT",
+                      "NUMERICAL_ERROR",
+                      "MISSING_OUTPUT",
+                      "EXECUTION_ERROR"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "vector",
+                  "failure"
+                ],
+                "additionalProperties": false
+              },
+              "HCI-DEC": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "enum": [
+                      null,
+                      "VALIDATED",
+                      "PROVISIONAL",
+                      "ABSTAIN",
+                      "REVIEW",
+                      "UNRESOLVED"
+                    ]
+                  },
+                  "vector": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "additionalProperties": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "failure": {
+                    "enum": [
+                      null,
+                      "INVALID_VECTOR",
+                      "INVALID_OUTPUT",
+                      "TIMEOUT",
+                      "NUMERICAL_ERROR",
+                      "MISSING_OUTPUT",
+                      "EXECUTION_ERROR"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "vector",
+                  "failure"
+                ],
+                "additionalProperties": false
+              },
+              "FORCED": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "enum": [
+                      null,
+                      "VALIDATED",
+                      "PROVISIONAL",
+                      "ABSTAIN",
+                      "REVIEW",
+                      "UNRESOLVED"
+                    ]
+                  },
+                  "vector": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "additionalProperties": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "failure": {
+                    "enum": [
+                      null,
+                      "INVALID_VECTOR",
+                      "INVALID_OUTPUT",
+                      "TIMEOUT",
+                      "NUMERICAL_ERROR",
+                      "MISSING_OUTPUT",
+                      "EXECUTION_ERROR"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "vector",
+                  "failure"
+                ],
+                "additionalProperties": false
+              },
+              "SELECTIVE_0.50": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "enum": [
+                      null,
+                      "VALIDATED",
+                      "PROVISIONAL",
+                      "ABSTAIN",
+                      "REVIEW",
+                      "UNRESOLVED"
+                    ]
+                  },
+                  "vector": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "additionalProperties": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "failure": {
+                    "enum": [
+                      null,
+                      "INVALID_VECTOR",
+                      "INVALID_OUTPUT",
+                      "TIMEOUT",
+                      "NUMERICAL_ERROR",
+                      "MISSING_OUTPUT",
+                      "EXECUTION_ERROR"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "vector",
+                  "failure"
+                ],
+                "additionalProperties": false
+              },
+              "SELECTIVE_0.70": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "enum": [
+                      null,
+                      "VALIDATED",
+                      "PROVISIONAL",
+                      "ABSTAIN",
+                      "REVIEW",
+                      "UNRESOLVED"
+                    ]
+                  },
+                  "vector": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "additionalProperties": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "failure": {
+                    "enum": [
+                      null,
+                      "INVALID_VECTOR",
+                      "INVALID_OUTPUT",
+                      "TIMEOUT",
+                      "NUMERICAL_ERROR",
+                      "MISSING_OUTPUT",
+                      "EXECUTION_ERROR"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "vector",
+                  "failure"
+                ],
+                "additionalProperties": false
+              },
+              "SELECTIVE_0.90": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "enum": [
+                      null,
+                      "VALIDATED",
+                      "PROVISIONAL",
+                      "ABSTAIN",
+                      "REVIEW",
+                      "UNRESOLVED"
+                    ]
+                  },
+                  "vector": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "additionalProperties": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "failure": {
+                    "enum": [
+                      null,
+                      "INVALID_VECTOR",
+                      "INVALID_OUTPUT",
+                      "TIMEOUT",
+                      "NUMERICAL_ERROR",
+                      "MISSING_OUTPUT",
+                      "EXECUTION_ERROR"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "vector",
+                  "failure"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "B0",
+              "B1",
+              "B2",
+              "B3",
+              "HCI-DEC",
+              "FORCED",
+              "SELECTIVE_0.50",
+              "SELECTIVE_0.70",
+              "SELECTIVE_0.90"
+            ],
+            "additionalProperties": false
+          },
+          "baseline_records": {
+            "type": "object"
+          },
+          "certificate": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "minimal_explanation": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "central_posterior": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "forced_confidence": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "world_id",
+          "regime",
+          "phase",
+          "station_id",
+          "cutoff_minute",
+          "contest_id",
+          "snapshot_sha256",
+          "reports",
+          "decisions",
+          "baseline_records",
+          "certificate",
+          "minimal_explanation",
+          "central_posterior",
+          "forced_confidence"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "world_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "regime": {
+            "type": "string",
+            "minLength": 1
+          },
+          "phase": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "station_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cutoff_minute": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "truth": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "report_labels": {
+            "type": "array",
+            "items": {
+              "enum": [
+                0,
+                1
+              ]
+            }
+          },
+          "full_checks": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "scope": {
+                    "enum": [
+                      "CORRECT",
+                      "MISSING",
+                      "INCORRECT"
+                    ]
+                  },
+                  "feasibility": {
+                    "enum": [
+                      "CORRECT",
+                      "MISSING",
+                      "INCORRECT"
+                    ]
+                  },
+                  "report_and_evidence_references": {
+                    "enum": [
+                      "CORRECT",
+                      "MISSING",
+                      "INCORRECT"
+                    ]
+                  },
+                  "provenance": {
+                    "enum": [
+                      "CORRECT",
+                      "MISSING",
+                      "INCORRECT"
+                    ]
+                  },
+                  "alternatives": {
+                    "enum": [
+                      "CORRECT",
+                      "MISSING",
+                      "INCORRECT"
+                    ]
+                  },
+                  "decision_rule": {
+                    "enum": [
+                      "CORRECT",
+                      "MISSING",
+                      "INCORRECT"
+                    ]
+                  },
+                  "versions": {
+                    "enum": [
+                      "CORRECT",
+                      "MISSING",
+                      "INCORRECT"
+                    ]
+                  }
+                },
+                "required": [
+                  "scope",
+                  "feasibility",
+                  "report_and_evidence_references",
+                  "provenance",
+                  "alternatives",
+                  "decision_rule",
+                  "versions"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minimal_checks": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "scope": {
+                    "enum": [
+                      "CORRECT",
+                      "MISSING",
+                      "INCORRECT"
+                    ]
+                  },
+                  "feasibility": {
+                    "enum": [
+                      "CORRECT",
+                      "MISSING",
+                      "INCORRECT"
+                    ]
+                  },
+                  "report_and_evidence_references": {
+                    "enum": [
+                      "CORRECT",
+                      "MISSING",
+                      "INCORRECT"
+                    ]
+                  },
+                  "provenance": {
+                    "enum": [
+                      "CORRECT",
+                      "MISSING",
+                      "INCORRECT"
+                    ]
+                  },
+                  "alternatives": {
+                    "enum": [
+                      "CORRECT",
+                      "MISSING",
+                      "INCORRECT"
+                    ]
+                  },
+                  "decision_rule": {
+                    "enum": [
+                      "CORRECT",
+                      "MISSING",
+                      "INCORRECT"
+                    ]
+                  },
+                  "versions": {
+                    "enum": [
+                      "CORRECT",
+                      "MISSING",
+                      "INCORRECT"
+                    ]
+                  }
+                },
+                "required": [
+                  "scope",
+                  "feasibility",
+                  "report_and_evidence_references",
+                  "provenance",
+                  "alternatives",
+                  "decision_rule",
+                  "versions"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "world_id",
+          "regime",
+          "phase",
+          "station_id",
+          "cutoff_minute",
+          "truth",
+          "report_labels",
+          "full_checks",
+          "minimal_checks"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
