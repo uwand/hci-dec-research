@@ -31,7 +31,7 @@ from .hybrid.integration import (compare_public_snapshot, run_integration, verif
 from .experiment.protocol import (inspect_protocol, freeze_protocol, verify_design,
                                   generate_partition, verify_partition)
 
-from .experiment import data_cli, risk_cli
+from .experiment import data_cli, risk_cli, consensus_cli
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="hci-dec", description="HCI-DEC research simulator and consensus baselines")
@@ -166,8 +166,11 @@ def main() -> None:
             partition_cmd.add_argument("--expected-manifest", required=True)
     data_cli.register(command)
     risk_cli.register(command)
+    consensus_cli.register(command)
     args = parser.parse_args()
-    if args.command in risk_cli.COMMANDS:
+    if args.command in consensus_cli.COMMANDS:
+        print(json.dumps(consensus_cli.execute(args), ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False))
+    elif args.command in risk_cli.COMMANDS:
         print(json.dumps(risk_cli.execute(args), ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False))
     elif args.command in data_cli.COMMANDS:
         print(json.dumps(data_cli.execute(args), ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False))
