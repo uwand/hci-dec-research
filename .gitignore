@@ -27,3 +27,8 @@ data/restricted/
 
 # Researcher's local documentation
 docs_private/
+
+# Python packaging artifacts
+*.egg-info/
+build/
+dist/
