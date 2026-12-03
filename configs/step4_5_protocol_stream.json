@@ -1,0 +1,274 @@
+{
+  "base_config": {
+    "contest": {
+      "candidates": [
+        "A",
+        "B",
+        "C"
+      ],
+      "contest_id": "DEMO-PRESIDENTIAL",
+      "rule_set": "single_choice"
+    },
+    "contributors": {
+      "fair_like_eligibility_probability": 1.0,
+      "per_station_range": [
+        2,
+        8
+      ]
+    },
+    "master_seed": 0,
+    "network": {
+      "correction_delay_minutes_range": [
+        2,
+        12
+      ],
+      "disclosure_delay_minutes": 25,
+      "duplicate_delivery_probability": 0.15,
+      "evidence_delay_minutes": 15,
+      "max_extra_delay_minutes": 40,
+      "outage_probability": 0.1
+    },
+    "reporting": {
+      "candidate_omission_probability": 0.2,
+      "coordinated_min_participants": 2,
+      "coordinated_participant_fraction": 0.8,
+      "coordinated_station_probability": 0.0,
+      "coordinated_vote_transfer_range": [
+        1,
+        5
+      ],
+      "document_source_error_probability": 0.06,
+      "document_source_error_type_weights": {
+        "BALANCED_TRANSFER": 0.2,
+        "CANDIDATE_SWAP": 0.2,
+        "DIGIT_SUBSTITUTION": 0.2,
+        "SINGLE_COUNT_OFFSET": 0.2,
+        "SUMMARY_COUNT_OFFSET": 0.2
+      },
+      "manipulated_report_probability": 0.0,
+      "ordinary_error_probability": 0.12,
+      "ordinary_error_type_weights": {
+        "BALANCED_TRANSFER": 0.2,
+        "CANDIDATE_SWAP": 0.2,
+        "DIGIT_SUBSTITUTION": 0.2,
+        "SINGLE_COUNT_OFFSET": 0.2,
+        "SUMMARY_COUNT_OFFSET": 0.2
+      },
+      "partial_report_probability": 0.1,
+      "provenance_disclosure_probability": 0.25,
+      "report_correction_probability": 0.1,
+      "shared_origin_probability": 0.15,
+      "summary_omission_probability": 0.1
+    },
+    "scenario_id": "HCI-DEC-BASE-06",
+    "schema_version": "0.6",
+    "stations": {
+      "count": 12,
+      "invalid_rate_range": [
+        0.01,
+        0.05
+      ],
+      "regions": 3,
+      "registered_voters_range": [
+        300,
+        800
+      ],
+      "turnout_rate_range": [
+        0.55,
+        0.85
+      ]
+    }
+  },
+  "core_regimes": [
+    {
+      "id": "S0",
+      "overrides": {
+        "reporting": {
+          "coordinated_station_probability": 0.0,
+          "manipulated_report_probability": 0.0,
+          "shared_origin_probability": 0.0
+        }
+      }
+    },
+    {
+      "id": "S1",
+      "overrides": {
+        "reporting": {
+          "coordinated_station_probability": 0.0,
+          "manipulated_report_probability": 0.01,
+          "ordinary_error_probability": 0.12,
+          "shared_origin_probability": 0.25
+        }
+      }
+    },
+    {
+      "id": "S2",
+      "overrides": {
+        "reporting": {
+          "coordinated_station_probability": 0.0,
+          "document_source_error_probability": 0.06,
+          "manipulated_report_probability": 0.15,
+          "ordinary_error_probability": 0.02,
+          "partial_report_probability": 0.1
+        }
+      }
+    },
+    {
+      "id": "S3",
+      "overrides": {
+        "reporting": {
+          "coordinated_min_participants": 2,
+          "coordinated_participant_fraction": 0.8,
+          "coordinated_station_probability": 0.65,
+          "coordinated_vote_transfer_range": [
+            1,
+            5
+          ],
+          "manipulated_report_probability": 0.0,
+          "provenance_disclosure_probability": 0.4,
+          "shared_origin_probability": 0.5
+        }
+      }
+    },
+    {
+      "id": "S4",
+      "overrides": {
+        "network": {
+          "disclosure_delay_minutes": 75,
+          "evidence_delay_minutes": 30
+        },
+        "reporting": {
+          "coordinated_station_probability": 0.35,
+          "document_source_error_probability": 0.35,
+          "manipulated_report_probability": 0.05,
+          "provenance_disclosure_probability": 0.65,
+          "shared_origin_probability": 0.5
+        }
+      }
+    },
+    {
+      "id": "S5",
+      "overrides": {
+        "network": {
+          "evidence_delay_minutes": 100,
+          "max_extra_delay_minutes": 110,
+          "outage_probability": 0.8
+        },
+        "reporting": {
+          "candidate_omission_probability": 0.75,
+          "manipulated_report_probability": 0.15,
+          "ordinary_error_probability": 0.25,
+          "partial_report_probability": 0.9,
+          "summary_omission_probability": 0.75
+        }
+      }
+    },
+    {
+      "id": "S6",
+      "overrides": {
+        "network": {
+          "disclosure_delay_minutes": 35,
+          "evidence_delay_minutes": 40
+        },
+        "reporting": {
+          "manipulated_report_probability": 0.15,
+          "ordinary_error_probability": 0.35,
+          "partial_report_probability": 0.55,
+          "provenance_disclosure_probability": 0.85,
+          "report_correction_probability": 0.85,
+          "shared_origin_probability": 0.65
+        }
+      }
+    },
+    {
+      "id": "S7",
+      "overrides": {},
+      "phases": [
+        {
+          "id": "pre_shift",
+          "overrides": {
+            "reporting": {
+              "manipulated_report_probability": 0.02,
+              "ordinary_error_probability": 0.05,
+              "shared_origin_probability": 0.1
+            }
+          }
+        },
+        {
+          "id": "post_shift",
+          "overrides": {
+            "network": {
+              "outage_probability": 0.4
+            },
+            "reporting": {
+              "coordinated_station_probability": 0.25,
+              "manipulated_report_probability": 0.25,
+              "ordinary_error_probability": 0.3,
+              "shared_origin_probability": 0.55
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "fixed_cutoff": 1000,
+  "protocol_version": "experimental-design-0.1",
+  "purpose": "ENGINEERING",
+  "replicates": {
+    "CALIBRATION": 2,
+    "DEVELOPMENT": 2,
+    "EVALUATION": 2,
+    "ROBUSTNESS": 2,
+    "TRAIN": 2
+  },
+  "robustness_regimes": [
+    {
+      "id": "S2",
+      "overrides": {
+        "reporting": {
+          "manipulated_report_probability": 0.3,
+          "ordinary_error_probability": 0.2
+        }
+      }
+    },
+    {
+      "id": "S4",
+      "overrides": {
+        "network": {
+          "disclosure_delay_minutes": 200
+        },
+        "reporting": {
+          "coordinated_station_probability": 0.95,
+          "manipulated_report_probability": 0.05,
+          "provenance_disclosure_probability": 0.05,
+          "shared_origin_probability": 0.98
+        }
+      }
+    },
+    {
+      "id": "S5",
+      "overrides": {
+        "network": {
+          "evidence_delay_minutes": 300,
+          "max_extra_delay_minutes": 500,
+          "outage_probability": 0.95
+        },
+        "reporting": {
+          "candidate_omission_probability": 0.9,
+          "manipulated_report_probability": 0.15,
+          "partial_report_probability": 0.95,
+          "summary_omission_probability": 0.9
+        }
+      }
+    }
+  ],
+  "sequential_cutoffs": [
+    0,
+    20,
+    60,
+    120,
+    1000
+  ],
+  "study_id": "HCI45-ADAPTATION-ENGINEERING",
+  "study_seed": 2026120301
+}

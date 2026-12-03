@@ -1,0 +1,2188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hci-dec:adaptive-learning:0.1",
+  "title": "Step 4.5 engineering adaptive run files",
+  "description": "Structural contracts; deterministic replay enforces cross-file, identity, timing and numerical constraints.",
+  "oneOf": [
+    {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "design_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "world_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "partition": {
+            "enum": [
+              "TRAIN",
+              "DEVELOPMENT",
+              "CALIBRATION"
+            ]
+          },
+          "station_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "contest_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "report_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cutoff_minute": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "report_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "snapshot_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "values": {
+            "type": "object",
+            "properties": {
+              "integrity_violation_fraction": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "candidate_missing_fraction": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "cross_component_disagreement": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "documentary_quality_deficit": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "integrity_violation_fraction",
+              "candidate_missing_fraction",
+              "cross_component_disagreement",
+              "documentary_quality_deficit"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "design_sha256",
+          "world_id",
+          "partition",
+          "station_id",
+          "contest_id",
+          "report_id",
+          "cutoff_minute",
+          "report_sha256",
+          "snapshot_sha256",
+          "values"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "design_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "world_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "partition": {
+            "enum": [
+              "TRAIN",
+              "DEVELOPMENT",
+              "CALIBRATION"
+            ]
+          },
+          "report_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "feature_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "prediction_commit_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "release_tick": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "label": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          }
+        },
+        "required": [
+          "design_sha256",
+          "world_id",
+          "partition",
+          "report_id",
+          "feature_sha256",
+          "prediction_commit_sha256",
+          "release_tick",
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    {
+      "type": "object",
+      "properties": {
+        "batch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "predict_tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "phase": {
+          "enum": [
+            "pre_shift",
+            "post_shift"
+          ]
+        },
+        "previous_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "feature_commit_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "states": {
+          "type": "object",
+          "properties": {
+            "STATIC": {
+              "type": "object",
+              "properties": {
+                "revision": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "model": {
+                  "type": "object"
+                },
+                "mapping": {
+                  "type": "object"
+                },
+                "alert_probability_threshold": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "revision",
+                "model",
+                "mapping",
+                "alert_probability_threshold"
+              ],
+              "additionalProperties": false
+            },
+            "SCHEDULED": {
+              "type": "object",
+              "properties": {
+                "revision": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "model": {
+                  "type": "object"
+                },
+                "mapping": {
+                  "type": "object"
+                },
+                "alert_probability_threshold": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "revision",
+                "model",
+                "mapping",
+                "alert_probability_threshold"
+              ],
+              "additionalProperties": false
+            },
+            "GUARDED": {
+              "type": "object",
+              "properties": {
+                "revision": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "model": {
+                  "type": "object"
+                },
+                "mapping": {
+                  "type": "object"
+                },
+                "alert_probability_threshold": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "revision",
+                "model",
+                "mapping",
+                "alert_probability_threshold"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "STATIC",
+            "SCHEDULED",
+            "GUARDED"
+          ],
+          "additionalProperties": false
+        },
+        "consensus_artifact_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "shared_station_decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "world_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "station_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "snapshot_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "decision_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "certificate_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "status": {
+                "enum": [
+                  "VALIDATED",
+                  "PROVISIONAL",
+                  "ABSTAIN",
+                  "REVIEW"
+                ]
+              }
+            },
+            "required": [
+              "world_id",
+              "station_id",
+              "snapshot_sha256",
+              "decision_sha256",
+              "certificate_sha256",
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "predictions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "feature_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "methods": {
+                "type": "object",
+                "properties": {
+                  "STATIC": {
+                    "type": "object",
+                    "properties": {
+                      "raw_score": {
+                        "type": "number"
+                      },
+                      "probability": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "alert": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "raw_score",
+                      "probability",
+                      "alert"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "SCHEDULED": {
+                    "type": "object",
+                    "properties": {
+                      "raw_score": {
+                        "type": "number"
+                      },
+                      "probability": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "alert": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "raw_score",
+                      "probability",
+                      "alert"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "GUARDED": {
+                    "type": "object",
+                    "properties": {
+                      "raw_score": {
+                        "type": "number"
+                      },
+                      "probability": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "alert": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "raw_score",
+                      "probability",
+                      "alert"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "STATIC",
+                  "SCHEDULED",
+                  "GUARDED"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "feature_sha256",
+              "methods"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "batch",
+        "predict_tick",
+        "phase",
+        "previous_sha256",
+        "feature_commit_sha256",
+        "states",
+        "consensus_artifact_sha256",
+        "shared_station_decisions",
+        "predictions"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "batch": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "phase": {
+          "enum": [
+            "pre_shift",
+            "post_shift"
+          ]
+        },
+        "predict_tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "release_tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "previous_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "feature_commit_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "prediction_commit_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "feedback_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "monitor": {
+          "type": "object",
+          "properties": {
+            "max_feature_shift": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "prequential_brier_increase": {
+              "type": "number"
+            },
+            "feature_alert": {
+              "type": "boolean"
+            },
+            "loss_alert": {
+              "type": "boolean"
+            },
+            "triggered": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "max_feature_shift",
+            "prequential_brier_increase",
+            "feature_alert",
+            "loss_alert",
+            "triggered"
+          ],
+          "additionalProperties": false
+        },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "STATIC": {
+              "type": "object",
+              "properties": {
+                "rows": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "positive": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "brier": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "log_loss": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ece_10_bins": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "missed_manipulation_rate": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "alert_count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "rows",
+                "positive",
+                "brier",
+                "log_loss",
+                "ece_10_bins",
+                "missed_manipulation_rate",
+                "alert_count"
+              ],
+              "additionalProperties": false
+            },
+            "SCHEDULED": {
+              "type": "object",
+              "properties": {
+                "rows": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "positive": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "brier": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "log_loss": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ece_10_bins": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "missed_manipulation_rate": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "alert_count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "rows",
+                "positive",
+                "brier",
+                "log_loss",
+                "ece_10_bins",
+                "missed_manipulation_rate",
+                "alert_count"
+              ],
+              "additionalProperties": false
+            },
+            "GUARDED": {
+              "type": "object",
+              "properties": {
+                "rows": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "positive": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "brier": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "log_loss": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "ece_10_bins": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "missed_manipulation_rate": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "alert_count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "rows",
+                "positive",
+                "brier",
+                "log_loss",
+                "ece_10_bins",
+                "missed_manipulation_rate",
+                "alert_count"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "STATIC",
+            "SCHEDULED",
+            "GUARDED"
+          ],
+          "additionalProperties": false
+        },
+        "feedback_counts": {
+          "type": "object",
+          "properties": {
+            "TRAIN": {
+              "type": "object",
+              "properties": {
+                "rows": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "positive": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "rows",
+                "positive"
+              ],
+              "additionalProperties": false
+            },
+            "DEVELOPMENT": {
+              "type": "object",
+              "properties": {
+                "rows": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "positive": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "rows",
+                "positive"
+              ],
+              "additionalProperties": false
+            },
+            "CALIBRATION": {
+              "type": "object",
+              "properties": {
+                "rows": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "positive": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "rows",
+                "positive"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "TRAIN",
+            "DEVELOPMENT",
+            "CALIBRATION"
+          ],
+          "additionalProperties": false
+        },
+        "fit_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "calibration_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fit_population_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "calibration_population_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "guard_population_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "actions": {
+          "type": "object",
+          "properties": {
+            "STATIC": {
+              "type": "object",
+              "required": [
+                "action",
+                "reason",
+                "before_sha256",
+                "after_sha256"
+              ],
+              "properties": {
+                "action": {
+                  "enum": [
+                    "RETAIN",
+                    "COMMIT",
+                    "REJECT",
+                    "ROLLBACK"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "before_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "after_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "candidate": {
+                  "type": "object",
+                  "properties": {
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "model": {
+                      "type": "object"
+                    },
+                    "mapping": {
+                      "type": "object"
+                    },
+                    "alert_probability_threshold": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "revision",
+                    "model",
+                    "mapping",
+                    "alert_probability_threshold"
+                  ],
+                  "additionalProperties": false
+                },
+                "qualification": {
+                  "type": "object"
+                },
+                "rollback_check": {
+                  "type": "object"
+                },
+                "failure": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            "SCHEDULED": {
+              "type": "object",
+              "required": [
+                "action",
+                "reason",
+                "before_sha256",
+                "after_sha256"
+              ],
+              "properties": {
+                "action": {
+                  "enum": [
+                    "RETAIN",
+                    "COMMIT",
+                    "REJECT",
+                    "ROLLBACK"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "before_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "after_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "candidate": {
+                  "type": "object",
+                  "properties": {
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "model": {
+                      "type": "object"
+                    },
+                    "mapping": {
+                      "type": "object"
+                    },
+                    "alert_probability_threshold": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "revision",
+                    "model",
+                    "mapping",
+                    "alert_probability_threshold"
+                  ],
+                  "additionalProperties": false
+                },
+                "qualification": {
+                  "type": "object"
+                },
+                "rollback_check": {
+                  "type": "object"
+                },
+                "failure": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            "GUARDED": {
+              "type": "object",
+              "required": [
+                "action",
+                "reason",
+                "before_sha256",
+                "after_sha256"
+              ],
+              "properties": {
+                "action": {
+                  "enum": [
+                    "RETAIN",
+                    "COMMIT",
+                    "REJECT",
+                    "ROLLBACK"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "before_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "after_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "candidate": {
+                  "type": "object",
+                  "properties": {
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "model": {
+                      "type": "object"
+                    },
+                    "mapping": {
+                      "type": "object"
+                    },
+                    "alert_probability_threshold": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "revision",
+                    "model",
+                    "mapping",
+                    "alert_probability_threshold"
+                  ],
+                  "additionalProperties": false
+                },
+                "qualification": {
+                  "type": "object"
+                },
+                "rollback_check": {
+                  "type": "object"
+                },
+                "failure": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "STATIC",
+            "SCHEDULED",
+            "GUARDED"
+          ],
+          "additionalProperties": false
+        },
+        "next_states": {
+          "type": "object",
+          "properties": {
+            "STATIC": {
+              "type": "object",
+              "properties": {
+                "revision": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "model": {
+                  "type": "object"
+                },
+                "mapping": {
+                  "type": "object"
+                },
+                "alert_probability_threshold": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "revision",
+                "model",
+                "mapping",
+                "alert_probability_threshold"
+              ],
+              "additionalProperties": false
+            },
+            "SCHEDULED": {
+              "type": "object",
+              "properties": {
+                "revision": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "model": {
+                  "type": "object"
+                },
+                "mapping": {
+                  "type": "object"
+                },
+                "alert_probability_threshold": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "revision",
+                "model",
+                "mapping",
+                "alert_probability_threshold"
+              ],
+              "additionalProperties": false
+            },
+            "GUARDED": {
+              "type": "object",
+              "properties": {
+                "revision": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "model": {
+                  "type": "object"
+                },
+                "mapping": {
+                  "type": "object"
+                },
+                "alert_probability_threshold": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "revision",
+                "model",
+                "mapping",
+                "alert_probability_threshold"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "STATIC",
+            "SCHEDULED",
+            "GUARDED"
+          ],
+          "additionalProperties": false
+        },
+        "protected_consensus_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "scientific_qualification": {
+          "const": false
+        }
+      },
+      "required": [
+        "batch",
+        "phase",
+        "predict_tick",
+        "release_tick",
+        "previous_sha256",
+        "feature_commit_sha256",
+        "prediction_commit_sha256",
+        "feedback_sha256",
+        "monitor",
+        "metrics",
+        "feedback_counts",
+        "fit_rows",
+        "calibration_rows",
+        "fit_population_sha256",
+        "calibration_population_sha256",
+        "guard_population_sha256",
+        "actions",
+        "next_states",
+        "protected_consensus_sha256",
+        "scientific_qualification"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "result": {
+          "const": "PASS"
+        },
+        "scope": {
+          "const": "ENGINEERING_PREQUENTIAL_NOT_H5_EVALUATION"
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "initial_design_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "stream_design_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "initial_selection_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "initial_calibration_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "consensus_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "initial_state_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "start_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "head_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "batch_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fit_attempts": {
+          "type": "object",
+          "properties": {
+            "STATIC": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "SCHEDULED": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "GUARDED": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "STATIC",
+            "SCHEDULED",
+            "GUARDED"
+          ],
+          "additionalProperties": false
+        },
+        "revision_counts": {
+          "type": "object",
+          "properties": {
+            "STATIC": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "SCHEDULED": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "GUARDED": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "STATIC",
+            "SCHEDULED",
+            "GUARDED"
+          ],
+          "additionalProperties": false
+        },
+        "rollback_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "shared_consensus_status_counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "phase_metrics": {
+          "type": "object",
+          "properties": {
+            "pre_shift": {
+              "type": "object",
+              "properties": {
+                "STATIC": {
+                  "type": "object",
+                  "properties": {
+                    "rows": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "positive": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "brier": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "log_loss": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "ece_10_bins": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "missed_manipulation_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "alert_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "rows",
+                    "positive",
+                    "brier",
+                    "log_loss",
+                    "ece_10_bins",
+                    "missed_manipulation_rate",
+                    "alert_count"
+                  ],
+                  "additionalProperties": false
+                },
+                "SCHEDULED": {
+                  "type": "object",
+                  "properties": {
+                    "rows": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "positive": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "brier": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "log_loss": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "ece_10_bins": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "missed_manipulation_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "alert_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "rows",
+                    "positive",
+                    "brier",
+                    "log_loss",
+                    "ece_10_bins",
+                    "missed_manipulation_rate",
+                    "alert_count"
+                  ],
+                  "additionalProperties": false
+                },
+                "GUARDED": {
+                  "type": "object",
+                  "properties": {
+                    "rows": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "positive": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "brier": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "log_loss": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "ece_10_bins": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "missed_manipulation_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "alert_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "rows",
+                    "positive",
+                    "brier",
+                    "log_loss",
+                    "ece_10_bins",
+                    "missed_manipulation_rate",
+                    "alert_count"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "STATIC",
+                "SCHEDULED",
+                "GUARDED"
+              ],
+              "additionalProperties": false
+            },
+            "post_shift": {
+              "type": "object",
+              "properties": {
+                "STATIC": {
+                  "type": "object",
+                  "properties": {
+                    "rows": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "positive": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "brier": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "log_loss": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "ece_10_bins": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "missed_manipulation_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "alert_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "rows",
+                    "positive",
+                    "brier",
+                    "log_loss",
+                    "ece_10_bins",
+                    "missed_manipulation_rate",
+                    "alert_count"
+                  ],
+                  "additionalProperties": false
+                },
+                "SCHEDULED": {
+                  "type": "object",
+                  "properties": {
+                    "rows": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "positive": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "brier": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "log_loss": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "ece_10_bins": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "missed_manipulation_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "alert_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "rows",
+                    "positive",
+                    "brier",
+                    "log_loss",
+                    "ece_10_bins",
+                    "missed_manipulation_rate",
+                    "alert_count"
+                  ],
+                  "additionalProperties": false
+                },
+                "GUARDED": {
+                  "type": "object",
+                  "properties": {
+                    "rows": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "positive": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "brier": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "log_loss": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "ece_10_bins": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "missed_manipulation_rate": {
+                      "anyOf": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "alert_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "rows",
+                    "positive",
+                    "brier",
+                    "log_loss",
+                    "ece_10_bins",
+                    "missed_manipulation_rate",
+                    "alert_count"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "STATIC",
+                "SCHEDULED",
+                "GUARDED"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "pre_shift",
+            "post_shift"
+          ],
+          "additionalProperties": false
+        },
+        "post_shift_static_minus_guarded_brier": {
+          "type": "number"
+        },
+        "post_shift_static_minus_scheduled_brier": {
+          "type": "number"
+        },
+        "batches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "batch": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "phase": {
+                "enum": [
+                  "pre_shift",
+                  "post_shift"
+                ]
+              },
+              "update_sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "monitor": {
+                "type": "object",
+                "properties": {
+                  "max_feature_shift": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "prequential_brier_increase": {
+                    "type": "number"
+                  },
+                  "feature_alert": {
+                    "type": "boolean"
+                  },
+                  "loss_alert": {
+                    "type": "boolean"
+                  },
+                  "triggered": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "max_feature_shift",
+                  "prequential_brier_increase",
+                  "feature_alert",
+                  "loss_alert",
+                  "triggered"
+                ],
+                "additionalProperties": false
+              },
+              "metrics": {
+                "type": "object",
+                "properties": {
+                  "STATIC": {
+                    "type": "object",
+                    "properties": {
+                      "rows": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "positive": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "brier": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "log_loss": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "ece_10_bins": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "missed_manipulation_rate": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "alert_count": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "rows",
+                      "positive",
+                      "brier",
+                      "log_loss",
+                      "ece_10_bins",
+                      "missed_manipulation_rate",
+                      "alert_count"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "SCHEDULED": {
+                    "type": "object",
+                    "properties": {
+                      "rows": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "positive": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "brier": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "log_loss": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "ece_10_bins": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "missed_manipulation_rate": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "alert_count": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "rows",
+                      "positive",
+                      "brier",
+                      "log_loss",
+                      "ece_10_bins",
+                      "missed_manipulation_rate",
+                      "alert_count"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "GUARDED": {
+                    "type": "object",
+                    "properties": {
+                      "rows": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "positive": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "brier": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "log_loss": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "ece_10_bins": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "missed_manipulation_rate": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "alert_count": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "rows",
+                      "positive",
+                      "brier",
+                      "log_loss",
+                      "ece_10_bins",
+                      "missed_manipulation_rate",
+                      "alert_count"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "STATIC",
+                  "SCHEDULED",
+                  "GUARDED"
+                ],
+                "additionalProperties": false
+              },
+              "feedback_counts": {
+                "type": "object",
+                "properties": {
+                  "TRAIN": {
+                    "type": "object",
+                    "properties": {
+                      "rows": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "positive": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "rows",
+                      "positive"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "DEVELOPMENT": {
+                    "type": "object",
+                    "properties": {
+                      "rows": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "positive": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "rows",
+                      "positive"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "CALIBRATION": {
+                    "type": "object",
+                    "properties": {
+                      "rows": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "positive": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "rows",
+                      "positive"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "TRAIN",
+                  "DEVELOPMENT",
+                  "CALIBRATION"
+                ],
+                "additionalProperties": false
+              },
+              "actions": {
+                "type": "object",
+                "properties": {
+                  "STATIC": {
+                    "enum": [
+                      "RETAIN",
+                      "COMMIT",
+                      "REJECT",
+                      "ROLLBACK"
+                    ]
+                  },
+                  "SCHEDULED": {
+                    "enum": [
+                      "RETAIN",
+                      "COMMIT",
+                      "REJECT",
+                      "ROLLBACK"
+                    ]
+                  },
+                  "GUARDED": {
+                    "enum": [
+                      "RETAIN",
+                      "COMMIT",
+                      "REJECT",
+                      "ROLLBACK"
+                    ]
+                  }
+                },
+                "required": [
+                  "STATIC",
+                  "SCHEDULED",
+                  "GUARDED"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "batch",
+              "phase",
+              "update_sha256",
+              "monitor",
+              "metrics",
+              "feedback_counts",
+              "actions"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "final_states_sha256": {
+          "type": "object",
+          "properties": {
+            "STATIC": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "SCHEDULED": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "GUARDED": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "STATIC",
+            "SCHEDULED",
+            "GUARDED"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "result",
+        "scope",
+        "scientific_qualification",
+        "initial_design_sha256",
+        "stream_design_sha256",
+        "initial_selection_sha256",
+        "initial_calibration_sha256",
+        "consensus_sha256",
+        "initial_state_sha256",
+        "start_sha256",
+        "head_sha256",
+        "batch_count",
+        "fit_attempts",
+        "revision_counts",
+        "rollback_count",
+        "shared_consensus_status_counts",
+        "phase_metrics",
+        "post_shift_static_minus_guarded_brier",
+        "post_shift_static_minus_scheduled_brier",
+        "batches",
+        "final_states_sha256"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ADAPTIVE_ENGINEERING_RUN"
+        },
+        "scope": {
+          "const": "ENGINEERING_PREQUENTIAL_NOT_H5_EVALUATION"
+        },
+        "producer": {
+          "type": "object"
+        },
+        "policy": {
+          "type": "object"
+        },
+        "initial_design_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "stream_design_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "initial_artifacts": {
+          "type": "object",
+          "properties": {
+            "TRAIN": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "CALIBRATION": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "selection": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "calibration": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "consensus": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "TRAIN",
+            "CALIBRATION",
+            "selection",
+            "calibration",
+            "consensus"
+          ],
+          "additionalProperties": false
+        },
+        "stream_partitions": {
+          "type": "object",
+          "properties": {
+            "TRAIN": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "DEVELOPMENT": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "CALIBRATION": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "TRAIN",
+            "DEVELOPMENT",
+            "CALIBRATION"
+          ],
+          "additionalProperties": false
+        },
+        "public_sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "world_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "partition": {
+                "enum": [
+                  "TRAIN",
+                  "DEVELOPMENT",
+                  "CALIBRATION"
+                ]
+              },
+              "public_sha256": {
+                "type": "object",
+                "properties": {
+                  "contest.json": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "stations.json": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "events.jsonl": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "contest.json",
+                  "stations.json",
+                  "events.jsonl"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "world_id",
+              "partition",
+              "public_sha256"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "files_sha256": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "scientific_qualification": {
+          "const": false
+        }
+      },
+      "required": [
+        "kind",
+        "scope",
+        "producer",
+        "policy",
+        "initial_design_sha256",
+        "stream_design_sha256",
+        "initial_artifacts",
+        "stream_partitions",
+        "public_sources",
+        "files_sha256",
+        "scientific_qualification"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}
