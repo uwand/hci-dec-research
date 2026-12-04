@@ -1,0 +1,364 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hci-dec-research.local/schemas/consensus_qualification_v0_1.schema.json",
+  "title": "Step 5.2 consensus qualification artifacts",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "scope",
+        "producer",
+        "held_out_generation_allowed",
+        "held_out_evaluation_allowed",
+        "policy",
+        "previous_risk_plan_sha256",
+        "designs",
+        "roles"
+      ],
+      "properties": {
+        "version": {
+          "const": "consensus-qualification-0.1"
+        },
+        "scope": {
+          "const": "PHASE5_CONSENSUS_QUALIFICATION_NOT_FINAL_H2_H3_EVALUATION"
+        },
+        "producer": {
+          "type": "object"
+        },
+        "held_out_generation_allowed": {
+          "const": false
+        },
+        "held_out_evaluation_allowed": {
+          "const": false
+        },
+        "policy": {
+          "type": "object"
+        },
+        "previous_risk_plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "designs": {
+          "type": "object",
+          "required": [
+            "fit",
+            "qualification"
+          ],
+          "properties": {
+            "fit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "qualification": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "roles": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "scope",
+        "producer",
+        "held_out_generation_allowed",
+        "held_out_evaluation_allowed",
+        "kind",
+        "plan_sha256",
+        "scientific_qualification",
+        "body"
+      ],
+      "properties": {
+        "version": {
+          "const": "consensus-qualification-0.1"
+        },
+        "scope": {
+          "const": "PHASE5_CONSENSUS_QUALIFICATION_NOT_FINAL_H2_H3_EVALUATION"
+        },
+        "producer": {
+          "type": "object"
+        },
+        "held_out_generation_allowed": {
+          "const": false
+        },
+        "held_out_evaluation_allowed": {
+          "const": false
+        },
+        "kind": {
+          "const": "fit"
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "body": {
+          "type": "object",
+          "required": [
+            "training_partition_sha256",
+            "design_sha256",
+            "public_sources",
+            "snapshot_count",
+            "public_commit_sha256",
+            "grid",
+            "selected_grid_points",
+            "oracle_audit",
+            "selection_rule"
+          ],
+          "properties": {
+            "training_partition_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "design_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "public_sources": {
+              "type": "array"
+            },
+            "snapshot_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "public_commit_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "grid": {
+              "type": "object"
+            },
+            "selected_grid_points": {
+              "type": "object"
+            },
+            "oracle_audit": {
+              "type": "object"
+            },
+            "selection_rule": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "scope",
+        "producer",
+        "held_out_generation_allowed",
+        "held_out_evaluation_allowed",
+        "kind",
+        "plan_sha256",
+        "scientific_qualification",
+        "body"
+      ],
+      "properties": {
+        "version": {
+          "const": "consensus-qualification-0.1"
+        },
+        "scope": {
+          "const": "PHASE5_CONSENSUS_QUALIFICATION_NOT_FINAL_H2_H3_EVALUATION"
+        },
+        "producer": {
+          "type": "object"
+        },
+        "held_out_generation_allowed": {
+          "const": false
+        },
+        "held_out_evaluation_allowed": {
+          "const": false
+        },
+        "kind": {
+          "const": "commit"
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "body": {
+          "type": "object",
+          "required": [
+            "fit_sha256",
+            "design_sha256",
+            "public_sources",
+            "predictions",
+            "scope"
+          ],
+          "properties": {
+            "fit_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "design_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "public_sources": {
+              "type": "array"
+            },
+            "predictions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object"
+              }
+            },
+            "scope": {
+              "const": "PUBLIC_ONLY_NO_ORACLE_NO_TRUTH"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "scope",
+        "producer",
+        "held_out_generation_allowed",
+        "held_out_evaluation_allowed",
+        "kind",
+        "plan_sha256",
+        "scientific_qualification",
+        "body"
+      ],
+      "properties": {
+        "version": {
+          "const": "consensus-qualification-0.1"
+        },
+        "scope": {
+          "const": "PHASE5_CONSENSUS_QUALIFICATION_NOT_FINAL_H2_H3_EVALUATION"
+        },
+        "producer": {
+          "type": "object"
+        },
+        "held_out_generation_allowed": {
+          "const": false
+        },
+        "held_out_evaluation_allowed": {
+          "const": false
+        },
+        "kind": {
+          "const": "report"
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "body": {
+          "type": "object",
+          "required": [
+            "fit_sha256",
+            "commit_sha256",
+            "partition_manifest_sha256",
+            "snapshot_count",
+            "outside_truth_count",
+            "provenance",
+            "projection",
+            "status_counts",
+            "sensitivity",
+            "central_diagnostics",
+            "by_regime",
+            "gates",
+            "qualification_status",
+            "limitations"
+          ],
+          "properties": {
+            "fit_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "commit_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "partition_manifest_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "snapshot_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "outside_truth_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "provenance": {
+              "type": "object"
+            },
+            "projection": {
+              "type": "object"
+            },
+            "status_counts": {
+              "type": "object"
+            },
+            "sensitivity": {
+              "type": "object"
+            },
+            "central_diagnostics": {
+              "type": "object"
+            },
+            "by_regime": {
+              "type": "object"
+            },
+            "gates": {
+              "type": "object",
+              "required": [
+                "G04",
+                "G05",
+                "G08"
+              ],
+              "properties": {
+                "G04": {
+                  "const": "BLOCKED_PROVENANCE_IDENTIFIABILITY_AND_MODEL_ADEQUACY"
+                },
+                "G05": {
+                  "const": "BLOCKED_NO_ESTABLISHED_DISTINCT_ORIGINS"
+                },
+                "G08": {
+                  "const": "REVIEW_REQUIRED_FINAL_SENSITIVITY_GRID"
+                }
+              },
+              "additionalProperties": false
+            },
+            "qualification_status": {
+              "const": "LIKELIHOODS_MATHEMATICALLY_CHECKED_NOT_SCIENTIFICALLY_QUALIFIED"
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  ]
+}
