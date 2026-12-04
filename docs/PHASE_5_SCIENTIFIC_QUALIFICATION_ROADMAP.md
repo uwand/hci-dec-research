@@ -1,0 +1,47 @@
+# Phase 5 — Scientific Qualification and Experimental Protocol Finalization
+
+## Revised project roadmap
+
+The accepted seven-phase roadmap separates implementation, scientific qualification, experimental execution, and statistical analysis. The Phase 4 implementation baseline is v0.5.6 (1,298 tests; historical readiness decision NO_GO). Phases 1–4 are completed in their implementation scope. Phase 5 does not imply permission to open held-out worlds.
+
+| Phase | Deliverable |
+|---|---|
+| 1 — Synthetic Electoral Simulator | Executable synthetic world generator |
+| 2 — Baseline Consensus Methods | B0–B3 library |
+| 3 — HCI-DEC Algorithmic Prototype | Observable-only hybrid prototype |
+| 4 — Scientific Model Instantiation and Experimental Readiness Verification | Model artifacts, restricted evaluator, audited readiness report |
+| 5 — Scientific Qualification and Experimental Protocol Finalization | Qualification dossier and GO/NO-GO |
+| 6 — Experimental Execution | Frozen independent experimental corpus |
+| 7 — Statistical Analysis | H1–H5 results and Chapter 11 evidence |
+
+## Qualification milestones
+
+| Step | Target | Work and acceptance evidence | Gate ownership |
+|---|---|---|---|
+| 5.1 Risk Model Qualification | 0.6.0 | Representation and feature audit; fixed-budget matched comparisons and ablations; independent calibration check; digest-bound selected models; explicit AP policy | G02, G03 |
+| 5.2 Consensus and Dependence Qualification | 0.6.1 | Assumptions, observable provenance, likelihood/OUTSIDE, small-space independent mathematical checks, sensitivity; retain common origin where admissible | G04, G08 |
+| 5.3 Risk–Coverage Qualification | 0.6.2 | Fixed decision grid; all-case wrong-validation incidence, coverage, conditional risk; positive matched coverage or explicit non-estimability | G05, G08 |
+| 5.4 Explanation and Reproducibility Qualification | 0.6.3 | Independent checker with prespecified mutations; analytic cases; complete historical divergent certificates, sequential snapshots and boundary checks; no decision divergence | G06, G11 |
+| 5.5 Repeated Adaptive Trajectories | 0.6.4 | Independent reset trajectories, matched feedback, drift and no-drift controls, fixed loss/window/rollback protocol, companion station outcomes | G07 |
+| 5.6 Statistical and Computational Pilot | 0.6.5 | Independent precision pilot, final AP/resampling/multiplicity policy, resource and failure measurements, locked robustness grid | G01, G02, G08, G09, G10 |
+| 5.7 Final Experimental Lock | 0.6.6 | Evidence-backed status for every gate, model/data/decision/statistical/resource locks and independently authenticated authorization, or NO_GO | G12 and all gates |
+
+G01–G12 are aliases for the ordered twelve gate identifiers in the immutable Step 4.7 report. State is BLOCKED, IN_PROGRESS, QUALIFIED or REVIEW_REQUIRED. Subsequent changes that invalidate evidence reopen a gate. H1–H5 retain their original scientific meanings; no gate requires a favorable effect.
+
+## Population and search rules
+
+TRAIN fits parameters; DEVELOPMENT selects architectures and operating points; CALIBRATION fits probability mappings; QUALIFICATION independently checks a frozen candidate; PRECISION PILOT estimates precision and resources without model reselection; EVALUATION and ROBUSTNESS remain locked until the final independent authorization. Role-specific designs must be seed- and world-disjoint. Any qualification population consulted for adjustment becomes development data for that model revision. A new independent population is then required. A local operator is not a substitute for independent authorization.
+
+The agreed upper investigation budgets are: historical risk architecture plus two fusion alternatives; historical consensus plus two families; one predefined decision grid; one predefined explanation mutation suite; cumulative adaptive window plus two alternatives; one independent qualification pass after selection with at most one justified corrective pass on new data; at most two precision-pilot waves expanded only for precision or population insufficiency; one consolidated final review and one bounded corrective review. Each execution freezes its numerical criteria and resource ceilings beforehand. The first pilot proposal of 20 independent replications per relevant regime (or independent adaptive trajectories for H5) is not a final sample size. No additional search is permitted merely because a scientific contrast is unfavorable.
+
+A software bug, a theoretical inconsistency, or inequitable comparison can justify a bounded revision. Budget exhaustion is recorded as a limitation. An unavailable endpoint cannot be silently removed. A reduced-scope experiment would require an explicit protocol amendment and independent approval. No version of this roadmap alone authorizes held-out access.
+
+## Historical preservation and dependency management
+
+Retain outputs and original model/producer manifests for v0.5.0–0.5.6; use the appropriate Git checkout for exact historical replay. New model artifact contracts do not retroactively change Phase 4. Step 5.1 supplies a frozen candidate for subsequent development, not an automatically approved probability model. Steps 5.2–5.3 establish the decision family; Step 5.4 qualifies its explanations; Step 5.5 must bind the selected risk and decision versions; the final pilot follows stabilization. A failed dependency must remain visible in the final dossier.
+
+Each step produces a source patch, reproducible artifacts, English public specifications, French local guide, and an independent audit before publication. Phase 5 completion may yield GO or NO_GO; neither scientific success nor a positive sign of any hypothesis is an implementation acceptance criterion.
+
+## Step 5.2 disposition (v0.6.1)
+
+The bounded consensus investigation checks two likelihood families and 162 independent small-simplex rational cases. The qualification population exhibits missing common-origin disclosures, coordinated pairs with distinct true origins, and intermediate partitions outside the selected-point posterior ranges of DISCLOSED and COMMON. No certified distinct-origin relation exists in the public contract. G04/G05 remain blocked, G08 requires review; neither family is scientifically qualified. The Step 5.1 outstanding calibration and cross-environment generator investigation remains open. No final held-out access is authorized.

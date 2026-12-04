@@ -1,6 +1,6 @@
 # HCI-DEC Research — Synthetic Electoral Simulator
 
-**Package version:** 0.5.6  
+**Package version:** 0.6.1  
 **Generator schema:** 0.1–0.6  
 **Scenario-plan schema:** 0.1
 
@@ -267,3 +267,11 @@ The new `experiment-adaptive-run` and `experiment-adaptive-verify` commands comp
 ### Step 4.7 — Experimental readiness verification (0.5.6)
 
 A pinned historical engineering-evidence registry, independent Linux reference, numerical-equivalence comparator and versioned readiness report expose the unresolved scientific gates. `experiment-readiness-check` and `experiment-readiness-verify` validate the evidence and reproduce a **NO_GO** decision; a successful audit is not permission to generate or evaluate held-out worlds. See [Step 4.7 specification](docs/STEP_4_7_EXPERIMENTAL_READINESS_VERIFICATION.md).
+
+## Phase 5 — Step 5.1: Risk model qualification (0.6.0)
+
+The [revised seven-phase roadmap](docs/PHASE_5_SCIENTIFIC_QUALIFICATION_ROADMAP.md) separates qualification from experimental execution. Step 5.1 freezes disjoint development and independent qualification allocations, compares the historical interaction fusion with two bounded alternatives, reports four ablations, and checks separately calibrated probabilities after a persistent prediction commitment. The reference campaign selects QUADRATIC but fails calibration qualification; G03 remains blocked and held-out generation/evaluation remain disabled. See the [Step 5.1 specification](docs/STEP_5_1_RISK_MODEL_QUALIFICATION.md) and [schema](docs/schemas/risk_qualification_v0_1.schema.json). Historical Phase 4 artifacts remain unchanged.
+
+## Phase 5 — Step 5.2: Consensus and dependence qualification (0.6.1)
+
+The [Step 5.2 specification](docs/STEP_5_2_CONSENSUS_AND_DEPENDENCE_QUALIFICATION.md) defines a bounded comparison of the unchanged reference projected likelihood and a group-shared contamination alternative, a separate rational oracle, independent diagnostic allocations, public commitments, restricted true-origin diagnostics, and intermediate-partition sensitivity checks. COMMON is retained; the mathematical checks do not certify provenance or model adequacy. See the [artifact schema](docs/schemas/consensus_qualification_v0_1.schema.json). G04/G05 remain blocked and G08 requires review; no held-out authorization is granted.

@@ -1,0 +1,12 @@
+{
+  "version": "consensus-qualification-0.1",
+  "study_seed": 2026120402,
+  "train_replicates_per_regime": 2,
+  "qualification_replicates_per_regime": 4,
+  "stations_per_world": 12,
+  "families": ["REFERENCE", "SHARED_CONTAMINATION"],
+  "intermediate_partition_max_components": 4,
+  "oracle_absolute_tolerance": 1e-12,
+  "release_minute": 1001,
+  "scientific_qualification": false
+}
