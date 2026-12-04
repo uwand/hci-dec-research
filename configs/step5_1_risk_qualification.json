@@ -1,0 +1,14 @@
+{
+  "version": "risk-qualification-0.1",
+  "study_seed": 2026120401,
+  "stations_per_world": 32,
+  "fit_replicates_per_regime": 4,
+  "qualification_replicates_per_regime": 8,
+  "reserved_pilot_replicates_per_regime": 20,
+  "primary_regimes": ["S1", "S2"],
+  "fit_grid": [[0.01, 1.0], [0.01, 3.0], [0.1, 1.0], [0.1, 3.0]],
+  "fusion_variants": ["HCI-DEC", "PAIRWISE", "QUADRATIC"],
+  "qualification_limits": {"min_worlds": 8, "min_positive": 10, "min_negative": 100, "max_abs_bias": 0.05, "max_ece": 0.08, "max_excess_brier": 0.01, "max_excess_log_loss": 0.02, "bootstrap_draws": 1000, "bootstrap_seed": 5101},
+  "qualification_passes": 1,
+  "held_out_allowed": false
+}

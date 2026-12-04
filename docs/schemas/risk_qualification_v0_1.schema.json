@@ -1,0 +1,532 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HCI-DEC risk qualification 0.1",
+  "description": "Structural contract; external digests and deterministic replay establish artifact identity.",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "scope",
+        "producer",
+        "held_out_generation_allowed",
+        "held_out_evaluation_allowed",
+        "policy",
+        "historical_design_sha256",
+        "designs",
+        "logical_roles"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "risk-qualification-0.1"
+        },
+        "scope": {
+          "const": "PHASE5_RISK_QUALIFICATION_NOT_FINAL_H1_EVALUATION"
+        },
+        "producer": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "held_out_generation_allowed": {
+          "const": false
+        },
+        "held_out_evaluation_allowed": {
+          "const": false
+        },
+        "policy": {
+          "type": "object"
+        },
+        "historical_design_sha256": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "designs": {
+          "type": "object",
+          "required": [
+            "fit",
+            "qualification",
+            "pilot"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "fit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "qualification": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "pilot": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "logical_roles": {
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "scope",
+        "producer",
+        "held_out_generation_allowed",
+        "held_out_evaluation_allowed",
+        "kind",
+        "plan_sha256",
+        "scientific_qualification",
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "risk-qualification-0.1"
+        },
+        "scope": {
+          "const": "PHASE5_RISK_QUALIFICATION_NOT_FINAL_H1_EVALUATION"
+        },
+        "producer": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "held_out_generation_allowed": {
+          "const": false
+        },
+        "held_out_evaluation_allowed": {
+          "const": false
+        },
+        "kind": {
+          "const": "selection"
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "body": {
+          "type": "object",
+          "required": [
+            "sources",
+            "selected_fusion",
+            "strongest_individual",
+            "models",
+            "fit_attempts",
+            "selection_rule",
+            "fit_population",
+            "feature_ids",
+            "ap_policy",
+            "feature_audit"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sources": {
+              "type": "array"
+            },
+            "selected_fusion": {
+              "type": "string"
+            },
+            "strongest_individual": {
+              "type": "string"
+            },
+            "models": {
+              "type": "object"
+            },
+            "fit_attempts": {
+              "const": 36
+            },
+            "selection_rule": {
+              "type": "string"
+            },
+            "fit_population": {
+              "type": "string"
+            },
+            "feature_ids": {
+              "type": "array"
+            },
+            "ap_policy": {
+              "type": "string"
+            },
+            "feature_audit": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "scope",
+        "producer",
+        "held_out_generation_allowed",
+        "held_out_evaluation_allowed",
+        "kind",
+        "plan_sha256",
+        "scientific_qualification",
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "risk-qualification-0.1"
+        },
+        "scope": {
+          "const": "PHASE5_RISK_QUALIFICATION_NOT_FINAL_H1_EVALUATION"
+        },
+        "producer": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "held_out_generation_allowed": {
+          "const": false
+        },
+        "held_out_evaluation_allowed": {
+          "const": false
+        },
+        "kind": {
+          "const": "calibration"
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "body": {
+          "type": "object",
+          "required": [
+            "selection_sha256",
+            "source",
+            "selected_fusion",
+            "mappings",
+            "fixed_prevalence_reference_by_regime",
+            "target",
+            "out_of_scope"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "selection_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "source": {
+              "type": "object"
+            },
+            "selected_fusion": {
+              "type": "string"
+            },
+            "mappings": {
+              "type": "object"
+            },
+            "fixed_prevalence_reference_by_regime": {
+              "type": "object"
+            },
+            "target": {
+              "type": "string"
+            },
+            "out_of_scope": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "scope",
+        "producer",
+        "held_out_generation_allowed",
+        "held_out_evaluation_allowed",
+        "kind",
+        "plan_sha256",
+        "scientific_qualification",
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "risk-qualification-0.1"
+        },
+        "scope": {
+          "const": "PHASE5_RISK_QUALIFICATION_NOT_FINAL_H1_EVALUATION"
+        },
+        "producer": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "held_out_generation_allowed": {
+          "const": false
+        },
+        "held_out_evaluation_allowed": {
+          "const": false
+        },
+        "kind": {
+          "const": "commit"
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "body": {
+          "type": "object",
+          "required": [
+            "selection_sha256",
+            "calibration_sha256",
+            "feature_manifest_sha256",
+            "design_sha256",
+            "cutoff_minute",
+            "predictions"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "selection_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "calibration_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "feature_manifest_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "design_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "cutoff_minute": {
+              "const": 1000
+            },
+            "predictions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "identity",
+                  "feature_sha256",
+                  "predictions",
+                  "probability_scope"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "identity": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "feature_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "predictions": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "object",
+                      "required": [
+                        "raw_score",
+                        "alert",
+                        "probability"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "raw_score": {
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "alert": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "probability": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      }
+                    },
+                    "minProperties": 6,
+                    "maxProperties": 6
+                  },
+                  "probability_scope": {
+                    "enum": [
+                      "S1_S2_TARGET",
+                      "OUT_OF_TARGET_EXTRAPOLATION"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "scope",
+        "producer",
+        "held_out_generation_allowed",
+        "held_out_evaluation_allowed",
+        "kind",
+        "plan_sha256",
+        "scientific_qualification",
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "risk-qualification-0.1"
+        },
+        "scope": {
+          "const": "PHASE5_RISK_QUALIFICATION_NOT_FINAL_H1_EVALUATION"
+        },
+        "producer": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "held_out_generation_allowed": {
+          "const": false
+        },
+        "held_out_evaluation_allowed": {
+          "const": false
+        },
+        "kind": {
+          "const": "report"
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "body": {
+          "type": "object",
+          "required": [
+            "selection_sha256",
+            "calibration_sha256",
+            "commit_sha256",
+            "partition_manifest_sha256",
+            "label_manifest_sha256",
+            "label_rows_sha256",
+            "selected_fusion",
+            "strongest_individual",
+            "world_counts",
+            "diagnostics",
+            "calibration_checks",
+            "qualification_status",
+            "gates",
+            "h1_diagnostic",
+            "qualification_passes_used",
+            "reselection_allowed_on_qualification",
+            "other_regimes"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "selection_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "calibration_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "commit_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "partition_manifest_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "label_manifest_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "label_rows_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "selected_fusion": {
+              "type": "string"
+            },
+            "strongest_individual": {
+              "type": "string"
+            },
+            "world_counts": {
+              "type": "array"
+            },
+            "diagnostics": {
+              "type": "object"
+            },
+            "calibration_checks": {
+              "type": "object"
+            },
+            "qualification_status": {
+              "type": "string"
+            },
+            "gates": {
+              "type": "object"
+            },
+            "h1_diagnostic": {
+              "type": "object"
+            },
+            "qualification_passes_used": {
+              "const": 1
+            },
+            "reselection_allowed_on_qualification": {
+              "const": false
+            },
+            "other_regimes": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
