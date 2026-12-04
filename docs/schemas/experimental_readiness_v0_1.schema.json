@@ -1,0 +1,706 @@
+{
+  "$id": "urn:hci-dec:experimental-readiness:0.1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "audit_limitations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "blocked_gate_count": {
+          "const": 12
+        },
+        "candidate_design_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "candidate_station_counts": {
+          "additionalProperties": false,
+          "properties": {
+            "CALIBRATION": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "DEVELOPMENT": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "EVALUATION": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "ROBUSTNESS": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "TRAIN": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "CALIBRATION",
+            "DEVELOPMENT",
+            "EVALUATION",
+            "ROBUSTNESS",
+            "TRAIN"
+          ],
+          "type": "object"
+        },
+        "candidate_world_counts": {
+          "additionalProperties": false,
+          "properties": {
+            "CALIBRATION": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "DEVELOPMENT": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "EVALUATION": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "ROBUSTNESS": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "TRAIN": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "CALIBRATION",
+            "DEVELOPMENT",
+            "EVALUATION",
+            "ROBUSTNESS",
+            "TRAIN"
+          ],
+          "type": "object"
+        },
+        "current_environment": {
+          "type": "object"
+        },
+        "decision": {
+          "const": "NO_GO"
+        },
+        "design_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "endpoints": {
+          "additionalProperties": false,
+          "properties": {
+            "H1": {
+              "properties": {
+                "difference": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "difference"
+              ],
+              "type": "object"
+            },
+            "H2": {
+              "properties": {
+                "difference": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "difference"
+              ],
+              "type": "object"
+            },
+            "H3": {
+              "properties": {
+                "difference": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "difference"
+              ],
+              "type": "object"
+            },
+            "H4": {
+              "properties": {
+                "difference": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "difference"
+              ],
+              "type": "object"
+            },
+            "H5": {
+              "properties": {
+                "difference": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "difference"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "H1",
+            "H2",
+            "H3",
+            "H4",
+            "H5"
+          ],
+          "type": "object"
+        },
+        "engineering_evidence_verified": {
+          "const": true
+        },
+        "gates": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "enum": [
+                  "PRECISION_PILOT_AND_FINAL_REPLICATION_COUNTS",
+                  "EXACT_PR_AUC_ESTIMATOR_AND_CLASS_EMPTY_POLICY",
+                  "QUALIFIED_MODEL_AND_CALIBRATION_DIGESTS",
+                  "CONSENSUS_LIKELIHOOD_AND_OUTSIDE_QUALIFICATION",
+                  "MATCHED_COVERAGE_GRID_AND_TOLERANCE",
+                  "INDEPENDENT_EXPLANATION_CHECKLIST",
+                  "H5_FEEDBACK_SCHEDULE_POST_DRIFT_WINDOW_AND_LOSS",
+                  "ROBUSTNESS_AND_SENSITIVITY_FINAL_GRID",
+                  "RESOURCE_BUDGETS_AND_FAILURE_ESTIMANDS",
+                  "STATISTICAL_ANALYSIS_AND_MULTIPLICITY_LOCK",
+                  "CROSS_ENVIRONMENT_NUMERIC_QUALIFICATION",
+                  "INDEPENDENT_EVALUATOR_AND_AUTHORIZATION"
+                ]
+              },
+              "reason": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "status": {
+                "const": "BLOCKED"
+              }
+            },
+            "required": [
+              "id",
+              "reason",
+              "status"
+            ],
+            "type": "object"
+          },
+          "maxItems": 12,
+          "minItems": 12,
+          "type": "array"
+        },
+        "held_out_evaluation_allowed": {
+          "const": false
+        },
+        "held_out_generation_allowed": {
+          "const": false
+        },
+        "historical_adaptive_manifest_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "historical_evaluation_summaries": {
+          "additionalProperties": false,
+          "properties": {
+            "fixed": {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            "sequential": {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "fixed",
+            "sequential"
+          ],
+          "type": "object"
+        },
+        "historical_model_artifacts": {
+          "additionalProperties": false,
+          "properties": {
+            "calibration": {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            "consensus": {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            "selection": {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "calibration",
+            "consensus",
+            "selection"
+          ],
+          "type": "object"
+        },
+        "historical_source_migration": {
+          "additionalProperties": false,
+          "properties": {
+            "added": {
+              "const": [
+                "experiment/readiness.py",
+                "experiment/readiness_cli.py"
+              ]
+            },
+            "changed": {
+              "const": [
+                "cli.py"
+              ]
+            },
+            "legacy_exact_replay_requires_version": {
+              "const": "0.5.5"
+            }
+          },
+          "required": [
+            "added",
+            "changed",
+            "legacy_exact_replay_requires_version"
+          ],
+          "type": "object"
+        },
+        "kind": {
+          "const": "EXPERIMENTAL_READINESS_REPORT"
+        },
+        "numerical_comparison": {
+          "additionalProperties": false,
+          "properties": {
+            "comparison_status": {
+              "enum": [
+                "ENGINEERING_NUMERIC_EQUIVALENCE",
+                "NOT_EQUIVALENT"
+              ]
+            },
+            "decisions_exact": {
+              "type": "boolean"
+            },
+            "different_numeric_leaves": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "different_snapshot_count": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "different_snapshots": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "contest_id": {
+                    "type": "string"
+                  },
+                  "cutoff_minute": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "station_id": {
+                    "type": "string"
+                  },
+                  "within_policy": {
+                    "type": "boolean"
+                  },
+                  "world_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "contest_id",
+                  "cutoff_minute",
+                  "station_id",
+                  "within_policy",
+                  "world_id"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "exact_snapshot_count": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "linux_predictions_sha256": {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            "max_absolute_difference": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "max_ulp_difference": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "policy": {
+              "additionalProperties": false,
+              "properties": {
+                "allowed_fields": {
+                  "const": "EXPLICIT_CERTIFICATE_PROBABILITY_AND_LIKELIHOOD_LEAVES_ONLY"
+                },
+                "max_absolute": {
+                  "const": 1e-15
+                },
+                "max_ulp": {
+                  "const": 4
+                },
+                "posterior_order_changes_allowed": {
+                  "const": false
+                },
+                "scientific_qualification": {
+                  "const": false
+                },
+                "threshold_crossing_allowed": {
+                  "const": false
+                }
+              },
+              "required": [
+                "allowed_fields",
+                "max_absolute",
+                "max_ulp",
+                "posterior_order_changes_allowed",
+                "scientific_qualification",
+                "threshold_crossing_allowed"
+              ],
+              "type": "object"
+            },
+            "rejected_difference_count": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "rejected_examples": {
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "path": {
+                    "items": {
+                      "type": [
+                        "string",
+                        "integer"
+                      ]
+                    },
+                    "type": "array"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "path",
+                  "reason"
+                ],
+                "type": "object"
+              },
+              "maxItems": 20,
+              "type": "array"
+            },
+            "snapshot_count": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "windows_predictions_sha256": {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "comparison_status",
+            "decisions_exact",
+            "different_numeric_leaves",
+            "different_snapshot_count",
+            "different_snapshots",
+            "exact_snapshot_count",
+            "linux_predictions_sha256",
+            "max_absolute_difference",
+            "max_ulp_difference",
+            "policy",
+            "rejected_difference_count",
+            "rejected_examples",
+            "snapshot_count",
+            "windows_predictions_sha256"
+          ],
+          "type": "object"
+        },
+        "precision_planning_diagnostics": {
+          "additionalProperties": false,
+          "properties": {
+            "H1": {
+              "properties": {
+                "balanced_worlds_per_stratum": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "qualified": {
+                  "const": false
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "qualified",
+                "balanced_worlds_per_stratum",
+                "status"
+              ],
+              "type": "object"
+            },
+            "H2": {
+              "properties": {
+                "balanced_worlds_per_stratum": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "qualified": {
+                  "const": false
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "qualified",
+                "balanced_worlds_per_stratum",
+                "status"
+              ],
+              "type": "object"
+            },
+            "H3": {
+              "properties": {
+                "balanced_worlds_per_stratum": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "qualified": {
+                  "const": false
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "qualified",
+                "balanced_worlds_per_stratum",
+                "status"
+              ],
+              "type": "object"
+            },
+            "H4": {
+              "properties": {
+                "balanced_worlds_per_stratum": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "qualified": {
+                  "const": false
+                },
+                "status": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "qualified",
+                "balanced_worlds_per_stratum",
+                "status"
+              ],
+              "type": "object"
+            }
+          },
+          "required": [
+            "H1",
+            "H2",
+            "H3",
+            "H4"
+          ],
+          "type": "object"
+        },
+        "reference_environment": {
+          "type": "object"
+        },
+        "result": {
+          "const": "PASS"
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "scope": {
+          "const": "ENGINEERING_READINESS_NO_HELD_OUT_AUTHORIZATION"
+        },
+        "verified_evidence": {
+          "additionalProperties": false,
+          "properties": {
+            "archive_counts": {
+              "additionalProperties": false,
+              "properties": {
+                "3": {
+                  "const": 8
+                },
+                "4": {
+                  "const": 6
+                },
+                "5": {
+                  "const": 25
+                },
+                "6": {
+                  "const": 16
+                }
+              },
+              "required": [
+                "3",
+                "4",
+                "5",
+                "6"
+              ],
+              "type": "object"
+            },
+            "h5_rescore_exact": {
+              "const": true
+            },
+            "registry_sha256": {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            "total_archive_members": {
+              "const": 55
+            }
+          },
+          "required": [
+            "archive_counts",
+            "h5_rescore_exact",
+            "registry_sha256",
+            "total_archive_members"
+          ],
+          "type": "object"
+        },
+        "version": {
+          "const": "experimental-readiness-0.1"
+        }
+      },
+      "required": [
+        "audit_limitations",
+        "blocked_gate_count",
+        "candidate_design_sha256",
+        "candidate_station_counts",
+        "candidate_world_counts",
+        "current_environment",
+        "decision",
+        "design_sha256",
+        "endpoints",
+        "engineering_evidence_verified",
+        "gates",
+        "held_out_evaluation_allowed",
+        "held_out_generation_allowed",
+        "historical_adaptive_manifest_sha256",
+        "historical_evaluation_summaries",
+        "historical_model_artifacts",
+        "historical_source_migration",
+        "kind",
+        "numerical_comparison",
+        "precision_planning_diagnostics",
+        "reference_environment",
+        "result",
+        "scientific_qualification",
+        "scope",
+        "verified_evidence",
+        "version"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "const": "NO_GO"
+        },
+        "held_out_evaluation_allowed": {
+          "const": false
+        },
+        "held_out_generation_allowed": {
+          "const": false
+        },
+        "kind": {
+          "const": "READINESS_REPORT_MANIFEST"
+        },
+        "producer": {
+          "additionalProperties": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "registry_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "report_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "scope": {
+          "const": "ENGINEERING_READINESS_NO_HELD_OUT_AUTHORIZATION"
+        },
+        "version": {
+          "const": "experimental-readiness-0.1"
+        }
+      },
+      "required": [
+        "decision",
+        "held_out_evaluation_allowed",
+        "held_out_generation_allowed",
+        "kind",
+        "producer",
+        "registry_sha256",
+        "report_sha256",
+        "scientific_qualification",
+        "scope",
+        "version"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "Historical engineering readiness report and manifest"
+}

@@ -1,6 +1,6 @@
 # HCI-DEC Research — Synthetic Electoral Simulator
 
-**Package version:** 0.5.2  
+**Package version:** 0.5.6  
 **Generator schema:** 0.1–0.6  
 **Scenario-plan schema:** 0.1
 
@@ -263,3 +263,7 @@ The new `experiment-adaptive-run` and `experiment-adaptive-verify` commands comp
 ### Step 4.6 — Restricted scientific evaluation infrastructure (0.5.5)
 
 `experiment-evaluation-commit` persists public predictions and complete certificates; `experiment-evaluation-commit-verify` replays them without restricted files. `experiment-evaluation-score` and `experiment-evaluation-score-verify` require an externally pinned public commitment, exact replay and authorized DEVELOPMENT truth access before computing world/cutoff and regime/cutoff metrics for H1–H4. `experiment-evaluation-adaptive-audit` independently rescores previously verified Step 4.5 prediction and feedback commitments for H5 without refitting. Fixed and sequential metrics are separated; undefined AP and zero-coverage conditional risk remain null. The development-only results are not held-out findings. Candidate, EVALUATION and ROBUSTNESS execution remains locked. See [Step 4.6 specification](docs/STEP_4_6_RESTRICTED_SCIENTIFIC_EVALUATION.md) and [artifact schema](docs/schemas/restricted_evaluation_v0_1.schema.json).
+
+### Step 4.7 — Experimental readiness verification (0.5.6)
+
+A pinned historical engineering-evidence registry, independent Linux reference, numerical-equivalence comparator and versioned readiness report expose the unresolved scientific gates. `experiment-readiness-check` and `experiment-readiness-verify` validate the evidence and reproduce a **NO_GO** decision; a successful audit is not permission to generate or evaluate held-out worlds. See [Step 4.7 specification](docs/STEP_4_7_EXPERIMENTAL_READINESS_VERIFICATION.md).
