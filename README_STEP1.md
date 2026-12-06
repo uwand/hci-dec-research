@@ -275,3 +275,7 @@ The [revised seven-phase roadmap](docs/PHASE_5_SCIENTIFIC_QUALIFICATION_ROADMAP.
 ## Phase 5 — Step 5.2: Consensus and dependence qualification (0.6.1)
 
 The [Step 5.2 specification](docs/STEP_5_2_CONSENSUS_AND_DEPENDENCE_QUALIFICATION.md) defines a bounded comparison of the unchanged reference projected likelihood and a group-shared contamination alternative, a separate rational oracle, independent diagnostic allocations, public commitments, restricted true-origin diagnostics, and intermediate-partition sensitivity checks. COMMON is retained; the mathematical checks do not certify provenance or model adequacy. See the [artifact schema](docs/schemas/consensus_qualification_v0_1.schema.json). G04/G05 remain blocked and G08 requires review; no held-out authorization is granted.
+
+## Phase 5 — Step 5.3: Risk–coverage qualification (0.6.2)
+
+The [Step 5.3 specification](docs/STEP_5_3_RISK_COVERAGE_QUALIFICATION.md) freezes a nine-point decision grid with the audited Step 5.2 fit, new disjoint qualification worlds, finite coarsening sensitivity, diagnostic SELECTIVE/FORCED and true-origin comparisons, and all-case coverage/error accounting. The zero operational ceiling follows from the current public provenance contract and retained two-group requirement. H3 remains non-estimable; G05 remains blocked. Six `experiment-risk-coverage-*` commands provide persistent public commitments and restricted scoring/replay. See the [artifact schema](docs/schemas/risk_coverage_qualification_v0_1.schema.json). No held-out access is authorized.

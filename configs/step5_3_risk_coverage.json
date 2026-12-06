@@ -1,0 +1,18 @@
+{
+  "version": "risk-coverage-qualification-0.1",
+  "study_seed": 2026120410,
+  "qualification_replicates_per_regime": 4,
+  "stations_per_world": 12,
+  "lower_probabilities": [0.5, 0.7, 0.9],
+  "robust_margins": [0.05, 0.1, 0.2],
+  "selective_thresholds": [0.5, 0.7, 0.9],
+  "minimum_documentary_grade": 0.5,
+  "minimum_documented_groups": 2,
+  "max_components": 4,
+  "coverage_tolerance": 0.05,
+  "primary_lower_probability": 0.7,
+  "primary_margin": 0.1,
+  "primary_selective_threshold": 0.7,
+  "release_minute": 1001,
+  "scientific_qualification": false
+}

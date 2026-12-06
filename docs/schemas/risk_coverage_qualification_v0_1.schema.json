@@ -1,0 +1,606 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Step 5.3 risk coverage qualification artefacts",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": "risk-coverage-qualification-0.1"
+        },
+        "scope": {
+          "const": "PHASE5_RISK_COVERAGE_QUALIFICATION_NOT_FINAL_H2_H3_EVALUATION"
+        },
+        "producer": {
+          "type": "object"
+        },
+        "held_out_generation_allowed": {
+          "const": false
+        },
+        "held_out_evaluation_allowed": {
+          "const": false
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "policy": {
+          "type": "object"
+        },
+        "previous_plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "fit_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "selected_grid_points": {
+          "type": "object"
+        },
+        "design_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "role": {
+          "const": "QUALIFICATION"
+        },
+        "physical_slot": {
+          "const": "DEVELOPMENT"
+        }
+      },
+      "required": [
+        "version",
+        "scope",
+        "producer",
+        "held_out_generation_allowed",
+        "held_out_evaluation_allowed",
+        "scientific_qualification",
+        "policy",
+        "previous_plan_sha256",
+        "fit_sha256",
+        "selected_grid_points",
+        "design_sha256",
+        "role",
+        "physical_slot"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": "risk-coverage-qualification-0.1"
+        },
+        "scope": {
+          "const": "PHASE5_RISK_COVERAGE_QUALIFICATION_NOT_FINAL_H2_H3_EVALUATION"
+        },
+        "producer": {
+          "type": "object"
+        },
+        "held_out_generation_allowed": {
+          "const": false
+        },
+        "held_out_evaluation_allowed": {
+          "const": false
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "kind": {
+          "const": "commit"
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "fit_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "design_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "public_sources": {
+              "type": "array"
+            },
+            "predictions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "world_id",
+                  "station_id",
+                  "snapshot_sha256",
+                  "operational",
+                  "diagnostics",
+                  "B1",
+                  "FORCED",
+                  "SELECTIVE_0.70"
+                ]
+              }
+            },
+            "scope": {
+              "const": "PUBLIC_ONLY_NO_ORACLE_NO_TRUTH"
+            }
+          },
+          "required": [
+            "fit_sha256",
+            "design_sha256",
+            "public_sources",
+            "predictions",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "scope",
+        "producer",
+        "held_out_generation_allowed",
+        "held_out_evaluation_allowed",
+        "scientific_qualification",
+        "kind",
+        "plan_sha256",
+        "body"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "version": {
+          "const": "risk-coverage-qualification-0.1"
+        },
+        "scope": {
+          "const": "PHASE5_RISK_COVERAGE_QUALIFICATION_NOT_FINAL_H2_H3_EVALUATION"
+        },
+        "producer": {
+          "type": "object"
+        },
+        "held_out_generation_allowed": {
+          "const": false
+        },
+        "held_out_evaluation_allowed": {
+          "const": false
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "kind": {
+          "const": "report"
+        },
+        "plan_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "body": {
+          "type": "object",
+          "properties": {
+            "fit_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "commit_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "partition_manifest_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "snapshot_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "world_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "structural_diagnostics": {
+              "type": "object"
+            },
+            "overall": {
+              "type": "object",
+              "minProperties": 42,
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "stations": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "status_counts": {
+                    "type": "object"
+                  },
+                  "failure_counts": {
+                    "type": "object"
+                  },
+                  "validated": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "wrong_validated": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "wrong_validation_incidence": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "coverage": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "conditional_error": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "failure_rate": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "infeasible_rate": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "stations",
+                  "status_counts",
+                  "failure_counts",
+                  "validated",
+                  "wrong_validated",
+                  "wrong_validation_incidence",
+                  "coverage",
+                  "conditional_error",
+                  "failure_rate",
+                  "infeasible_rate"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "by_regime": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "minProperties": 42,
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "stations": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "status_counts": {
+                      "type": "object"
+                    },
+                    "failure_counts": {
+                      "type": "object"
+                    },
+                    "validated": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "wrong_validated": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "wrong_validation_incidence": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "coverage": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "conditional_error": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "failure_rate": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "infeasible_rate": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "stations",
+                    "status_counts",
+                    "failure_counts",
+                    "validated",
+                    "wrong_validated",
+                    "wrong_validation_incidence",
+                    "coverage",
+                    "conditional_error",
+                    "failure_rate",
+                    "infeasible_rate"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "by_world": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "world_id": {
+                    "type": "string"
+                  },
+                  "regime": {
+                    "type": "string"
+                  },
+                  "metrics": {
+                    "type": "object",
+                    "minProperties": 42,
+                    "additionalProperties": {
+                      "type": "object",
+                      "properties": {
+                        "stations": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "status_counts": {
+                          "type": "object"
+                        },
+                        "failure_counts": {
+                          "type": "object"
+                        },
+                        "validated": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "wrong_validated": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "wrong_validation_incidence": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "coverage": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "conditional_error": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "failure_rate": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "infeasible_rate": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      },
+                      "required": [
+                        "stations",
+                        "status_counts",
+                        "failure_counts",
+                        "validated",
+                        "wrong_validated",
+                        "wrong_validation_incidence",
+                        "coverage",
+                        "conditional_error",
+                        "failure_rate",
+                        "infeasible_rate"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "world_id",
+                  "regime",
+                  "metrics"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "restricted_oracle_diagnostics": {
+              "type": "array"
+            },
+            "primary_points": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "stations": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "status_counts": {
+                    "type": "object"
+                  },
+                  "failure_counts": {
+                    "type": "object"
+                  },
+                  "validated": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "wrong_validated": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "wrong_validation_incidence": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "coverage": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "conditional_error": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "failure_rate": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "infeasible_rate": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "stations",
+                  "status_counts",
+                  "failure_counts",
+                  "validated",
+                  "wrong_validated",
+                  "wrong_validation_incidence",
+                  "coverage",
+                  "conditional_error",
+                  "failure_rate",
+                  "infeasible_rate"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "primary_h2": {
+              "type": "object"
+            },
+            "primary_h3": {
+              "type": "object"
+            },
+            "qualification_status": {
+              "const": "NO_DEFENSIBLE_POSITIVE_COVERAGE_H3_NOT_ESTIMABLE"
+            },
+            "gates": {
+              "type": "object"
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "fit_sha256",
+            "commit_sha256",
+            "partition_manifest_sha256",
+            "snapshot_count",
+            "world_count",
+            "structural_diagnostics",
+            "overall",
+            "by_regime",
+            "by_world",
+            "restricted_oracle_diagnostics",
+            "primary_points",
+            "primary_h2",
+            "primary_h3",
+            "qualification_status",
+            "gates",
+            "limitations"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "scope",
+        "producer",
+        "held_out_generation_allowed",
+        "held_out_evaluation_allowed",
+        "scientific_qualification",
+        "kind",
+        "plan_sha256",
+        "body"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}
