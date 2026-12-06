@@ -283,3 +283,7 @@ The [Step 5.3 specification](docs/STEP_5_3_RISK_COVERAGE_QUALIFICATION.md) freez
 ### Revised Step 5.3.A (v0.6.2.1)
 
 The new versioned engineering generator and observable-only assessment introduce causal typed multi-document evidence, numeric transcript discrepancy and conditional source-object diversity without reusing historical risk or likelihood parameters. Start with `python -m hci_dec.cli experiment-enriched-documentary-plan --config configs/step5_3a_enriched_documents.json --out outputs/step5-3a-revised/plan`. See `docs/STEP_5_3A_DOCUMENTARY_PROVENANCE_REPRESENTATION.md` and `docs/STEP_5_3A_ENRICHED_DOCUMENTARY_PROVENANCE_SPEC.md`; local instructions in `docs_private/STEP5_3A_REVISED_GUIDE_FR.md`. Historical results and held-out locks remain intact.
+
+### Step 5.3.B — Enriched risk and consensus model qualification (v0.6.2.2)
+
+The unchanged enriched generator supports role-disjoint fitting, development selection, calibration and independent qualification. New observable content features, matched-budget risk comparisons, hierarchical multi-document likelihoods with explicit common upstream error and positive OUTSIDE complement, and finite-family decision sensitivity are implemented by eight `experiment-enriched-model-*` commands. The mixed consistency criteria pass; calibrated risk and positive robust coverage are not qualified. See [Step 5.3.B](docs/STEP_5_3B_ENRICHED_RISK_AND_CONSENSUS_MODEL_QUALIFICATION.md) and [schema](docs/schemas/enriched_model_qualification_v0_1.schema.json). No held-out authorization.

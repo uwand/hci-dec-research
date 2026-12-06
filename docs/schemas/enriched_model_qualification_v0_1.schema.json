@@ -1,0 +1,586 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hci-dec:enriched-model-qualification:0.1",
+  "title": "Step 5.3.B engineering artifacts",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "scope",
+        "producer",
+        "held_out_generation_allowed",
+        "held_out_evaluation_allowed",
+        "scientific_qualification",
+        "policy",
+        "representation",
+        "representation_plan_sha256",
+        "design_sha256"
+      ],
+      "properties": {
+        "version": {
+          "const": "enriched-model-qualification-0.1"
+        },
+        "scope": {
+          "const": "SYNTHETIC_ENRICHED_MODEL_DIAGNOSTICS_NOT_FINAL_H1_H2_H3"
+        },
+        "producer": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "held_out_generation_allowed": {
+          "const": false
+        },
+        "held_out_evaluation_allowed": {
+          "const": false
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "policy": {
+          "type": "object"
+        },
+        "representation": {
+          "type": "object"
+        },
+        "representation_plan_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "design_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "scope",
+        "producer",
+        "held_out_generation_allowed",
+        "held_out_evaluation_allowed",
+        "scientific_qualification",
+        "kind",
+        "plan_sha256",
+        "body"
+      ],
+      "properties": {
+        "version": {
+          "const": "enriched-model-qualification-0.1"
+        },
+        "scope": {
+          "const": "SYNTHETIC_ENRICHED_MODEL_DIAGNOSTICS_NOT_FINAL_H1_H2_H3"
+        },
+        "producer": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "held_out_generation_allowed": {
+          "const": false
+        },
+        "held_out_evaluation_allowed": {
+          "const": false
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "kind": {
+          "const": "fit"
+        },
+        "plan_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "body": {
+          "type": "object",
+          "required": [
+            "sources",
+            "generator_checks",
+            "risk",
+            "likelihood"
+          ],
+          "properties": {
+            "sources": {
+              "type": "object",
+              "required": [
+                "TRAIN",
+                "DEVELOPMENT",
+                "CALIBRATION"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "TRAIN": {
+                  "type": "object",
+                  "required": [
+                    "public_manifest_sha256",
+                    "restricted_manifest_sha256",
+                    "public_features_sha256",
+                    "labelled_rows_sha256",
+                    "reports",
+                    "positive",
+                    "stations",
+                    "worlds"
+                  ],
+                  "properties": {
+                    "public_manifest_sha256": {
+                      "$ref": "#/$defs/sha256"
+                    },
+                    "restricted_manifest_sha256": {
+                      "$ref": "#/$defs/sha256"
+                    },
+                    "public_features_sha256": {
+                      "$ref": "#/$defs/sha256"
+                    },
+                    "labelled_rows_sha256": {
+                      "$ref": "#/$defs/sha256"
+                    },
+                    "reports": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "positive": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "stations": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "worlds": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "DEVELOPMENT": {
+                  "type": "object",
+                  "required": [
+                    "public_manifest_sha256",
+                    "restricted_manifest_sha256",
+                    "public_features_sha256",
+                    "labelled_rows_sha256",
+                    "reports",
+                    "positive",
+                    "stations",
+                    "worlds"
+                  ],
+                  "properties": {
+                    "public_manifest_sha256": {
+                      "$ref": "#/$defs/sha256"
+                    },
+                    "restricted_manifest_sha256": {
+                      "$ref": "#/$defs/sha256"
+                    },
+                    "public_features_sha256": {
+                      "$ref": "#/$defs/sha256"
+                    },
+                    "labelled_rows_sha256": {
+                      "$ref": "#/$defs/sha256"
+                    },
+                    "reports": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "positive": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "stations": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "worlds": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "CALIBRATION": {
+                  "type": "object",
+                  "required": [
+                    "public_manifest_sha256",
+                    "restricted_manifest_sha256",
+                    "public_features_sha256",
+                    "labelled_rows_sha256",
+                    "reports",
+                    "positive",
+                    "stations",
+                    "worlds"
+                  ],
+                  "properties": {
+                    "public_manifest_sha256": {
+                      "$ref": "#/$defs/sha256"
+                    },
+                    "restricted_manifest_sha256": {
+                      "$ref": "#/$defs/sha256"
+                    },
+                    "public_features_sha256": {
+                      "$ref": "#/$defs/sha256"
+                    },
+                    "labelled_rows_sha256": {
+                      "$ref": "#/$defs/sha256"
+                    },
+                    "reports": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "positive": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "stations": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "worlds": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "generator_checks": {
+              "type": "object"
+            },
+            "risk": {
+              "type": "object"
+            },
+            "likelihood": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "scope",
+        "producer",
+        "held_out_generation_allowed",
+        "held_out_evaluation_allowed",
+        "scientific_qualification",
+        "kind",
+        "plan_sha256",
+        "body"
+      ],
+      "properties": {
+        "version": {
+          "const": "enriched-model-qualification-0.1"
+        },
+        "scope": {
+          "const": "SYNTHETIC_ENRICHED_MODEL_DIAGNOSTICS_NOT_FINAL_H1_H2_H3"
+        },
+        "producer": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "held_out_generation_allowed": {
+          "const": false
+        },
+        "held_out_evaluation_allowed": {
+          "const": false
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "kind": {
+          "const": "commit"
+        },
+        "plan_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "body": {
+          "type": "object",
+          "required": [
+            "fit_sha256",
+            "public_manifest_sha256",
+            "snapshot_count",
+            "predictions_sha256",
+            "predictions"
+          ],
+          "properties": {
+            "fit_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "public_manifest_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "snapshot_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "predictions_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "predictions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "world_id",
+                  "station_id",
+                  "stratum",
+                  "arm",
+                  "snapshot_sha256",
+                  "risk",
+                  "vectors",
+                  "observation_count",
+                  "report_assignment",
+                  "measurement_objects",
+                  "upstream_common_admissible",
+                  "documentary_hypotheses",
+                  "provenance_conflict",
+                  "numeric_conflict",
+                  "B1",
+                  "OPERATIONAL",
+                  "documentary_only",
+                  "central",
+                  "bounds",
+                  "outside_bounds",
+                  "model_count",
+                  "FORCED",
+                  "forced_confidence",
+                  "grid",
+                  "failure",
+                  "SELECTIVE_0.50",
+                  "SELECTIVE_0.70",
+                  "SELECTIVE_0.90"
+                ],
+                "properties": {
+                  "world_id": {
+                    "type": "string"
+                  },
+                  "station_id": {
+                    "type": "string"
+                  },
+                  "stratum": {
+                    "enum": [
+                      "MIXED",
+                      "SAME_HEAVY",
+                      "DERIVED_HEAVY"
+                    ]
+                  },
+                  "arm": {
+                    "enum": [
+                      "RICH",
+                      "NOISY",
+                      "SPARSE"
+                    ]
+                  },
+                  "snapshot_sha256": {
+                    "$ref": "#/$defs/sha256"
+                  },
+                  "risk": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "report_id",
+                        "values",
+                        "scores",
+                        "probabilities",
+                        "alerts"
+                      ],
+                      "properties": {
+                        "report_id": {
+                          "type": "string"
+                        },
+                        "values": {
+                          "type": "array",
+                          "minItems": 16,
+                          "maxItems": 16,
+                          "items": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          }
+                        },
+                        "scores": {
+                          "type": "object"
+                        },
+                        "probabilities": {
+                          "type": "object"
+                        },
+                        "alerts": {
+                          "type": "object"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "vectors": {
+                    "type": "array"
+                  },
+                  "observation_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "upstream_common_admissible": {
+                    "const": true
+                  },
+                  "OPERATIONAL": {
+                    "type": "object",
+                    "required": [
+                      "status",
+                      "vector",
+                      "failure"
+                    ],
+                    "properties": {
+                      "status": {
+                        "enum": [
+                          "REVIEW",
+                          "ABSTAIN"
+                        ]
+                      },
+                      "vector": {
+                        "const": null
+                      },
+                      "failure": {
+                        "const": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "scope",
+        "producer",
+        "held_out_generation_allowed",
+        "held_out_evaluation_allowed",
+        "scientific_qualification",
+        "kind",
+        "plan_sha256",
+        "body"
+      ],
+      "properties": {
+        "version": {
+          "const": "enriched-model-qualification-0.1"
+        },
+        "scope": {
+          "const": "SYNTHETIC_ENRICHED_MODEL_DIAGNOSTICS_NOT_FINAL_H1_H2_H3"
+        },
+        "producer": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "held_out_generation_allowed": {
+          "const": false
+        },
+        "held_out_evaluation_allowed": {
+          "const": false
+        },
+        "scientific_qualification": {
+          "const": false
+        },
+        "kind": {
+          "const": "report"
+        },
+        "plan_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "body": {
+          "type": "object",
+          "required": [
+            "fit_sha256",
+            "commit_sha256",
+            "public_manifest_sha256",
+            "restricted_manifest_sha256",
+            "snapshot_count",
+            "generator_checks",
+            "risk_contrasts",
+            "nominal_calibration_status",
+            "by_arm_stratum",
+            "by_world",
+            "qualification_status",
+            "gates",
+            "limitations"
+          ],
+          "properties": {
+            "fit_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "commit_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "public_manifest_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "restricted_manifest_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "snapshot_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "generator_checks": {
+              "type": "object"
+            },
+            "risk_contrasts": {
+              "type": "object"
+            },
+            "nominal_calibration_status": {
+              "type": "object"
+            },
+            "by_arm_stratum": {
+              "type": "object"
+            },
+            "by_world": {
+              "type": "array"
+            },
+            "qualification_status": {
+              "const": "SYNTHETIC_MODEL_DIAGNOSTICS_COMPLETED_OPERATIONAL_QUALIFICATION_BLOCKED"
+            },
+            "gates": {
+              "type": "object"
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}
