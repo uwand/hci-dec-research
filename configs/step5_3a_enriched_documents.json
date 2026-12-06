@@ -1,0 +1,28 @@
+{
+  "version":"enriched-documentary-0.2",
+  "study_id":"HCI53AR-DOCUMENTS",
+  "master_seed":202612051536,
+  "worlds_per_stratum":4,
+  "stations_per_world":30,
+  "contributors_range":[2,8],
+  "profiles":{"MIXED":[6,15,9],"SAME_HEAVY":[24,6,0],"DERIVED_HEAVY":[0,15,15]},
+  "cutoffs":[39,50,69,75,85,1000],
+  "release":1001,
+  "arms":["SPARSE","RICH","NOISY","LATE"],
+  "minimum_quality_percent":50,
+  "minimum_read_confidence_percent":80,
+  "minimum_contributors":2,
+  "minimum_distinct_documents":2,
+  "nominal_consistency_target_percent":90,
+  "strict_consistency_floor_percent":80,
+  "rates_percent":{
+    "MIXED":{"source_error":3,"coordinated_station":5,"ordinary_report_error":2,"intentional_report_error":3,"primary_media":98,"missing_field":1,"wrong_read":1,"unknown_context":1,"late_media":1,"copy_minutes":50,"extra_media":55},
+    "SAME_HEAVY":{"source_error":10,"coordinated_station":25,"ordinary_report_error":7,"intentional_report_error":10,"primary_media":88,"missing_field":6,"wrong_read":5,"unknown_context":8,"late_media":10,"copy_minutes":80,"extra_media":60},
+    "DERIVED_HEAVY":{"source_error":8,"coordinated_station":25,"ordinary_report_error":5,"intentional_report_error":8,"primary_media":90,"missing_field":4,"wrong_read":4,"unknown_context":5,"late_media":8,"copy_minutes":100,"extra_media":70}
+  },
+  "pair_review_percent":90,
+  "noisy_alias_percent":15,
+  "noisy_flip_percent":8,
+  "noisy_retract_percent":5,
+  "scientific_qualification":false
+}

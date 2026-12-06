@@ -279,3 +279,7 @@ The [Step 5.2 specification](docs/STEP_5_2_CONSENSUS_AND_DEPENDENCE_QUALIFICATIO
 ## Phase 5 — Step 5.3: Risk–coverage qualification (0.6.2)
 
 The [Step 5.3 specification](docs/STEP_5_3_RISK_COVERAGE_QUALIFICATION.md) freezes a nine-point decision grid with the audited Step 5.2 fit, new disjoint qualification worlds, finite coarsening sensitivity, diagnostic SELECTIVE/FORCED and true-origin comparisons, and all-case coverage/error accounting. The zero operational ceiling follows from the current public provenance contract and retained two-group requirement. H3 remains non-estimable; G05 remains blocked. Six `experiment-risk-coverage-*` commands provide persistent public commitments and restricted scoring/replay. See the [artifact schema](docs/schemas/risk_coverage_qualification_v0_1.schema.json). No held-out access is authorized.
+
+### Revised Step 5.3.A (v0.6.2.1)
+
+The new versioned engineering generator and observable-only assessment introduce causal typed multi-document evidence, numeric transcript discrepancy and conditional source-object diversity without reusing historical risk or likelihood parameters. Start with `python -m hci_dec.cli experiment-enriched-documentary-plan --config configs/step5_3a_enriched_documents.json --out outputs/step5-3a-revised/plan`. See `docs/STEP_5_3A_DOCUMENTARY_PROVENANCE_REPRESENTATION.md` and `docs/STEP_5_3A_ENRICHED_DOCUMENTARY_PROVENANCE_SPEC.md`; local instructions in `docs_private/STEP5_3A_REVISED_GUIDE_FR.md`. Historical results and held-out locks remain intact.
