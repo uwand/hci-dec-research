@@ -31,7 +31,7 @@ from .hybrid.integration import (compare_public_snapshot, run_integration, verif
 from .experiment.protocol import (inspect_protocol, freeze_protocol, verify_design,
                                   generate_partition, verify_partition)
 
-from .experiment import data_cli, risk_cli, consensus_cli, adaptive_cli, evaluation_cli, readiness_cli, qualification_cli, dependence_cli, coverage_cli, enriched_cli, enriched_model_cli
+from .experiment import data_cli, risk_cli, consensus_cli, adaptive_cli, evaluation_cli, readiness_cli, qualification_cli, dependence_cli, coverage_cli, enriched_cli, enriched_model_cli, explanation_cli
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="hci-dec", description="HCI-DEC research simulator and consensus baselines")
@@ -175,8 +175,11 @@ def main() -> None:
     coverage_cli.register(command)
     enriched_cli.register(command)
     enriched_model_cli.register(command)
+    explanation_cli.register(command)
     args = parser.parse_args()
-    if args.command in enriched_model_cli.COMMANDS:
+    if args.command in explanation_cli.COMMANDS:
+        print(json.dumps(explanation_cli.execute(args), ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False))
+    elif args.command in enriched_model_cli.COMMANDS:
         print(json.dumps(enriched_model_cli.execute(args), ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False))
     elif args.command in enriched_cli.COMMANDS:
         print(json.dumps(enriched_cli.execute(args), ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False))

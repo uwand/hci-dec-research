@@ -287,3 +287,7 @@ The new versioned engineering generator and observable-only assessment introduce
 ### Step 5.3.B — Enriched risk and consensus model qualification (v0.6.2.2)
 
 The unchanged enriched generator supports role-disjoint fitting, development selection, calibration and independent qualification. New observable content features, matched-budget risk comparisons, hierarchical multi-document likelihoods with explicit common upstream error and positive OUTSIDE complement, and finite-family decision sensitivity are implemented by eight `experiment-enriched-model-*` commands. The mixed consistency criteria pass; calibrated risk and positive robust coverage are not qualified. See [Step 5.3.B](docs/STEP_5_3B_ENRICHED_RISK_AND_CONSENSUS_MODEL_QUALIFICATION.md) and [schema](docs/schemas/enriched_model_qualification_v0_1.schema.json). No held-out authorization.
+
+### Step 5.4 — Explanation and reproducibility qualification (v0.6.3)
+
+The public-only `experiment-explanation-qualify` and `experiment-explanation-verify` commands bind four audited ZIP inputs, reconstruct enriched documentary/likelihood/decision explanations with a separately coded checker, test a bounded semantic mutation panel, and compare historical fixed and enriched predictions under explicit numeric policies. This is an engineering check, not a confirmatory H4 result or a final numerical qualification. Historical models remain frozen; the proposed Step 5.3.C extension is deferred. See [Step 5.4](docs/STEP_5_4_EXPLANATION_AND_REPRODUCIBILITY_QUALIFICATION.md). No held-out access is authorized.
