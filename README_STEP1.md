@@ -291,3 +291,7 @@ The unchanged enriched generator supports role-disjoint fitting, development sel
 ### Step 5.4 — Explanation and reproducibility qualification (v0.6.3)
 
 The public-only `experiment-explanation-qualify` and `experiment-explanation-verify` commands bind four audited ZIP inputs, reconstruct enriched documentary/likelihood/decision explanations with a separately coded checker, test a bounded semantic mutation panel, and compare historical fixed and enriched predictions under explicit numeric policies. This is an engineering check, not a confirmatory H4 result or a final numerical qualification. Historical models remain frozen; the proposed Step 5.3.C extension is deferred. See [Step 5.4](docs/STEP_5_4_EXPLANATION_AND_REPRODUCIBILITY_QUALIFICATION.md). No held-out access is authorized.
+
+### Step 5.5 — Repeated Adaptive Trajectories
+
+The v0.6.4 engineering extension binds the audited Step 5.3.B fit, compares five paired static/scheduled/guarded policies across 16 reset synthetic trajectories, and verifies prequential feedback commitments. See [the scientific engineering report](docs/STEP_5_5_REPEATED_ADAPTIVE_TRAJECTORIES.md) and the Phase 5 roadmap. The final S7 experiment and scientific qualification remain locked.
