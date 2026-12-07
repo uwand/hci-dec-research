@@ -1,0 +1,23 @@
+{
+  "version": "repeated-enriched-adaptation-0.1",
+  "master_seed": 202612062155,
+  "replicates_per_pattern": 4,
+  "stations_per_world": 10,
+  "profiles": [2, 5, 3],
+  "levels": {"NO_DRIFT": [0,0,0,0,0,0], "ABRUPT": [0,0,3,3,3,3], "GRADUAL": [0,0,1,2,3,3], "RECURRENT": [0,0,3,0,3,0]},
+  "roles": ["TRAIN_FEEDBACK", "CALIBRATION_FEEDBACK", "GUARD_FEEDBACK"],
+  "cutoff": 1000,
+  "first_predict_tick": 1100,
+  "tick_spacing": 100,
+  "feedback_delay": 1,
+  "intentional_increment": 5,
+  "coordination_increment": 8,
+  "windows": ["CUMULATIVE", "SLIDING_2"],
+  "feature_shift_threshold": 0.10,
+  "loss_shift_threshold": 0.03,
+  "guard_min_brier_gain": 0.001,
+  "guard_max_probability_change": 0.20,
+  "rollback_min_brier_gain": 0.01,
+  "max_rows_per_fit": 100000,
+  "scientific_qualification": false
+}
