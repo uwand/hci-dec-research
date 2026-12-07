@@ -295,3 +295,7 @@ The public-only `experiment-explanation-qualify` and `experiment-explanation-ver
 ### Step 5.5 — Repeated Adaptive Trajectories
 
 The v0.6.4 engineering extension binds the audited Step 5.3.B fit, compares five paired static/scheduled/guarded policies across 16 reset synthetic trajectories, and verifies prequential feedback commitments. See [the scientific engineering report](docs/STEP_5_5_REPEATED_ADAPTIVE_TRAJECTORIES.md) and the Phase 5 roadmap. The final S7 experiment and scientific qualification remain locked.
+
+### Step 5.6 — Statistical and Computational Pilot (v0.6.5)
+
+`experiment-statistical-pilot-plan`, `experiment-statistical-pilot-run`, and `experiment-statistical-pilot-verify` bind the audited enriched initial model and one independent precision-only wave. The pilot documents the enriched regime proxies, stratified paired bootstrap, rare-class handling, fixed-family Holm helper, non-estimable coverage contrasts, precision proposals and separately bound local computational observations. H2/H3 remain blocked; H4's conservative zero-spread sizing exceeds the unit cap. See [Step 5.6](docs/STEP_5_6_STATISTICAL_AND_COMPUTATIONAL_PILOT.md). No held-out generation/evaluation authorization.

@@ -1,0 +1,27 @@
+{
+  "version":"statistical-computational-pilot-0.1",
+  "master_seed":202612070956,
+  "bootstrap_seed":202612070957,
+  "worlds_per_regime":20,
+  "stations_per_world":10,
+  "profiles":[2,5,3],
+  "regimes":{
+    "S0":{"rates":{"coordinated_station":0,"intentional_report_error":0},"arms":["RICH"],"cutoffs":[1000]},
+    "S1":{"rates":{"coordinated_station":0,"intentional_report_error":1},"arms":["RICH"],"cutoffs":[1000]},
+    "S2":{"rates":{"coordinated_station":0,"intentional_report_error":12},"arms":["RICH"],"cutoffs":[1000]},
+    "S3":{"rates":{"coordinated_station":35},"arms":["RICH"],"cutoffs":[1000]},
+    "S4":{"rates":{"coordinated_station":35},"arms":["RICH","NOISY","SPARSE","LATE"],"cutoffs":[1000]},
+    "S5":{"rates":{"primary_media":20,"extra_media":10,"late_media":35},"arms":["RICH"],"cutoffs":[1000]},
+    "S6":{"rates":{"coordinated_station":10,"source_error":10,"ordinary_report_error":7,"intentional_report_error":10},"arms":["NOISY","LATE"],"cutoffs":[50,1000]}
+  },
+  "trajectories_per_pattern":4,
+  "bootstrap_draws":1000,
+  "max_undefined_fraction":0.01,
+  "half_width_targets":{"H1":0.02,"H2":0.05,"H4":0.05,"H5":0.0005},
+  "minimum_final_units_per_group":20,
+  "maximum_final_units_per_group":1000,
+  "alpha":0.05,
+  "family_size":5,
+  "resource_budget":{"max_pilot_seconds":1800,"max_pilot_bytes":536870912,"max_final_seconds":86400,"max_final_bytes":10737418240},
+  "scientific_qualification":false
+}
