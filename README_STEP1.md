@@ -303,3 +303,7 @@ The v0.6.4 engineering extension binds the audited Step 5.3.B fit, compares five
 ### Step 5.7 — Final Experimental Lock (v0.6.6)
 
 `experiment-final-lock` consolidates pinned historical evidence and freezes a proposed reduced-scope protocol. `experiment-final-lock-verify` reproduces the dossier. **NO_GO remains**: neither command can authorize, allocate, generate or evaluate final held-out worlds. See [the scientific authorization dossier](docs/STEP_5_7_FINAL_EXPERIMENTAL_PROTOCOL_AND_SCIENTIFIC_AUTHORIZATION_DOSSIER.md). The CDOP specialization is deferred to theoretical discussion and future qualification. No existing scientific operator has been changed.
+
+## Phase 6 — Step 6.1: Local diagnostic execution contract (v0.7.0)
+
+Option B is a versioned restriction to a predeclared local diagnostic campaign, not independent confirmatory authorization. The standalone `tools/phase6_diagnostic_lock.py` plans and verifies the amendment and fresh allocations without changing the frozen source/config inventory or the historical CLI. No simulation, scoring, fitting, or held-out access is enabled. See [the Phase 6.1 amendment](docs/STEP_6_1_LOCAL_DIAGNOSTIC_EXECUTION_CONTRACT.md). The next runner must be implemented and audited separately.
