@@ -1,0 +1,209 @@
+{
+  "adaptive_trajectories": {
+    "ABRUPT": 20,
+    "GRADUAL": 20,
+    "NO_DRIFT": 20,
+    "RECURRENT": 20
+  },
+  "alpha": 0.05,
+  "bootstrap_draws": 9999,
+  "evidence": {
+    "HCI_DEC_Step5_6_Linux_reference.zip": {
+      "members": 479,
+      "sha256": "1703db8c8d4193130be0ba40a2187b24c03d3c903ecfc754d937497fc345b753"
+    },
+    "step4-5-audit.zip": {
+      "members": 25,
+      "sha256": "10268cf83aa4d9848a50fb5d76efe7c6ebcf90dd8a94618ac025485b259a9ff7"
+    },
+    "step4-6-audit.zip": {
+      "members": 16,
+      "sha256": "88b103a8a8315d42a10e99c4901998927474b9428d7b5c9a9e93626e619df414"
+    },
+    "step4-6-sequential-supplement.zip": {
+      "members": 2,
+      "sha256": "77f5d0bc30b9b6845f4aab9be8775f6faf4aec307a8c7f07331f43cb2885ace8"
+    },
+    "step4-7-audit.zip": {
+      "members": 4,
+      "sha256": "a7a922fe3dd8de44a668d5a979de3338ed6d46e46ae4268566006fb6b6bf802c"
+    },
+    "step5-1-audit.zip": {
+      "members": 34,
+      "sha256": "d8ab4fbc4ea91f05c74f2421a7cd61b20e801766360582414e42b8f8b3373436"
+    },
+    "step5-2-audit.zip": {
+      "members": 20,
+      "sha256": "54af0f5bbcb0d266147e601c029f5c9e85cb2a9ff266896323e4d62a2137899b"
+    },
+    "step5-3-audit.zip": {
+      "members": 13,
+      "sha256": "a4c31d3fbcdc31fea7d28190e8628c2ec9b9238c36629f1198b1041b4a8a3864"
+    },
+    "step5-3a-revised-audit.zip": {
+      "members": 26,
+      "sha256": "ad8f71b9ec372f8208dbf20207991780c324a56dafeca29502cdb24e6b46e448"
+    },
+    "step5-3b-audit.zip": {
+      "members": 89,
+      "sha256": "a9ced693c12c45846ea2e3f32791221a3d08bab0de2a2e4a4ed583c9f3fb117d"
+    },
+    "step5-4-audit.zip": {
+      "members": 6,
+      "sha256": "a378dc9f1cf2a3b22895961b168047dabe8422146b3a8768ce1c025fd4c2a2b2"
+    },
+    "step5-5-audit.zip": {
+      "members": 199,
+      "sha256": "dcd0643a2083336b26b09ce3d82bf2340c269f5040e8f806ff670bb4026aa8fa"
+    },
+    "step5-6-audit.zip": {
+      "members": 481,
+      "sha256": "dc98a20a538a2f6d43693c181fe0439342cbe1975e45b52b7e3904fb2c1f1d9c"
+    }
+  },
+  "fixed_worlds": {
+    "S0": 20,
+    "S1": 201,
+    "S2": 201,
+    "S6": 447
+  },
+  "frozen_source": {
+    "configs/scenarios/base.yaml": "fa8d00efe3b0d81170e6be8484b2cdce4d22d1aba7cb4c540572bd93647d3ed5",
+    "configs/step1_coordinated.yaml": "4f54f1048da44f78b01fe28ac52cf88af69df98acf73cf570c2b3e33612b002c",
+    "configs/step1_corrections.yaml": "910752b6491cfbab93a4e8c8e858295ccb0616e9498943f3c772fd624dd5a03b",
+    "configs/step1_diverse_errors.yaml": "b7386976dfc61fb3f99f8f7ac6e11c5bb8e78bb34d1d04a6468f7c08664a5439",
+    "configs/step1_partial.yaml": "8c07cff3dbf638c168d753d29d24f6b45d560cab79e55558b5e5c5a73aa17325",
+    "configs/step1_scenarios.yaml": "5524471738e7dd819552df6f641f9e9a643d3df3a745ab09141fb7cd71d125f4",
+    "configs/step1_shared_origins.yaml": "d093745aa4e326e76d940cbe775749c3bb2af3da4663556ab205e945d8fb11bd",
+    "configs/step1_smoke.yaml": "2540f514a6962c016597e07f68b81b999e9c8519d6a86a4c59f5d9baa52287a9",
+    "configs/step3_6_s4_no_feedback.json": "2cfa9c79bb7779e27c63f321246082e46a4bb1ac34e5f0d186883bb33499851c",
+    "configs/step4_1_protocol_candidate.json": "bf0756fee945cda1b18a4caef29b816ecc32ee2cd66857c6a3f176be523a0952",
+    "configs/step4_1_protocol_smoke.json": "fc06aa3f93176be4a47d24a6d00a14e906476b8153938556005578e29ccb86a0",
+    "configs/step4_5_protocol_stream.json": "e0fb96d52738e1c6c5f05d956c4fd88f6cbe2f2e5284a05ebc9d23b8b506b5b7",
+    "configs/step4_7_evidence_registry.json": "72e53bd084b8d5e43471271bd9b5baa4a2b5ba354eae035b854cbdc808d253a7",
+    "configs/step5_1_risk_qualification.json": "156d2886cc9b512b77ffeaff6335fba2e05150318cd212a5fd2267114cfc90e7",
+    "configs/step5_2_consensus_qualification.json": "f83fd02a434b9fdc0708da7e9161939549ddc13dcd718fabace6a4ec3e7abacd",
+    "configs/step5_3_risk_coverage.json": "361bf85f9c89f5e5a0022c3ea2214908ad6663b45f7af28ba6867d919562541e",
+    "configs/step5_3a_enriched_documents.json": "a4fdb9881b0d269d31b3a9e01d03969c8596afc17523c8e5f161f9317e5a0801",
+    "configs/step5_3b_enriched_models.json": "64f07e97610092272b5a4185a479a482642d21fff0e8c152deaaa64dfef632ce",
+    "configs/step5_5_adaptive_trajectories.json": "0103f036a34d10adbc10f9aaa890a3eaaaa99e544130d64a56f58f332e482210",
+    "configs/step5_6_statistical_pilot.json": "2f90845b1d6939caa63b217950944750bbd44e9991a625ecd7bada6c15156f6a",
+    "src/hci_dec/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/hci_dec/consensus/__init__.py": "ace24e52aceefcd225f5dad687408581edea51235fdb352c0a726834a10640ec",
+    "src/hci_dec/consensus/b0.py": "0e71cfd8fa326f44c87102c1981842683829dd5415b7793c21ffab9cd531ccf4",
+    "src/hci_dec/consensus/b1.py": "17b135e50d54cc9bef4c13879b6ec898e48ee0cbcf4cbbf8a1cf50441b07d974",
+    "src/hci_dec/consensus/b2.py": "43b7983ef48d2f4e103f23b0969ce428e40a1ab8d780c54ea1340bfd422975e2",
+    "src/hci_dec/consensus/b3.py": "326fdc822bbc0ade4cb89dd2b200b14cd91736f5a8a8acaca60fb4fd516bd3c1",
+    "src/hci_dec/consensus/checks.py": "7522f17255e7f033173fed950fdd615f35c646366b1f9eaada6826e5d3100a77",
+    "src/hci_dec/consensus/contracts.py": "d25025de02aef20f0380c06c7e93e1121b41702d42a2fe573f1b28613a01d6a9",
+    "src/hci_dec/consensus/integration.py": "018a87d5665c5c1e8b01c9966147b03cb1b18eb641924f80d03ea1fde817a089",
+    "src/hci_dec/consensus/runner.py": "252457386cbe138ebcffb6c7e69d3de5e69b2ed1e6b27a1cb9dca0ae56e62c11",
+    "src/hci_dec/experiment/__init__.py": "cd17364b0830f07fc7be7008641fabd8876ee9a219d646aa8ef2e210b620b062",
+    "src/hci_dec/experiment/adaptive_cli.py": "8b8f6bffbd2bdc9501ef295efbd8a0edb8aae3357365f62ca91c953f820163e5",
+    "src/hci_dec/experiment/adaptive_models.py": "16c0382f16e4d3a91bc2234ad9d21f7e7ee32b4c5f5a5cbe689db1997565f6a9",
+    "src/hci_dec/experiment/adaptive_training.py": "11bafcbbf851c73b54c3a524e1ecb859ca3c5a0606731d35b67988fc10f0dd48",
+    "src/hci_dec/experiment/artifacts.py": "0de23766e79d73d9d54988034ee1a6806247e4ef89c239b10ea06f4e44eb7846",
+    "src/hci_dec/experiment/consensus_cli.py": "5c5ae54ad284f8f91566f140c0f8f2955b336b11b88fea39e950a119575d5def",
+    "src/hci_dec/experiment/consensus_models.py": "78d61c68557d9071845f4eccf43b90e39096802abda6fc787feff690a9fdedc1",
+    "src/hci_dec/experiment/consensus_training.py": "ae346b03d1a03ba0e921423c802c53e436574dc3f46381d414dedf45bdd81d5d",
+    "src/hci_dec/experiment/coverage_cli.py": "5c6f600e755acdbcf81844621643f3647ec88163c2967445c7d40ca9a0e70f6c",
+    "src/hci_dec/experiment/coverage_models.py": "fa405b8e4d284fb06d81213f47fb64e6f587239885444702d92e5be23782dca7",
+    "src/hci_dec/experiment/coverage_qualification.py": "e4cf708e8863d0451ad9bbedbb20220104770f4c01217c5c355fa8e3a4dfec72",
+    "src/hci_dec/experiment/data_cli.py": "edb52b409aadf056e3e7e0c828165b08ccd282115678fe24cfe5a4d4dc3ddbcb",
+    "src/hci_dec/experiment/dataset.py": "9c03a7a2c7654f53fa39931474c8296998fac115c677bbc9978a08b92905f3e5",
+    "src/hci_dec/experiment/dependence_cli.py": "5f8698a915ea502cd3278e8a6a7191e1b5996010083aa92f361367198cb06209",
+    "src/hci_dec/experiment/dependence_models.py": "d77e20fd1cb8b6dcf24fb79196ce7c3cfc57b86de0d11da0506cdef84f8e84e1",
+    "src/hci_dec/experiment/dependence_qualification.py": "fbe467adcf37b0d1fbf61503eadb3bd4b6b2bb11dc2139dde13af8e6fe8901ba",
+    "src/hci_dec/experiment/enriched_assessment.py": "93fccf83e0dc57e048ecdc5dd5f7dc22ce902a938c639e57d765d8773d9b53b7",
+    "src/hci_dec/experiment/enriched_cli.py": "330aeb36bc9010f011b7ae084f12c3b744a9f912c4560a6f9967bc6018ed3467",
+    "src/hci_dec/experiment/enriched_documents.py": "2a991f71c31bd9124f9b5b0f629030ee0fde35259bf41725cabe77ee165104e2",
+    "src/hci_dec/experiment/enriched_model_cli.py": "5f907b935689c0ee6ce1bbc54596721e8cbb156569ad8ec5bfb37e9d93ff81c9",
+    "src/hci_dec/experiment/enriched_model_likelihood.py": "d1c3c9bbea6ee094f110356b4072f30702d2f09d70cc6d58f102fa1834ad2c20",
+    "src/hci_dec/experiment/enriched_model_qualification.py": "010fbe9e2b4265fb7bb8273646c0e6421429b1f31bf8c67defc210784529d8d3",
+    "src/hci_dec/experiment/enriched_model_risk.py": "8259261e703f88740b011906bbc2188290a11cf0ca208770d253e48541330c83",
+    "src/hci_dec/experiment/enriched_qualification.py": "39b9ccd5566665cf9f1bc5bb64ed0858ef56555f266f61774cf90aedf5fa1b60",
+    "src/hci_dec/experiment/evaluation_cli.py": "876a719f650a1c24eabfc39ef3640c487e893628bcb25f8c5df095ab2b9296f7",
+    "src/hci_dec/experiment/evaluation_metrics.py": "6e8c3eba98c5a1b3cb1e34789c0a0fc18f9132382e3d81e342a1092b36079e1e",
+    "src/hci_dec/experiment/evaluation_public.py": "e43a0b9132eda9fc316d783f95899399451e05880e83c5a68ae35df80455c023",
+    "src/hci_dec/experiment/evaluation_restricted.py": "25cecc451a4328dd8f77b246d9769e820154b7298bb469ce6ce3646bff168b1b",
+    "src/hci_dec/experiment/explanation_checker.py": "41e2f929bdc7f41f3aab70b0d5b3916ff090fe42b634ec7d56e05a6893d376d8",
+    "src/hci_dec/experiment/explanation_cli.py": "73885118ed30f8d1da8209bf17610e37125150d734a8bf98e5729f2cfeeeaafd",
+    "src/hci_dec/experiment/explanation_qualification.py": "d9b276fc0a9a036d014bd500d629c63362146bc06a9c2137e63ee4e6e9c937ac",
+    "src/hci_dec/experiment/features.py": "156b7f58997ab5d3b15facf695d2b2261dcbc3f1b00a9bc3c717848c7403a068",
+    "src/hci_dec/experiment/labels.py": "17040b01bfbf1c5a14838e9fa06ea5c33528bda10c8e94940147ba15bcb77f51",
+    "src/hci_dec/experiment/protocol.py": "cc30ca7fea08c2f3975e8deb3031ce745ad4b550d13e7ee4505b88b724caeef5",
+    "src/hci_dec/experiment/qualification.py": "0dcccda31653694b2f82e944c0bd1fbe5fb5017f55dece63909169e38239f828",
+    "src/hci_dec/experiment/qualification_cli.py": "e6854792edfde1a5933fd06c282b09646248957b797ec1a48c889b4c20359b1a",
+    "src/hci_dec/experiment/qualification_models.py": "54f73a2ea5232279df8a25a80b5945103c65ce24598b692d3a00157684d17e92",
+    "src/hci_dec/experiment/readiness.py": "13aa4e23ff7af65e58e04eeadf934114e9eeacd827da85bd7d3a09cef1dd996a",
+    "src/hci_dec/experiment/readiness_cli.py": "31160909764fdd10a0d18cfe0e8cba22bd5f5d744f0883703304a71d2ad239a3",
+    "src/hci_dec/experiment/repeated_adaptation.py": "4553e940cc22e700ee1938827024537ee4bf3e44505b5cdcca94a57860f48b84",
+    "src/hci_dec/experiment/repeated_adaptation_cli.py": "0b1cc719996b4c790e6b987dc4973edf6e8be1a43ef700eda232e6fae12a35ea",
+    "src/hci_dec/experiment/risk_cli.py": "e9e1a48aeef3791a30360b8b806002b5718f1e7e7c840cab4417043b0f1108d4",
+    "src/hci_dec/experiment/risk_models.py": "c7b4acc1a1128308bbd89765b8e5e09ccc3a383dddeb922fc02c0a2b9d7cfac4",
+    "src/hci_dec/experiment/risk_training.py": "4d2ef221e6c511209e8d18273629caf8e03f32478be323c2d875c50c612cdfa5",
+    "src/hci_dec/experiment/statistical_pilot.py": "71bb65605dddda77be46f39c0417779bd7c4586ab7c2c5791dd7415bb4a5460c",
+    "src/hci_dec/experiment/statistical_pilot_cli.py": "2215eb608b7f861a09ab3e87038e0925e8b7b4f659b58ce3c72584a9145dfe25",
+    "src/hci_dec/hybrid/__init__.py": "94aef0ecb26562118349e08d1abf4480023c192e3080b1a2d9a49aedbea81fc6",
+    "src/hci_dec/hybrid/adaptation.py": "f00b72552a14d2105344ee4e0b15706ba152a122318af0e8b7d043959d42ba4e",
+    "src/hci_dec/hybrid/adaptation_runner.py": "c149bb339ccc30071074caab1e87802f8dc59f5a5c5d4fb3ab69d33f08d59230",
+    "src/hci_dec/hybrid/audit.py": "f22b790d709cee1065008b5c2243b5ea3a1930f78ef75b5dfbf10b61b067988a",
+    "src/hci_dec/hybrid/consensus.py": "97da24e587453cf1317feed57fed591ad4486c7161520e72c060f82d6ff18044",
+    "src/hci_dec/hybrid/consensus_runner.py": "f044414964ee6469c92fc677c6ce7de70bc2bba1ca46a129561ff6c6704cf470",
+    "src/hci_dec/hybrid/contracts.py": "35a3822e3aaa666f5d1f186e8b01db0405b567b9321f407b33b9854d5138501e",
+    "src/hci_dec/hybrid/evidence.py": "f80fb1fc4413a936f19d94267fa798b9d1a31ef7db008cc187c6886591c7f67d",
+    "src/hci_dec/hybrid/evidence_runner.py": "36726dbc9673f80c832cc8c927f62f8b8858e78787e2088fb591886dcbd1980a",
+    "src/hci_dec/hybrid/explanation.py": "037c944df024cffd3de19a0c6a8e0817be636425305bc9cc5213e3e8277fc56f",
+    "src/hci_dec/hybrid/integration.py": "ae3464b97109e8a03e56bb6486c3590a6dd61c5b1382d5bebfcd670257d08e6c",
+    "src/hci_dec/hybrid/risk.py": "e83febdfdc2e7bbc8ffe446e54efe2e3adccd499d8a947d1961a4bf1d6471360",
+    "src/hci_dec/hybrid/risk_runner.py": "8d1bc7a38605f820d84c942cec9b516033e7cb5adf64528dd2f364ac304b475f",
+    "src/hci_dec/hybrid/runner.py": "73063729d3076addd3f6fb52c2bc286c3c6fcd1352d7f1440a68fe8f0f5d9506",
+    "src/hci_dec/simulation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/hci_dec/simulation/config.py": "5bd1a0b2c823aecf463250be21f5e6a2769069e115dfe357bf6929eccdb34f25",
+    "src/hci_dec/simulation/coordinated_manipulations.py": "5993e7f26616247dab24f37aa8723376c28a2165088a5b717ac48c83bf93da7c",
+    "src/hci_dec/simulation/diverse_errors.py": "0fc28b6d9c75185c3be7e868368b0e2c457456e6250ce20295ba2170ed66c16e",
+    "src/hci_dec/simulation/event_emulator.py": "1c9d8ab97d9ce35d36837b442a75e9a7f744e864b4a592e832134df33a6ede76",
+    "src/hci_dec/simulation/functional_audit.py": "c2c46bc39a4881ae4afa0fc0dd4c25afe1d4128063f5960be5ff15492f0d8005",
+    "src/hci_dec/simulation/generate.py": "2f96b254a79f9c08faa50ab744e53e848f614f675f5967b74e844b9e1a907211",
+    "src/hci_dec/simulation/models.py": "30c76c4f6cb53c0c798b0e298bac4de157d43f5e7702d28d9d7d9605cde0231e",
+    "src/hci_dec/simulation/observer_generator.py": "ecc34a0c40249addeda6c15f0e5e39ed4d811b4d9fae3cf54a0f8922fe6f7f5f",
+    "src/hci_dec/simulation/report_corrections.py": "adae537d51ae3a1f15598f99820dbe5eaba5201e59874c4eb28611d51db3475f",
+    "src/hci_dec/simulation/report_schema.py": "944b86541a3c8d677d84351bf602e225532aaf7da2c5127cae3ce93c5f1a0e1a",
+    "src/hci_dec/simulation/scenario_plan.py": "1ae16788371f80719d0bd6a56a21d86bc6e41360605f0e8238c061b5941fafc6",
+    "src/hci_dec/simulation/shared_documentary_origins.py": "20fcbc216edd7275b7df6e55a031b8439132314d42a7b312e05f70d2831dce84",
+    "src/hci_dec/simulation/stores.py": "ff738491aa0f423284824373319c317bc177df775b7d36537c4e9ade30c8ce8d",
+    "src/hci_dec/simulation/world_generator.py": "516b3946c65146e3f1f6cd5c9fc7e8e6978da363d29e9dbbc418061400652b4b"
+  },
+  "held_out_evaluation_allowed": false,
+  "held_out_generation_allowed": false,
+  "max_undefined_fraction": 0.01,
+  "numeric_policy": {
+    "absolute_limit": 1e-15,
+    "no_retrospective_relaxation": true,
+    "threshold_order_and_decisions_exact": true,
+    "ulp_limit": 4
+  },
+  "precision_targets": {
+    "H1": 0.02,
+    "H4": 0.05,
+    "H5": 0.0005
+  },
+  "resource_budget": {
+    "max_final_bytes": 10737418240,
+    "max_final_seconds": 86400
+  },
+  "scientific_qualification": false,
+  "scope": "REDUCED_SCOPE_AMENDMENT_PROPOSED_NOT_AUTHORIZED",
+  "stations_per_world": 10,
+  "unit_cap": 1000,
+  "version": "final-experimental-lock-0.1",
+  "writing_budget": {
+    "11": 16,
+    "12": 9,
+    "13": 12,
+    "14": 4,
+    "cdop_section_13_4": 6,
+    "maximum": 45,
+    "reserve": 4
+  }
+}
