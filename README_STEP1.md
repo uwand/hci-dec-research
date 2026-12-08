@@ -307,3 +307,7 @@ The v0.6.4 engineering extension binds the audited Step 5.3.B fit, compares five
 ## Phase 6 — Step 6.1: Local diagnostic execution contract (v0.7.0)
 
 Option B is a versioned restriction to a predeclared local diagnostic campaign, not independent confirmatory authorization. The standalone `tools/phase6_diagnostic_lock.py` plans and verifies the amendment and fresh allocations without changing the frozen source/config inventory or the historical CLI. No simulation, scoring, fitting, or held-out access is enabled. See [the Phase 6.1 amendment](docs/STEP_6_1_LOCAL_DIAGNOSTIC_EXECUTION_CONTRACT.md). The next runner must be implemented and audited separately.
+
+### Step 6.2 — Experimental Execution Pipeline (0.7.1)
+
+The standalone `tools/phase6_diagnostic_pipeline.py` implements the smoke-only technical execution and replay of the prespecified Option B pipeline. It checks the pinned Step 6.1/5.7 parents and frozen producers, archives public/released worlds, complete commitments and adaptive transitions, and preserves failures. See [the pipeline contract](docs/STEP_6_2_EXPERIMENTAL_EXECUTION_PIPELINE.md). No final diagnostic worlds or held-out partitions are generated and no scientific gate is cleared. The final campaign launcher is reserved for Step 6.3.
