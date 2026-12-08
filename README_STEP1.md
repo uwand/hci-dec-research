@@ -1,6 +1,6 @@
 # HCI-DEC Research — Synthetic Electoral Simulator
 
-**Package version:** 0.6.1  
+**Package version:** 0.6.6  
 **Generator schema:** 0.1–0.6  
 **Scenario-plan schema:** 0.1
 
@@ -299,3 +299,7 @@ The v0.6.4 engineering extension binds the audited Step 5.3.B fit, compares five
 ### Step 5.6 — Statistical and Computational Pilot (v0.6.5)
 
 `experiment-statistical-pilot-plan`, `experiment-statistical-pilot-run`, and `experiment-statistical-pilot-verify` bind the audited enriched initial model and one independent precision-only wave. The pilot documents the enriched regime proxies, stratified paired bootstrap, rare-class handling, fixed-family Holm helper, non-estimable coverage contrasts, precision proposals and separately bound local computational observations. H2/H3 remain blocked; H4's conservative zero-spread sizing exceeds the unit cap. See [Step 5.6](docs/STEP_5_6_STATISTICAL_AND_COMPUTATIONAL_PILOT.md). No held-out generation/evaluation authorization.
+
+### Step 5.7 — Final Experimental Lock (v0.6.6)
+
+`experiment-final-lock` consolidates pinned historical evidence and freezes a proposed reduced-scope protocol. `experiment-final-lock-verify` reproduces the dossier. **NO_GO remains**: neither command can authorize, allocate, generate or evaluate final held-out worlds. See [the scientific authorization dossier](docs/STEP_5_7_FINAL_EXPERIMENTAL_PROTOCOL_AND_SCIENTIFIC_AUTHORIZATION_DOSSIER.md). The CDOP specialization is deferred to theoretical discussion and future qualification. No existing scientific operator has been changed.
