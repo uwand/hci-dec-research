@@ -1,0 +1,308 @@
+{
+  "allocation": {
+    "S6_snapshots": 17880,
+    "adaptive_trajectories": {
+      "ABRUPT": 20,
+      "GRADUAL": 20,
+      "NO_DRIFT": 20,
+      "RECURRENT": 20
+    },
+    "fixed_worlds": {
+      "S0": 20,
+      "S1": 201,
+      "S2": 201,
+      "S6": 447
+    },
+    "station_count": 23090,
+    "world_count": 2309
+  },
+  "analysis_seed": 20261208110002,
+  "coherence": {
+    "S0_S1": "both strictly >80%; failures reported; no seed substitution",
+    "S2": "predeclared stress exception to nominal criterion; report observed rates even below 80%"
+  },
+  "frozen_analysis_verbatim": {
+    "H1": {
+      "class_policy": "keep all worlds; both classes required in each pooled regime; no dropped reports or failed invocations",
+      "contrast": "ENRICHED_FUSION_MINUS_ENRICHED_LOGIT",
+      "controls": [
+        "S0 false alert incidence; AP and recall undefined without positives"
+      ],
+      "regimes": [
+        "S1",
+        "S2"
+      ],
+      "scores": "raw scores; tie-group pooled AP, equal regime weight",
+      "sensitivity": [
+        "LEGACY_PROXY_LOGIT",
+        "ENRICHED_SVM"
+      ],
+      "status": "CANDIDATE_DISCRIMINATION_ONLY",
+      "test": "one-sided centered paired stratified whole-world bootstrap, approximate"
+    },
+    "H2": "historical diagnostic only, no useful coverage claim",
+    "H3": "NOT_ESTIMABLE under retained family",
+    "H4": {
+      "arms": [
+        "NOISY",
+        "LATE"
+      ],
+      "contrast": "full minus sealed scope/decision subset; nine fixed categories",
+      "cutoffs": [
+        50,
+        1000
+      ],
+      "not_claimed": "human comprehension or general zero failure probability",
+      "range": [
+        0,
+        0.7777777777777778
+      ],
+      "regimes": [
+        "S6"
+      ],
+      "status": "CANDIDATE_STRUCTURAL_ONLY",
+      "test": "one-sided Hoeffding p upper bound; marginal 95% Hoeffding interval",
+      "unit": "world; average all 40 snapshots",
+      "veto": "any missing/invalid certificate, shared-grade mismatch, full checklist failure or applicable mutation missed => no H4 support/test; record all failures; failed unit assigned zero for bounded composite only"
+    },
+    "H5": {
+      "contrast": "STATIC_MINUS_GUARDED_CUMULATIVE",
+      "control": "NO_DRIFT",
+      "guard": "same preprocessor, threshold, feedback timing and anchored initial fit; no terminal update",
+      "loss": "Brier over same TRAIN_FEEDBACK cases; equal trajectory and pattern weight",
+      "not_claimed": "operationally calibrated probabilities or improved consensus",
+      "post_batches": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "primary_patterns": [
+        "ABRUPT",
+        "GRADUAL",
+        "RECURRENT"
+      ],
+      "sensitivity": [
+        "SCHEDULED_CUMULATIVE",
+        "SCHEDULED_SLIDING_2",
+        "GUARDED_SLIDING_2"
+      ],
+      "status": "CANDIDATE_RELATIVE_PREDICTIVE_LOSS_ONLY",
+      "test": "one-sided centered paired stratified trajectory bootstrap, approximate",
+      "unit": "independent reset trajectory"
+    },
+    "contract": {
+      "alpha": 0.05,
+      "bootstrap": "with replacement within group, same sampled world/trajectory indices across methods; equal groups; NumPy PCG64, independently committed seed; retain undefined draws, no redraw; percentile order statistics as pilot; both classes required for H1 pooled draws",
+      "bootstrap_draws": 9999,
+      "confirmatory_status": "REQUIRES_APPROVED_FINAL_EVALUATOR_AND_INFERENCE_CONTRACT",
+      "direction": "positive effects favorable; one-sided superiority versus zero; report two-sided marginal 95% intervals, not simultaneous intervals",
+      "failure_policy": "retain all eligible units; separate numerical errors/timeouts/missing/invalid/abstain/review; missing primary data prevents a confirmatory test, no selective deletion or replacement; H4 explicit veto",
+      "multiplicity": "fixed five-slot Holm, unavailable p treated as 1 internally; no fabricated raw or adjusted p; no pilot p-values",
+      "precision": "H1/H5 heuristics not power guarantees; H4 nominal marginal bound; no sample extension based on effect or significance",
+      "undefined_draw_policy": "above 1% no inferential p or CI; otherwise conditional-defined marginal CI, all undefined draws count against rejection in centered bootstrap p; zero-spread bootstrap => no test, except H4 separate bound",
+      "verdicts": [
+        "SUPPORTED",
+        "NOT_SUPPORTED",
+        "CONTRADICTED",
+        "INCONCLUSIVE",
+        "NOT_ESTIMABLE"
+      ]
+    },
+    "reporting": "Effects and marginal diagnostic intervals; approximate p-values if later implemented may be reported as descriptive reference only, five-slot Holm retained, no confirmatory rejection or SUPPORTED verdict; do not pool pilots; no inference yet."
+  },
+  "gate_status": {
+    "G01": "REVIEW_REQUIRED",
+    "G02": "REVIEW_REQUIRED",
+    "G03": "BLOCKED",
+    "G04": "BLOCKED",
+    "G05": "BLOCKED",
+    "G06": "REVIEW_REQUIRED",
+    "G07": "REVIEW_REQUIRED",
+    "G08": "REVIEW_REQUIRED",
+    "G09": "REVIEW_REQUIRED",
+    "G10": "REVIEW_REQUIRED",
+    "G11": "REVIEW_REQUIRED",
+    "G12": "BLOCKED"
+  },
+  "historical_evidence": {
+    "HCI_DEC_Step5_6_Linux_reference.zip": {
+      "members": 479,
+      "sha256": "1703db8c8d4193130be0ba40a2187b24c03d3c903ecfc754d937497fc345b753"
+    },
+    "step4-5-audit.zip": {
+      "members": 25,
+      "sha256": "10268cf83aa4d9848a50fb5d76efe7c6ebcf90dd8a94618ac025485b259a9ff7"
+    },
+    "step4-6-audit.zip": {
+      "members": 16,
+      "sha256": "88b103a8a8315d42a10e99c4901998927474b9428d7b5c9a9e93626e619df414"
+    },
+    "step4-6-sequential-supplement.zip": {
+      "members": 2,
+      "sha256": "77f5d0bc30b9b6845f4aab9be8775f6faf4aec307a8c7f07331f43cb2885ace8"
+    },
+    "step4-7-audit.zip": {
+      "members": 4,
+      "sha256": "a7a922fe3dd8de44a668d5a979de3338ed6d46e46ae4268566006fb6b6bf802c"
+    },
+    "step5-1-audit.zip": {
+      "members": 34,
+      "sha256": "d8ab4fbc4ea91f05c74f2421a7cd61b20e801766360582414e42b8f8b3373436"
+    },
+    "step5-2-audit.zip": {
+      "members": 20,
+      "sha256": "54af0f5bbcb0d266147e601c029f5c9e85cb2a9ff266896323e4d62a2137899b"
+    },
+    "step5-3-audit.zip": {
+      "members": 13,
+      "sha256": "a4c31d3fbcdc31fea7d28190e8628c2ec9b9238c36629f1198b1041b4a8a3864"
+    },
+    "step5-3a-revised-audit.zip": {
+      "members": 26,
+      "sha256": "ad8f71b9ec372f8208dbf20207991780c324a56dafeca29502cdb24e6b46e448"
+    },
+    "step5-3b-audit.zip": {
+      "members": 89,
+      "sha256": "a9ced693c12c45846ea2e3f32791221a3d08bab0de2a2e4a4ed583c9f3fb117d"
+    },
+    "step5-4-audit.zip": {
+      "members": 6,
+      "sha256": "a378dc9f1cf2a3b22895961b168047dabe8422146b3a8768ce1c025fd4c2a2b2"
+    },
+    "step5-5-audit.zip": {
+      "members": 199,
+      "sha256": "dcd0643a2083336b26b09ce3d82bf2340c269f5040e8f806ff670bb4026aa8fa"
+    },
+    "step5-6-audit.zip": {
+      "members": 481,
+      "sha256": "dc98a20a538a2f6d43693c181fe0439342cbe1975e45b52b7e3904fb2c1f1d9c"
+    }
+  },
+  "historical_flags": {
+    "diagnostic_execution_allowed": false,
+    "diagnostic_scoring_allowed": false,
+    "held_out_evaluation_allowed": false,
+    "held_out_generation_allowed": false,
+    "independent_authorization": false,
+    "scientific_qualification": false
+  },
+  "implementation_requirements": {
+    "H4_interval_policy": "With any veto, no H4 interval, test or p-value, following historical final_lock.h4_inference. Report bounded composite descriptively (zero for whole failed world), raw grades and failures separately. Veto-free only: clipped marginal Hoeffding interval subject to scope.",
+    "H4_shared_categories": [
+      "scope",
+      "decision"
+    ],
+    "H4_snapshot_categories": [
+      "scope",
+      "documents",
+      "provenance",
+      "hypotheses",
+      "risk",
+      "observations",
+      "posterior",
+      "decision",
+      "qualification"
+    ],
+    "H4_veto_observed_technical_status": "NO_TEST_NO_INTERVAL_WITH_VETO",
+    "H4_veto_policy": "No H4 test or p-value when any veto; zero entire failed world only for bounded composite; retain actual failure and all snapshots.",
+    "bootstrap_p": "(1 + undefined + count_defined(D_star - D_obs >= D_obs))/(9999+1)",
+    "bootstrap_quantiles": "sorted defined draws, floor(0.025*(m-1)), ceil(0.975*(m-1)); no interpolation",
+    "historical_H2_H3": {
+      "H2_fields": [
+        "analysis.H2",
+        "analysis.decisions.S3.RICH:1000",
+        "analysis.decisions.S4.SPARSE:1000"
+      ],
+      "H3_fields": [
+        "analysis.H3"
+      ],
+      "context_member": "report/report.json",
+      "context_source": "step5-3b-audit.zip",
+      "member": "run/report.json",
+      "policy": "report historical B1 vs OPERATIONAL all-case incidence with coverage, S3 RICH:1000 and S4 SPARSE:1000; context only for structural ceiling, no pooling; Linux pilot reference not additional observations; exact denominators and field semantics checked in Step 7.4 before use; no new tests",
+      "primary_historical_source": "step5-6-audit.zip",
+      "report_sha256_source": "pinned Step 5.7 report evidence entries"
+    },
+    "holm": "Five slots H1-H5; unavailable internal 1, external null; no confirmatory rejection",
+    "integrity": "Verify pinned archive, exact inventory, primary/replay scientific equality excluding resources, and source bindings; fail closed.",
+    "missing_primary_input": "No endpoint inference; preserve status and denominator",
+    "no_confirmatory_verdicts": true,
+    "no_generation_or_refitting": true,
+    "no_metrics_computed_in_step_7_1": true,
+    "outputs": "Separate analysis directory; source archive read-only; record provenance per derived row, code hashes and environment.",
+    "primary_only": true,
+    "replay_for_integrity_only": true,
+    "rng_stream_policy": {
+      "draw_order": "draw-major, then strata order; integers(0,n,size=n) for each stratum; same indices across comparators; no redraw; separate streams per endpoint; reuse indices for sensitivity contrasts on identical strata; no alternative seeds",
+      "generator": "NumPy Generator(PCG64(seed))",
+      "primary_keys": [
+        "H1",
+        "H5"
+      ],
+      "seed_derivation": "existing enriched_documents.seed(analysis_seed, key): first 16 hex digits of SHA-256 of canonical JSON [\"enriched-documentary-0.2\", analysis_seed, key] including LF, interpreted base 16",
+      "status": "post-execution implementation convention inherited from pilot namespace pattern; not new preregistration",
+      "strata_order": {
+        "H1": [
+          "S1",
+          "S2"
+        ],
+        "H5": [
+          "ABRUPT",
+          "GRADUAL",
+          "RECURRENT"
+        ]
+      },
+      "unit_order": "lexicographic unit ID within stratum"
+    },
+    "source_code_policy": "No changes to frozen source/config inventory; contract under analysis/."
+  },
+  "reproducibility": {
+    "historical_reservations": [
+      "Step 5.1 case-collision/missing supplement and two divergent worlds unresolved",
+      "Step 4.5 four divergent adaptive certificates unavailable",
+      "Step 4.6 original sequential supplement recovered; historical comparator rejects two margins",
+      "Steps 5.5/5.6 four opaque frozen consensus prediction hashes each; numerical cause not proven",
+      "Step 5.6 eight-ULP margin fails frozen four-ULP limit"
+    ],
+    "no_cross_environment_qualification_claim": true,
+    "numeric_policy": {
+      "absolute_limit": 1e-15,
+      "no_retrospective_relaxation": true,
+      "threshold_order_and_decisions_exact": true,
+      "ulp_limit": 4
+    },
+    "reference": "one local Windows environment, record actual Python, NumPy, PyYAML and thread settings; replay on same environment",
+    "step6_2_reservation": "Same-environment smoke replay passed; previously reported six-ULP NO_DRIFT margin discrepancy remains unresolved for G11; no cross-platform claim."
+  },
+  "scope": "FINAL_DIAGNOSTIC_LOCAL_NOT_CONFIRMATORY",
+  "seed_custody": "PUBLIC_LOCAL_PREDECLARED_NOT_INDEPENDENT_OR_SECRET",
+  "source_commit": "f0261e7cd439a270e2ea43fe6301093d1a3fb237",
+  "source_pins": {
+    "amendment_sha256": "4230ccb0aadcdf5072cdca7654f19dce20cf0fed9b45379329a1e2ba99db8838",
+    "authorization_sha256": "eecc388518ef5735ce138f971c43882c491173b3d0e2c55eb26b7cdde4fc845a",
+    "design_sha256": "1c56501eb9190480955e39cd6d6a382579e339782bbc04dc5cb2df9741c7812e",
+    "primary_report_sha256": "5cbde880e1b2f5158d6433ab81cbfaf2c74bbc5dcd507ca2c46f2bf0c130e3b1",
+    "primary_resources_sha256": "a95c0214e22bf59534f4582d1d4406eb47b64273f856cd0329cf29898d1a0a14",
+    "replay_resources_sha256": "eab81af95e5826855598b75818497bec34498aa7363f7b62456a79aa34169998",
+    "step5_7_archive_sha256": "9b71cd134b7b4b25e8f52e1085649b58abf089956ba3600b5f141b48b453c732",
+    "step5_7_protocol_sha256": "742a79bab9d348e89d18192de3ebfca26bd31ea1617713db1dff9ab8e6ab014e",
+    "step5_7_report_sha256": "578d8d6efcd7bc81bdaca185b30c81f5d644552eea26513aca0fe784bfeec23e",
+    "step6_1_archive_sha256": "18aeb2b8ea67d1ba73113d801bc312a346cb95e1c6c13ae59a1a44f02b6fc59c",
+    "step6_2_archive_sha256": "8ef67a0ed4fcc7e08d71cf8d309c3aa728735d1c403b8685efd28a6dbe5738d0",
+    "step6_3_archive_sha256": "052eef59a85784c2657c6df3b79ef650d89821eb2ad226e6782b68f57d770407",
+    "verification_sha256": "6c4d490a250e79418ae27821b77741dfb9fd11d6e143f524aa0d4a50e08a3d08"
+  },
+  "source_version": "0.7.2",
+  "status": "LOCAL_DIAGNOSTIC_ANALYSIS_CONTRACT_NOT_CONFIRMATORY",
+  "version": "phase7-analysis-contract-1.0",
+  "writing_budget": {
+    "11": 16,
+    "12": 9,
+    "13": 12,
+    "14": 4,
+    "cdop_section_13_4": 6,
+    "maximum": 45,
+    "reserve": 4
+  }
+}
