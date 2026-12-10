@@ -1,0 +1,1 @@
+{"draws":9999,"files":["bootstrap-draws.jsonl","h1-report.json","precision-recall.jsonl"],"groups":["S0","S1","S2"],"methods":["ENRICHED_FUSION","ENRICHED_LOGIT","ENRICHED_SVM","LEGACY_PROXY_LOGIT"],"primary_comparator":"ENRICHED_LOGIT","scope":"FINAL_DIAGNOSTIC_LOCAL_NOT_CONFIRMATORY","seed":20261208110002,"strata":["S1","S2"],"version":"0.8.2"}
