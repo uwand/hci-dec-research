@@ -11,3 +11,7 @@ See [Step 7.1](docs/STEP_7_1_SCIENTIFIC_ANALYSIS_CONTRACT.md). Read-only input v
 ## Step 7.2 — Experimental Data Extraction and Validation
 
 See [Step 7.2](docs/STEP_7_2_EXPERIMENTAL_DATA_EXTRACTION.md). Deterministic, primary-only extraction with provenance and replay; no new metrics or scientific inference.
+
+## Step 7.3 — H1: Relative Predictive Performance
+
+See [Step 7.3](docs/STEP_7_3_H1_RELATIVE_PREDICTIVE_PERFORMANCE.md). Locked paired stratified whole-world bootstrap, diagnostic H1 analysis only; no confirmatory qualification.
