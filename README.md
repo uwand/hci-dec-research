@@ -27,3 +27,7 @@ See [Step 7.5](docs/STEP_7_5_H4_STRUCTURAL_EXPLANATION_FIDELITY.md). Primary-onl
 ## Step 7.6 — H5: Adaptive Predictive Performance
 
 See [Step 7.6](docs/STEP_7_6_H5_ADAPTIVE_PREDICTIVE_PERFORMANCE.md). Paired stratified whole-trajectory Brier contrasts; primary-only archived predictions, separate NO_DRIFT control, shared bootstrap indices and no confirmatory qualification.
+
+## Step 7.7 — Statistical Synthesis and Sensitivity Analysis
+
+See [Step 7.7](docs/STEP_7_7_STATISTICAL_SYNTHESIS_AND_SENSITIVITY_ANALYSIS.md). Pinned evidence consolidation, fixed five-slot diagnostic Holm, retained bootstrap and sensitivity results; no new simulation, refitting, resampling, or confirmatory verdict.
