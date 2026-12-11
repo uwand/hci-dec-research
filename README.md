@@ -31,3 +31,7 @@ See [Step 7.6](docs/STEP_7_6_H5_ADAPTIVE_PREDICTIVE_PERFORMANCE.md). Paired stra
 ## Step 7.7 — Statistical Synthesis and Sensitivity Analysis
 
 See [Step 7.7](docs/STEP_7_7_STATISTICAL_SYNTHESIS_AND_SENSITIVITY_ANALYSIS.md). Pinned evidence consolidation, fixed five-slot diagnostic Holm, retained bootstrap and sensitivity results; no new simulation, refitting, resampling, or confirmatory verdict.
+
+## Step 7.8 — Final Scientific Evidence Package
+
+See [Step 7.8](docs/STEP_7_8_FINAL_SCIENTIFIC_EVIDENCE_PACKAGE.md). Deterministic thesis evidence, tables, vector figures, claims and provenance from the seven closed Phase 7 archives; no new experiments or confirmatory qualification.
