@@ -1,0 +1,43 @@
+{
+  "aggregation": "pool eligible reports within trajectory; equal trajectories within pattern; equal primary patterns",
+  "arithmetic_policy": "BINARY64_MULTIPLY_EXACT_SUM_ROUNDED_ONCE_THEN_DIVIDE",
+  "control": "NO_DRIFT same batches and role, descriptive only",
+  "draws": 9999,
+  "files": [
+    "bootstrap-draws.jsonl",
+    "h5-batch-diagnostics.jsonl",
+    "h5-report.json",
+    "h5-trajectory-diagnostics.jsonl"
+  ],
+  "methods": [
+    "STATIC",
+    "GUARDED_CUMULATIVE",
+    "GUARDED_SLIDING_2",
+    "SCHEDULED_CUMULATIVE",
+    "SCHEDULED_SLIDING_2"
+  ],
+  "patterns": [
+    "ABRUPT",
+    "GRADUAL",
+    "RECURRENT",
+    "NO_DRIFT"
+  ],
+  "post_batches": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "primary_method": "GUARDED_CUMULATIVE",
+  "reference": "STATIC",
+  "role": "TRAIN_FEEDBACK",
+  "scope": "FINAL_DIAGNOSTIC_LOCAL_NOT_CONFIRMATORY",
+  "secondary": "static minus alternative policy; shared indices; no secondary p-values",
+  "seed": 20261208110002,
+  "strata": [
+    "ABRUPT",
+    "GRADUAL",
+    "RECURRENT"
+  ],
+  "version": "0.8.5"
+}

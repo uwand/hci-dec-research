@@ -23,3 +23,7 @@ See [Step 7.4](docs/STEP_7_4_H2_H3_DIAGNOSTIC_STATUS_ASSESSMENT.md). Pinned hist
 ## Step 7.5 — H4: Structural Explanation Fidelity
 
 See [Step 7.5](docs/STEP_7_5_H4_STRUCTURAL_EXPLANATION_FIDELITY.md). Primary-only descriptive checklist and mutation analysis, bounded world composite with retained veto, and targeted post-execution checker diagnostics; no H4 test, interval or confirmatory qualification.
+
+## Step 7.6 — H5: Adaptive Predictive Performance
+
+See [Step 7.6](docs/STEP_7_6_H5_ADAPTIVE_PREDICTIVE_PERFORMANCE.md). Paired stratified whole-trajectory Brier contrasts; primary-only archived predictions, separate NO_DRIFT control, shared bootstrap indices and no confirmatory qualification.
