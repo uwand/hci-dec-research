@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this research software, please cite it and identify the source version and relevant evidence artifacts."
+title: "Research software prototype of the HCI-DEC theoretical framework"
+type: software
+authors:
+  - family-names: "Nkouatchet Wandji"
+    given-names: "Hugues Polycarpe"
+version: "0.8.8"
+repository-code: "https://github.com/uwand/hci-dec-research"

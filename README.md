@@ -1,37 +1,45 @@
+# HCI-DEC Research
 
+Hybrid Computational Intelligence for Decentralized Electoral Consensus (HCI-DEC) is a research prototype for investigating decentralized electoral evidence, manipulation-risk assessment, provenance-aware consensus, explanation fidelity and controlled adaptive learning. It includes a synthetic electoral environment, four reference consensus methods, selected hybrid intelligence components, and reproducible experimental and analytical tooling.
 
-## Step 6.3 — Final Diagnostic Experimental Campaign
+**Distribution version: 0.8.8.** This release prepares the historical research software for public distribution. It does not introduce a new scientific model, experimental population, or statistical result. Historical step and artifact schema versions are retained. The original diagnostic campaign used v0.7.2; its final evidence package was produced with v0.8.7.
 
-See [Step 6.3 execution and validation instructions](docs/STEP_6_3_FINAL_DIAGNOSTIC_EXPERIMENTAL_CAMPAIGN.md). Local diagnostic execution only; no scientific authorization.
+## Getting started
 
-## Step 7.1 — Scientific Analysis Contract
+Use Python 3.11 or later. The project depends on NumPy and PyYAML; pytest is available through the `test` extra. The exact historical execution environments are specified in the respective step documents.
 
-See [Step 7.1](docs/STEP_7_1_SCIENTIFIC_ANALYSIS_CONTRACT.md). Read-only input verification and local diagnostic analysis lock; no performance metrics or scientific authorization.
+```bash
+python -m venv .venv
+```
 
-## Step 7.2 — Experimental Data Extraction and Validation
+Activate the environment (`.venv\Scripts\Activate.ps1` in Windows PowerShell, `source .venv/bin/activate` in Linux), then run:
 
-See [Step 7.2](docs/STEP_7_2_EXPERIMENTAL_DATA_EXTRACTION.md). Deterministic, primary-only extraction with provenance and replay; no new metrics or scientific inference.
+```bash
+python -m pip install -e '.[test]'
+python -m pytest -q
+python -m hci_dec.cli --help
+```
 
-## Step 7.3 — H1: Relative Predictive Performance
+An independent engineering smoke example (choose a fresh output path):
 
-See [Step 7.3](docs/STEP_7_3_H1_RELATIVE_PREDICTIVE_PERFORMANCE.md). Locked paired stratified whole-world bootstrap, diagnostic H1 analysis only; no confirmatory qualification.
+```bash
+python -m hci_dec.cli generate --config configs/step1_smoke.yaml --out outputs/step1-demo
+python -m hci_dec.cli validate --run outputs/step1-demo
+python -m hci_dec.cli replay --events outputs/step1-demo/public/events.jsonl --station ST-0001 --cutoff 20
+```
 
-## Step 7.4 — H2 and H3: Diagnostic Status Assessment
+## Documentation
 
-See [Step 7.4](docs/STEP_7_4_H2_H3_DIAGNOSTIC_STATUS_ASSESSMENT.md). Pinned historical H2/H3 evidence, zero-coverage and structural-ceiling assessment; no new tests or confirmatory qualification.
+- [README_STEPS.md](README_STEPS.md): seven-phase roadmap, exact step documents and version history.
+- [REPRODUCIBILITY.md](REPRODUCIBILITY.md): historical source identities, archive prerequisites, reproducibility boundaries and scientific evidence.
+- [CHANGELOG.md](CHANGELOG.md): historical development and distribution changes.
+- [docs/](docs/): step-specific technical specifications, invocation examples and limitations.
+- [CITATION.cff](CITATION.cff): software citation metadata.
 
-## Step 7.5 — H4: Structural Explanation Fidelity
+## Historical versions
 
-See [Step 7.5](docs/STEP_7_5_H4_STRUCTURAL_EXPLANATION_FIDELITY.md). Primary-only descriptive checklist and mutation analysis, bounded world composite with retained veto, and targeted post-execution checker diagnostics; no H4 test, interval or confirmatory qualification.
+Each available historical package version has a Git tag in this distribution. To select one after publication, clone the repository, then use `git switch --detach v0.8.2` (replace the tag with the desired version). Create a fresh virtual environment and install from that checkout using its own documentation. The retained tags identify the sanitized historical source snapshots, not byte-identical copies of the original research commits. The source history and archive provenance are distinct; see [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
 
-## Step 7.6 — H5: Adaptive Predictive Performance
+## Scientific scope
 
-See [Step 7.6](docs/STEP_7_6_H5_ADAPTIVE_PREDICTIVE_PERFORMANCE.md). Paired stratified whole-trajectory Brier contrasts; primary-only archived predictions, separate NO_DRIFT control, shared bootstrap indices and no confirmatory qualification.
-
-## Step 7.7 — Statistical Synthesis and Sensitivity Analysis
-
-See [Step 7.7](docs/STEP_7_7_STATISTICAL_SYNTHESIS_AND_SENSITIVITY_ANALYSIS.md). Pinned evidence consolidation, fixed five-slot diagnostic Holm, retained bootstrap and sensitivity results; no new simulation, refitting, resampling, or confirmatory verdict.
-
-## Step 7.8 — Final Scientific Evidence Package
-
-See [Step 7.8](docs/STEP_7_8_FINAL_SCIENTIFIC_EVIDENCE_PACKAGE.md). Deterministic scientific evidence, tables, vector figures, claims and provenance from the seven closed Phase 7 archives; no new experiments or confirmatory qualification.
+The diagnostic campaign comprises 2,309 worlds, 23,090 station-contests, 949 execution units (869 fixed worlds and 80 adaptive trajectories). The primary population is not pooled with historical pilots or replay copies. H1 is inconclusive, H2 historical only, H3 not estimable, H4 retains its veto (no test or interval), and H5 has favorable diagnostic evidence only. Scientific qualification remains `NO_GO`; G03, G04, G05 and G12 are blocked and the other eight gates require review. The held-out confirmatory populations remain unauthorized. Neither synthetic labels nor model outputs establish legal findings of electoral fraud. This prototype is not an operational TFASOFT implementation or an electoral certification system. The Canonical Documentary Origin Postulate (CDOP) remains an analytical specialization and future empirical research direction.
